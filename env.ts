@@ -30,6 +30,8 @@ export const env = createEnv({
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV,
     NODE_ENV: process.env.NODE_ENV,
+    STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
+    STRIPE_PRICE_ID: process.env.STRIPE_PRICE_ID,
   },
   /**
    * Specify your server-side environment variables schema here. This way you can ensure the app
@@ -40,6 +42,8 @@ export const env = createEnv({
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .default("development"),
+    STRIPE_SECRET_KEY: z.string().startsWith("sk_test_").optional(),
+    STRIPE_PRICE_ID: z.string().startsWith("price_").optional(),
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially
