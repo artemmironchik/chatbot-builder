@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 
+import { ROUTES } from "~/constants/routes";
 import { createClient } from "~/lib/supabase/server";
 
 export async function GET(request: NextRequest) {
@@ -8,7 +9,7 @@ export async function GET(request: NextRequest) {
   const next =
     requestedNext?.startsWith("/") && !requestedNext.startsWith("//")
       ? requestedNext
-      : "/app";
+      : ROUTES.DASHBOARD;
 
   if (code) {
     const supabase = await createClient();

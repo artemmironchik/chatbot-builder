@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 
 import { CreateBotForm } from "~/components/dashboard/create-bot-form";
+import { ROUTES } from "~/constants/routes";
 
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
@@ -118,7 +119,7 @@ async function DashboardContent() {
                 {bot.description || "Add a short description in settings."}
               </p>
             </div>
-            <Button render={<Link href={`/app/${bot.id}`} />}>
+            <Button render={<Link href={`${ROUTES.DASHBOARD}/${bot.id}`} />}>
               Open chatbot
               <ArrowRightIcon />
             </Button>
@@ -126,13 +127,13 @@ async function DashboardContent() {
           <section className="grid gap-4 md:grid-cols-2">
             <QuickStartCard
               description="Add up to three PDFs or text files and see their processing status."
-              href={`/app/${bot.id}/knowledge`}
+              href={`${ROUTES.DASHBOARD}/${bot.id}/knowledge`}
               label="Add knowledge"
               number="01"
             />
             <QuickStartCard
               description="Ask questions against your company documents and check their sources."
-              href={`/app/${bot.id}/playground`}
+              href={`${ROUTES.DASHBOARD}/${bot.id}/playground`}
               label="Try a question"
               number="02"
             />

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
+import { ROUTES } from "~/constants/routes";
 import { Button } from "~/ui/button";
 import { Input } from "~/ui/input";
 import { Label } from "~/ui/label";
@@ -52,7 +53,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
         return;
       }
 
-      router.replace("/app");
+      router.replace(ROUTES.DASHBOARD);
       router.refresh();
     } catch (cause) {
       setError(

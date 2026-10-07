@@ -4,6 +4,7 @@ import { ArrowRightIcon, LoaderCircleIcon, PlusIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
+import { ROUTES } from "~/constants/routes";
 import { Button } from "~/ui/button";
 import { Input } from "~/ui/input";
 import { Label } from "~/ui/label";
@@ -33,7 +34,7 @@ export function CreateBotForm() {
       return;
     }
 
-    router.push(`/app/${data.id}`);
+    router.push(`${ROUTES.DASHBOARD}/${data.id}`);
     router.refresh();
   }
 

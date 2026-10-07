@@ -13,6 +13,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { SignOutButton } from "~/components/auth/sign-out-button";
+import { ROUTES } from "~/constants/routes";
 import type { BotRow } from "~/types/database";
 import { Button } from "~/ui/button";
 import {
@@ -52,7 +53,10 @@ export function WorkspaceNavigation({
     <>
       <div className="flex items-center justify-between gap-3 lg:hidden">
         <div className="flex min-w-0 flex-col gap-1">
-          <Link className="font-semibold text-foreground" href="/app">
+          <Link
+            className="font-semibold text-foreground"
+            href={ROUTES.DASHBOARD}
+          >
             Answerly
           </Link>
           <p className="truncate text-muted-foreground text-xs">
@@ -98,7 +102,10 @@ export function WorkspaceNavigation({
 
       <aside className="hidden flex-col gap-5 lg:sticky lg:top-24 lg:flex lg:h-[calc(100svh-8rem)]">
         <div className="flex flex-col gap-1">
-          <Link className="font-semibold text-foreground" href="/app">
+          <Link
+            className="font-semibold text-foreground"
+            href={ROUTES.DASHBOARD}
+          >
             Answerly
           </Link>
           <p className="truncate text-muted-foreground text-xs">
@@ -126,10 +133,13 @@ function WorkspaceLinks({
   return (
     <nav aria-label="Workspace" className="flex flex-col gap-1">
       {navigation.map(({ icon: Icon, label, path }) => {
-        const href = path ? (bot ? `/app/${bot.id}${path}` : "/app") : "/app";
+        const href =
+          path && bot
+            ? `${ROUTES.DASHBOARD}/${bot.id}${path}`
+            : ROUTES.DASHBOARD;
         const disabled = Boolean(path) && !bot;
         const active =
-          href === "/app"
+          href === ROUTES.DASHBOARD
             ? pathname === href
             : pathname.startsWith(href);
 

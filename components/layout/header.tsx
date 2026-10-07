@@ -17,7 +17,7 @@ export function Header() {
   const pathname = usePathname();
   if (
     pathname.startsWith(ROUTES.SHOWCASE) ||
-    pathname.startsWith("/app") ||
+    pathname.startsWith(ROUTES.DASHBOARD) ||
     pathname.startsWith("/widget")
   ) {
     return null;

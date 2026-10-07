@@ -4,6 +4,7 @@ export const ROUTES = {
   // PUBLIC ROUTES
   HOME: "/",
   SHOWCASE: "/showcase",
+  DASHBOARD: "/dashboard",
   SIGN_IN: "/sign-in",
   UNAUTHENTICATED: "/unauthenticated",
 } as const;

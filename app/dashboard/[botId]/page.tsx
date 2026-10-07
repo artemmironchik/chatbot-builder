@@ -8,6 +8,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { ROUTES } from "~/constants/routes";
+
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 
@@ -63,19 +65,19 @@ async function BotOverviewContent({
   const actions = [
     {
       description: "Upload PDFs or text files and review processing status.",
-      href: `/app/${bot.id}/knowledge`,
+      href: `${ROUTES.DASHBOARD}/${bot.id}/knowledge`,
       icon: BookOpenIcon,
       title: "Add knowledge",
     },
     {
       description: "Try questions and verify the sources behind answers.",
-      href: `/app/${bot.id}/playground`,
+      href: `${ROUTES.DASHBOARD}/${bot.id}/playground`,
       icon: MessageSquareTextIcon,
       title: "Test your assistant",
     },
     {
       description: "Copy a script tag to add the chat to your website.",
-      href: `/app/${bot.id}/install`,
+      href: `${ROUTES.DASHBOARD}/${bot.id}/install`,
       icon: Code2Icon,
       title: "Install on your site",
     },
@@ -97,7 +99,7 @@ async function BotOverviewContent({
           </p>
         </div>
         <Button
-          render={<Link href={`/app/${bot.id}/settings`} />}
+          render={<Link href={`${ROUTES.DASHBOARD}/${bot.id}/settings`} />}
           variant="outline"
         >
           Edit settings
@@ -153,7 +155,7 @@ async function BotOverviewContent({
             </p>
           </div>
           <Button
-            render={<Link href={`/app/${bot.id}/knowledge`} />}
+            render={<Link href={`${ROUTES.DASHBOARD}/${bot.id}/knowledge`} />}
             size="sm"
             variant="outline"
           >
