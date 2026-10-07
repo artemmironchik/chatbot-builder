@@ -51,6 +51,19 @@ AI: use an AI API for chatbot responses. The provider is not fixed by the projec
 ## Commands
 `pnpm format` (format + typecheck) | `pnpm lint` (Ultracite/Biome) | `pnpm typecheck` | `pnpm build` | `pnpm shadcn`
 
+## GitHub workflow
+- Author commits as Artem Mironchik `<tawerka.power@gmail.com>`. Check the local
+  author before committing and authenticate pushes as GitHub account
+  `artemmironchik`.
+- Use [qoomon's Conventional Commits format](https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13):
+  `<type>(<optional scope>): <imperative, lowercase description>`. Omit the
+  scope when it adds no value.
+- Make feature work and other non-urgent changes on dedicated branches. Push
+  them and open pull requests to `main`.
+- Push directly to `main` only for urgent fixes.
+- After every push, verify the remote branch commit SHA and author. For pull
+  requests, verify the source branch and `main` target.
+
 ## Conventions
 - Use the `~/` alias for internal imports; import directly, with no barrel/index re-exports.
 - Biome style: double quotes, 2 spaces, 80 characters.
