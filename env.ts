@@ -9,6 +9,8 @@ export const env = createEnv({
    */
   client: {
     NEXT_PUBLIC_BASE_URL: z.url(),
+    NEXT_PUBLIC_SUPABASE_URL: z.url().optional(),
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1).optional(),
     NEXT_PUBLIC_ENV: z.enum(["PROD", "DEV", "LOCAL"]).default("LOCAL"),
   },
   /**
@@ -24,6 +26,8 @@ export const env = createEnv({
   runtimeEnv: {
     IS_SCAN_MODE: process.env.IS_SCAN_MODE,
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
+    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV,
     NODE_ENV: process.env.NODE_ENV,
   },
