@@ -1,0 +1,199 @@
+import {
+  ArrowRightIcon,
+  BotIcon,
+  FileTextIcon,
+  MessageCircleIcon,
+} from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+import { CreateBotForm } from "~/components/dashboard/create-bot-form";
+
+import { Button } from "~/ui/button";
+import { Card } from "~/ui/card";
+
+import { requireUser } from "~/lib/supabase/auth";
+
+export const dynamic = "force-dynamic";
+
+export default async function DashboardPage() {
+  const user = await requireUser();
+  const { data: bots, error } = await user.supabase
+    .from("bots")
+    .select("id,name,description,is_public,created_at")
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    return (
+      <Card className="gap-3 p-6">
+        <h1 className="font-heading font-semibold text-2xl">
+          Workspace unavailable
+        </h1>
+        <p className="text-muted-foreground text-sm leading-6">
+          Check that the database migration has been applied to your Supabase
+          project, then reload this page.
+        </p>
+      </Card>
+    );
+  }
+
+  const bot = bots?.[0];
+  const { count: documentCount } = bot
+    ? await user.supabase
+        .from("documents")
+        .select("id", { count: "exact", head: true })
+        .eq("bot_id", bot.id)
+    : { count: 0 };
+  const periodStart = `${new Date().toISOString().slice(0, 7)}-01`;
+  const { data: usage } = await user.supabase
+    .from("monthly_usage")
+    .select("question_count")
+    .eq("owner_id", user.id)
+    .eq("period_start", periodStart)
+    .maybeSingle();
+
+  return (
+    <div className="flex flex-col gap-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <p className="font-medium text-primary text-xs uppercase tracking-wide">
+            Workspace
+          </p>
+          <h1 className="font-heading font-semibold text-3xl tracking-tight">
+            Your chatbot workspace
+          </h1>
+          <p className="max-w-2xl text-muted-foreground text-sm leading-6">
+            Add your company knowledge, try customer questions, then put the
+            assistant on your website.
+          </p>
+        </div>
+        <span className="rounded-full border bg-card px-3 py-1.5 font-medium text-sm">
+          Free plan
+        </span>
+      </header>
+
+      {bot ? (
+        <>
+          <section
+            aria-label="Plan usage"
+            className="grid gap-3 sm:grid-cols-3"
+          >
+            <UsageCard
+              icon={<BotIcon aria-hidden="true" className="size-4" />}
+              label="Chatbots"
+              value="1 / 1"
+            />
+            <UsageCard
+              icon={<FileTextIcon aria-hidden="true" className="size-4" />}
+              label="Knowledge files"
+              value={`${documentCount ?? 0} / 3`}
+            />
+            <UsageCard
+              icon={<MessageCircleIcon aria-hidden="true" className="size-4" />}
+              label="Questions this month"
+              value={`${usage?.question_count ?? 0} / 100`}
+            />
+          </section>
+          <Card className="gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 flex-col gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-semibold text-xl">{bot.name}</h2>
+                <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground text-xs">
+                  {bot.is_public ? "Published" : "Draft"}
+                </span>
+              </div>
+              <p className="text-muted-foreground text-sm leading-6">
+                {bot.description || "Add a short description in settings."}
+              </p>
+            </div>
+            <Button render={<Link href={`/app/${bot.id}`} />}>
+              Open chatbot
+              <ArrowRightIcon />
+            </Button>
+          </Card>
+          <section className="grid gap-4 md:grid-cols-2">
+            <QuickStartCard
+              description="Add up to three PDFs or text files and see their processing status."
+              href={`/app/${bot.id}/knowledge`}
+              label="Add knowledge"
+              number="01"
+            />
+            <QuickStartCard
+              description="Ask questions against your company documents and check their sources."
+              href={`/app/${bot.id}/playground`}
+              label="Try a question"
+              number="02"
+            />
+          </section>
+        </>
+      ) : (
+        <Card className="gap-6 p-6 sm:p-8">
+          <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <BotIcon aria-hidden="true" className="size-6" />
+          </div>
+          <div className="flex flex-col gap-2">
+            <h2 className="font-heading font-semibold text-2xl">
+              Create your first chatbot
+            </h2>
+            <p className="max-w-2xl text-muted-foreground text-sm leading-6">
+              Start with one assistant, three private knowledge files, and 100
+              customer questions each month. You can publish it when it is
+              ready.
+            </p>
+          </div>
+          <CreateBotForm />
+        </Card>
+      )}
+    </div>
+  );
+}
+
+function UsageCard({
+  icon,
+  label,
+  value,
+}: {
+  icon: ReactNode;
+  label: string;
+  value: string;
+}) {
+  return (
+    <Card className="gap-3 p-5">
+      <div className="flex items-center gap-2 text-muted-foreground text-sm">
+        {icon}
+        {label}
+      </div>
+      <p className="font-heading font-semibold text-2xl tabular-nums">
+        {value}
+      </p>
+    </Card>
+  );
+}
+
+function QuickStartCard({
+  description,
+  href,
+  label,
+  number,
+}: {
+  description: string;
+  href: string;
+  label: string;
+  number: string;
+}) {
+  return (
+    <Link className="group block" href={href}>
+      <Card className="h-full gap-4 p-5 transition-colors group-hover:border-primary/40 sm:p-6">
+        <span className="flex size-9 items-center justify-center rounded-full bg-primary/10 font-medium font-mono text-primary text-sm">
+          {number}
+        </span>
+        <div className="flex flex-col gap-2">
+          <h2 className="font-semibold text-lg">{label}</h2>
+          <p className="text-muted-foreground text-sm leading-6">
+            {description}
+          </p>
+        </div>
+      </Card>
+    </Link>
+  );
+}

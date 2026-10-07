@@ -3,11 +3,13 @@ import { cookies } from "next/headers";
 
 import { getSupabaseConfig } from "~/lib/supabase/config";
 
+import type { Database } from "~/types/database";
+
 export async function createClient() {
   const { anonKey, url } = getSupabaseConfig();
   const cookieStore = await cookies();
 
-  return createServerClient(url, anonKey, {
+  return createServerClient<Database>(url, anonKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll();
