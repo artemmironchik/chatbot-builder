@@ -11,8 +11,8 @@
   --background: var(--color-white);
   --foreground: var(--color-neutral-800);
 
-  --primary: var(--color-neutral-800);
-  --primary-foreground: var(--color-neutral-50);
+  --primary: var(--color-emerald-700);
+  --primary-foreground: var(--color-white);
 
   --secondary: --alpha(var(--color-black) / 5%);
   --secondary-foreground: var(--color-neutral-800);
@@ -73,8 +73,8 @@
     var(--sidebar)
   );
 
-  --sidebar-primary: var(--color-neutral-800);
-  --sidebar-primary-foreground: var(--color-neutral-50);
+  --sidebar-primary: var(--color-emerald-700);
+  --sidebar-primary-foreground: var(--color-white);
 
   --sidebar-accent: --alpha(var(--color-black) / 5%);
   --sidebar-accent-foreground: var(--color-neutral-800);
@@ -117,8 +117,8 @@
   );
   --foreground: var(--color-neutral-100);
 
-  --primary: var(--color-neutral-100);
-  --primary-foreground: var(--color-neutral-800);
+  --primary: var(--color-emerald-400);
+  --primary-foreground: var(--color-neutral-950);
 
   --secondary: --alpha(var(--color-white) / 5%);
   --secondary-foreground: var(--color-neutral-100);
@@ -185,8 +185,8 @@
     var(--sidebar)
   );
 
-  --sidebar-primary: var(--color-neutral-100);
-  --sidebar-primary-foreground: var(--color-neutral-800);
+  --sidebar-primary: var(--color-emerald-400);
+  --sidebar-primary-foreground: var(--color-neutral-950);
 
   --sidebar-accent: --alpha(var(--color-white) / 5%);
   --sidebar-accent-foreground: var(--color-neutral-100);

@@ -16,8 +16,9 @@ import { cn } from "~/lib/cn";
 import { FONT_FAMILY } from "~/styles/fonts";
 
 export const metadata: Metadata = {
-  description: "A modern Next.js template with a built-in UI showcase.",
-  title: "Template",
+  description:
+    "Turn your company knowledge into clear, source-backed answers for your customers.",
+  title: "Answerly — helpful answers from your knowledge",
 };
 
 export default function RootLayout({ children }: Readonly<PropsWithChildren>) {
