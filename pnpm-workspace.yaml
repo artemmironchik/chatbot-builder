@@ -1,0 +1,14 @@
+# Not a monorepo — this file exists only for the settings below, but pnpm 11 requires a non-empty `packages` list whenever the file is present.
+packages:
+  - .
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+# Version-pinned so the exclusion lapses on the next bump instead of disabling the cooldown for these packages permanently. Separate policy from `trustPolicyExclude` below; both packages need listing because exclusions do not cascade to transitive deps.
+minimumReleaseAgeExclude:
+  - '@tanstack/react-table@9.1.0'
+  - '@tanstack/table-core@9.1.0'
+trustPolicyExclude:
+  - react-redux
+  - reselect

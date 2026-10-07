@@ -1,0 +1,146 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/react",
+    "ultracite/biome/next"
+  ],
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**/*.{js,mjs,ts,tsx,svg}",
+      "!!node_modules",
+      "!!.next/**/*",
+      "!!dist",
+      "!!public",
+      "!!.claude",
+      "!!docs/reference"
+    ]
+  },
+  "formatter": {
+    "lineEnding": "lf",
+    "formatWithErrors": true,
+    "indentWidth": 2,
+    "indentStyle": "space",
+    "lineWidth": 80
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "jsxQuoteStyle": "double",
+      "trailingCommas": "es5"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true,
+      "allowWrongLineComments": true,
+      "cssModules": false
+    },
+    "linter": {
+      "enabled": true
+    }
+  },
+  "linter": {
+    "rules": {
+      "a11y": {
+        "useFocusableInteractive": "off",
+        "useAriaPropsForRole": "off",
+        "noSvgWithoutTitle": "off",
+        "useSemanticElements": "off",
+        "useKeyWithClickEvents": "off",
+        "noNoninteractiveElementInteractions": "off",
+        "useAnchorContent": "off"
+      },
+      "performance": {
+        "noNamespaceImport": "off",
+        "noBarrelFile": "off",
+        "useTopLevelRegex": "off",
+        "noJsxPropsBind": "off",
+        "noAwaitInLoops": "off"
+      },
+      "style": {
+        "useCollapsedIf": "off",
+        "noNestedTernary": "off",
+        "useBlockStatements": "off",
+        "noMagicNumbers": "off",
+        "noNonNullAssertion": "off",
+        "noExportedImports": "off",
+        "useConsistentTypeDefinitions": "off",
+        "noParameterAssign": "off",
+        "noSubstr": "off",
+        "useDestructuring": "off",
+        "noIncrementDecrement": "off"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "off",
+        "noUnknownAtRules": "off",
+        "useIterableCallbackReturn": "off",
+        "noBitwiseOperators": "off",
+        "noAssignInExpressions": "off",
+        "noEmptyBlockStatements": "off",
+        "noEqualsToNull": "off",
+        "noUnnecessaryConditions": "off",
+        "noShadow": "off",
+        "noLeakedRender": "off"
+      },
+      "complexity": {
+        "noForEach": "warn",
+        "noExcessiveCognitiveComplexity": "off"
+      }
+    }
+  },
+  "assist": {
+    "actions": {
+      // Alphabetizing object keys reorders TanStack Query mutation callbacks (`onError` before `onMutate`), which breaks the contextual inference that flows `onMutate`'s return into `onError`'s `context` param — turning it `unknown`. Disable it (ultracite's core config enables it).
+      "source": {
+        "useSortedKeys": "off",
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              ":NODE:",
+              ":BLANK_LINE:",
+              ":PACKAGE:",
+              ":BLANK_LINE:",
+              "~/app/**",
+              ":BLANK_LINE:",
+              "~/features/**",
+              ":BLANK_LINE:",
+              "~/components/**",
+              ":BLANK_LINE:",
+              "~/ui/**",
+              ":BLANK_LINE:",
+              "~/hooks/**",
+              ":BLANK_LINE:",
+              "~/i18n/**",
+              ":BLANK_LINE:",
+              "~/lib/**",
+              ":BLANK_LINE:",
+              "~/prisma/**",
+              ":BLANK_LINE:",
+              "~/schemas/**",
+              ":BLANK_LINE:",
+              "~/scripts/**",
+              ":BLANK_LINE:",
+              "~/styles/**",
+              ":BLANK_LINE:",
+              "~/types/**",
+              ":BLANK_LINE:",
+              "~/constants/**",
+              ":BLANK_LINE:",
+              "~/utils/**",
+              ":BLANK_LINE:",
+              "~/**",
+              ":BLANK_LINE:"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,651 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+@plugin "@igorkowalczyk/is-browser";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant skeleton-pulse (&:is([data-skeleton="pulse"] *));
+
+:root {
+  /* Semantic colors */
+  --background: var(--color-white);
+  --foreground: var(--color-neutral-800);
+
+  --primary: var(--color-neutral-800);
+  --primary-foreground: var(--color-neutral-50);
+
+  --secondary: --alpha(var(--color-black) / 5%);
+  --secondary-foreground: var(--color-neutral-800);
+
+  --muted: --alpha(var(--color-black) / 5%);
+  --muted-foreground: color-mix(
+    in srgb,
+    var(--color-neutral-500) 90%,
+    var(--color-black)
+  );
+
+  --accent: --alpha(var(--color-black) / 5%);
+  --accent-foreground: var(--color-neutral-800);
+
+  --destructive: var(--color-red-500);
+  --destructive-foreground: var(--color-red-700);
+  /* Foreground for use ON destructive fill (button.destructive,
+   * badge.destructive). --destructive-foreground fails AA on red-500. */
+  --destructive-on-fill: var(--color-white);
+
+  --info: var(--color-blue-500);
+  --info-foreground: var(--color-blue-700);
+
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-700);
+
+  --warning: var(--color-amber-500);
+  --warning-foreground: var(--color-amber-700);
+
+  /* Surfaces */
+  --card: color-mix(in srgb, var(--background) 95%, var(--color-foreground));
+  --card-foreground: var(--color-neutral-800);
+
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-neutral-800);
+
+  --code: var(--color-white);
+  --code-foreground: var(--foreground);
+  --code-highlight: --alpha(var(--color-black) / 5%);
+
+  /* Borders & focus */
+  --border: var(--color-foreground);
+  --input: var(--color-foreground);
+  --ring: var(--color-foreground);
+
+  /* Charts */
+  --chart-1: var(--color-orange-600);
+  --chart-2: var(--color-teal-600);
+  --chart-3: var(--color-cyan-900);
+  --chart-4: var(--color-amber-400);
+  --chart-5: var(--color-amber-500);
+
+  /* Sidebar */
+  --sidebar: var(--color-neutral-50);
+  --sidebar-foreground: color-mix(
+    in srgb,
+    var(--color-neutral-800) 65%,
+    var(--sidebar)
+  );
+
+  --sidebar-primary: var(--color-neutral-800);
+  --sidebar-primary-foreground: var(--color-neutral-50);
+
+  --sidebar-accent: --alpha(var(--color-black) / 5%);
+  --sidebar-accent-foreground: var(--color-neutral-800);
+
+  --sidebar-border: --alpha(var(--color-black) / 5%);
+  --sidebar-ring: var(--color-neutral-400);
+
+  /* Modal scrim — single source for dialog/drawer/sheet/command/tour
+   * backdrops. Always black; not theme-flipped. */
+  --overlay: --alpha(var(--color-black) / 30%);
+
+  /* Subtle surface tint — dim wash applied on top of the page background.
+   * Used by badge.outline, alert.default, toggle.outline. Dark variant uses
+   * white-leak compensation (1.5× alpha at L*-cube-root). */
+  --surface-tint: --alpha(var(--color-foreground) / 5%);
+
+  /* Stronger surface tint — toggle press, autofill highlight, any control
+   * that needs visible "active" weight without a full intent fill. */
+  --surface-tint-strong: --alpha(var(--color-foreground) / 10%);
+
+  /* Shadow primitives — single source for inner glow + inset chrome. Edit
+   * here, propagates to every consumer (surface-glow / surface-glow
+   * utilities, plus `inset-shadow-(--var)` and `drop-shadow-(--var)`
+   * callsites). All alphas on the /5 grid: only 5%, 10%, 15%, 50% appear. */
+  --inset-shadow-rim: 0 1px --alpha(var(--color-white) / 15%);
+  --inset-shadow-press: 0 1px --alpha(var(--color-black) / 10%);
+  --drop-shadow-cursor: 0 1px 1px --alpha(var(--color-black) / 50%);
+
+  /* Full-viewport scrim — used by cropper to dim everything outside its
+   * frame via a 9999em spread. Theme-stable (always black). */
+  --shadow-mask: 0 0 0 9999em --alpha(var(--color-black) / 50%);
+}
+
+.dark {
+  /* Semantic colors */
+  --background: color-mix(
+    in srgb,
+    var(--color-neutral-950) 95%,
+    var(--color-white)
+  );
+  --foreground: var(--color-neutral-100);
+
+  --primary: var(--color-neutral-100);
+  --primary-foreground: var(--color-neutral-800);
+
+  --secondary: --alpha(var(--color-white) / 5%);
+  --secondary-foreground: var(--color-neutral-100);
+
+  --muted: --alpha(var(--color-white) / 5%);
+  --muted-foreground: color-mix(
+    in srgb,
+    var(--color-neutral-500) 90%,
+    var(--color-white)
+  );
+
+  --accent: --alpha(var(--color-white) / 5%);
+  --accent-foreground: var(--color-neutral-100);
+
+  --destructive: color-mix(
+    in srgb,
+    var(--color-red-500) 90%,
+    var(--color-white)
+  );
+  --destructive-foreground: var(--color-red-400);
+  --destructive-on-fill: var(--color-white);
+
+  --info: var(--color-blue-500);
+  --info-foreground: var(--color-blue-400);
+
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-400);
+
+  --warning: var(--color-amber-500);
+  --warning-foreground: var(--color-amber-400);
+
+  /* Surfaces */
+  --card: color-mix(in srgb, var(--background) 95%, var(--color-white));
+  --card-foreground: var(--color-neutral-100);
+
+  --popover: color-mix(in srgb, var(--background) 95%, var(--color-white));
+  --popover-foreground: var(--color-neutral-100);
+
+  --code: color-mix(in srgb, var(--background) 95%, var(--color-white));
+  --code-foreground: var(--foreground);
+  --code-highlight: --alpha(var(--color-white) / 5%);
+
+  /* Borders & focus */
+  --border: var(--color-foreground);
+  --input: var(--color-foreground);
+  --ring: var(--color-foreground);
+
+  /* Charts */
+  --chart-1: var(--color-blue-700);
+  --chart-2: var(--color-emerald-500);
+  --chart-3: var(--color-amber-500);
+  --chart-4: var(--color-purple-500);
+  --chart-5: var(--color-rose-500);
+
+  /* Sidebar */
+  --sidebar: color-mix(
+    in srgb,
+    var(--color-neutral-950) 95%,
+    var(--color-white)
+  );
+  --sidebar-foreground: color-mix(
+    in srgb,
+    var(--color-neutral-100) 65%,
+    var(--sidebar)
+  );
+
+  --sidebar-primary: var(--color-neutral-100);
+  --sidebar-primary-foreground: var(--color-neutral-800);
+
+  --sidebar-accent: --alpha(var(--color-white) / 5%);
+  --sidebar-accent-foreground: var(--color-neutral-100);
+
+  --sidebar-border: --alpha(var(--color-white) / 5%);
+  --sidebar-ring: var(--color-neutral-400);
+
+  /* Dark-theme overrides for surface tints (overlay stays black). */
+  --surface-tint: --alpha(var(--color-white) / 5%);
+  --surface-tint-strong: --alpha(var(--color-white) / 10%);
+
+  /* Shadow primitives — dark variants. Offset flips for inner glow (bottom
+   * edge convention; white highlight from above looks wrong on dark surface).
+   * Inset rim/press keep top offset since they paint the controls' top edge.
+   * Drop-shadow stays unchanged across themes (always black, always 50%). */
+  --shadow-glow: 0 -1px --alpha(var(--color-white) / 5%);
+  --inset-shadow-rim: 0 1px --alpha(var(--color-white) / 10%);
+  --inset-shadow-press: 0 1px --alpha(var(--color-black) / 15%);
+}
+
+@theme inline {
+  /* Breakpoints */
+  --breakpoint-xs: 479.98px;
+  --breakpoint-xxs: 374.98px;
+
+  /* Layout */
+  --radius: 0.625rem; /* 10px */
+  --radius-xxs: calc(var(--radius) * 0.2); /* 2px */
+  --radius-xs: calc(var(--radius) * 0.4); /* 4px */
+  --radius-sm: calc(var(--radius) * 0.6); /* 6px */
+  --radius-md: calc(var(--radius) * 0.8); /* 8px */
+  --radius-lg: var(--radius); /* 10px */
+  --radius-xl: calc(var(--radius) * 1.4); /* 14px */
+  --radius-2xl: calc(var(--radius) * 1.8); /* 18px */
+  --radius-3xl: calc(var(--radius) * 2.2); /* 22px */
+  --radius-4xl: calc(var(--radius) * 2.6); /* 26px */
+  /* Inner-radius helpers — one pixel inset from the parent border. Apply on
+   * `::before` highlight pseudos so the inner glow follows the parent corner
+   * minus the 1px border. Generates `rounded-inset-md/lg/xl/2xl`. */
+
+  --radius-inset-xxs: calc(var(--radius-xxs) - 1px);
+  --radius-inset-xs: calc(var(--radius-xs) - 1px);
+  --radius-inset-sm: calc(var(--radius-sm) - 1px);
+  --radius-inset-md: calc(var(--radius-md) - 1px);
+  --radius-inset-lg: calc(var(--radius-lg) - 1px);
+  --radius-inset-xl: calc(var(--radius-xl) - 1px);
+  --radius-inset-2xl: calc(var(--radius-2xl) - 1px);
+
+  /* 1px-inset spacing helpers live as functional utilities below
+   * (`@utility p-inset-*` etc.) so callers can write `p-inset-1.5` with dot
+   * notation matching Tailwind's spacing scale. Paired with --radius-inset-*
+   * for paddings on elements inside a 1px-bordered shell. */
+
+  /* Form-control sizing — single source of truth for text-input height &
+     line-height across Input, NumberField, TagsInput inner field, Mention
+     editor, etc. Selection rectangle height equals line-height, so using
+     `h-field-* leading-field-*` gives every control a consistent full-height
+     selection. Four-step scale; each `size` variant drops one tier at the
+     `sm:` viewport. Spacing namespace generates h-/min-h-/w-/p-/etc.;
+     leading namespace generates leading-*. The leading-field-* values are
+     aliased to spacing-field-* so a single edit to --spacing-field-md
+     propagates everywhere. */
+  --spacing-field-xs: calc(var(--spacing) * 6.5); /* 26px */
+  --spacing-field-sm: calc(var(--spacing) * 7.5); /* 30px */
+  --spacing-field-md: calc(var(--spacing) * 8.5); /* 34px — default */
+  --spacing-field-lg: calc(var(--spacing) * 9.5); /* 38px */
+  --leading-field-xs: var(--spacing-field-xs);
+  --leading-field-sm: var(--spacing-field-sm);
+  --leading-field-md: var(--spacing-field-md);
+  --leading-field-lg: var(--spacing-field-lg);
+
+  /* Typography */
+  --font-weight-inherit: inherit;
+  --font-sans: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  --font-heading: var(--font-heading, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-mono, ui-monospace, monospace);
+  --font-serif: var(--font-serif);
+
+  /* Sub-xs text scale — micro-text for badges, dense table cells, status
+   * indicators. Below Tailwind's text-xs (12px). */
+  --text-2xs: 0.625rem; /* 10px */
+  --text-2xs--line-height: 1rem; /* 16px */
+  --text-3xs: 0.5rem; /* 8px */
+  --text-3xs--line-height: 0.875rem; /* 14px */
+
+  /* Semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* Form-control placeholder / empty-value text. Single source of truth so
+     every input, select, combobox, picker trigger and editable preview
+     paints empty state with the exact same color. */
+  --color-placeholder: --alpha(var(--color-muted-foreground) / 70%);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-on-fill: var(--destructive-on-fill);
+
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  /* Surfaces */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-code: var(--code);
+  --color-code-foreground: var(--code-foreground);
+  --color-code-highlight: var(--code-highlight);
+
+  /* Borders & focus */
+  --color-border: --alpha(var(--border) / 5%);
+  --color-input: --alpha(var(--input) / 10%);
+  --color-ring: --alpha(var(--ring) / 20%);
+
+  /* Slider / gauge / timeline family — single source of truth for track and
+   * range colors. Change these two vars to retheme all control visuals at once.
+   * Track = inactive portion; range = active/filled portion. */
+  --color-field-track: --alpha(var(--input) / 15%);
+  --color-field-range: var(--primary);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Surface tints — register as bg-* utilities. */
+  --color-overlay: var(--overlay);
+  --color-surface-tint: var(--surface-tint);
+  --color-surface-tint-strong: var(--surface-tint-strong);
+
+  /* opacity */
+  --opacity-disabled: 0.6;
+
+  /* --- Shadow primitives --- */
+  --shadow-glow: 0 1px --alpha(var(--color-black) / 5%);
+
+  /* --- Easings --- */
+  --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* --- Animations --- */
+  --animate-skeleton: skeleton 2s -1s infinite linear;
+  --animate-caret-blink: 1s ease-out infinite caret-blink;
+
+  --animate-spin-around: spin-around 0.8s linear infinite;
+  --animate-marquee-left: marquee-left var(--marquee-duration) linear
+    var(--marquee-loop-count);
+  --animate-marquee-right: marquee-right var(--marquee-duration) linear
+    var(--marquee-loop-count);
+  --animate-marquee-up: marquee-up var(--marquee-duration) linear
+    var(--marquee-loop-count);
+  --animate-marquee-down: marquee-down var(--marquee-duration) linear
+    var(--marquee-loop-count);
+
+  @keyframes skeleton {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @keyframes caret-blink {
+    0%,
+    70%,
+    to {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes spin-around {
+    0% {
+      transform: rotate(-90deg);
+    }
+    100% {
+      transform: rotate(270deg);
+    }
+  }
+  @keyframes marquee-left {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(calc(-100% - var(--marquee-gap)));
+    }
+  }
+  @keyframes marquee-right {
+    0% {
+      transform: translateX(calc(-100% - var(--marquee-gap)));
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+  @keyframes marquee-up {
+    0% {
+      transform: translateY(0%);
+    }
+    100% {
+      transform: translateY(calc(-100% - var(--marquee-gap)));
+    }
+  }
+  @keyframes marquee-down {
+    0% {
+      transform: translateY(calc(-100% - var(--marquee-gap)));
+    }
+    100% {
+      transform: translateY(0%);
+    }
+  }
+}
+
+@utility fixed-padding {
+  padding-right: var(--removed-body-scroll-bar-size);
+}
+
+@utility container {
+  @apply px-5 mx-auto;
+
+  @media (width >= --theme(--breakpoint-xxs)) {
+    @apply max-w-none;
+  }
+
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@utility italic-inherit {
+  font-style: inherit;
+}
+
+@utility rounded-inherit {
+  border-radius: inherit;
+}
+
+/* 1px-inset padding scale — `p-inset-1.5` ≡ `calc(--spacing(1.5) - 1px)`.
+ * Functional utilities so consumers get the full Tailwind spacing scale
+ * (1, 1.5, 2, 2.5, …) without registering one token per step. Pair with
+ * `rounded-inset-*` for chrome inside a 1px-bordered shell. */
+@utility p-inset-* {
+  padding: calc(var(--spacing) * --value(number) - 1px);
+}
+@utility px-inset-* {
+  padding-inline: calc(var(--spacing) * --value(number) - 1px);
+}
+@utility py-inset-* {
+  padding-block: calc(var(--spacing) * --value(number) - 1px);
+}
+@utility pt-inset-* {
+  padding-top: calc(var(--spacing) * --value(number) - 1px);
+}
+@utility pr-inset-* {
+  padding-right: calc(var(--spacing) * --value(number) - 1px);
+}
+@utility pb-inset-* {
+  padding-bottom: calc(var(--spacing) * --value(number) - 1px);
+}
+@utility pl-inset-* {
+  padding-left: calc(var(--spacing) * --value(number) - 1px);
+}
+@utility ps-inset-* {
+  padding-inline-start: calc(var(--spacing) * --value(number) - 1px);
+}
+@utility pe-inset-* {
+  padding-inline-end: calc(var(--spacing) * --value(number) - 1px);
+}
+
+/* Full width minus a 48px (12-spacing) gutter — drawer/sheet bodies that
+ * need to leave breathing room against the viewport edge. */
+@utility w-fill-safe {
+  width: calc(100% - --spacing(12));
+}
+
+@utility h-fill-safe {
+  height: calc(100svh - --spacing(12));
+}
+
+/* Safe-area bottom padding combined with a fixed spacing step. Used by
+ * drawer footer / handle to clear the device home-indicator while keeping
+ * a consistent visual rhythm. */
+@utility pb-safe-4 {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + --spacing(4));
+}
+
+@utility pb-safe-6 {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + --spacing(6));
+}
+
+@utility hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility show-scrollbar {
+  -ms-overflow-style: auto; /* IE and Edge */
+  scrollbar-width: auto; /* Firefox */
+  &::-webkit-scrollbar {
+    display: block;
+  }
+}
+
+@utility visually-hidden {
+  clip: rect(0, 0, 0, 0);
+  @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+}
+
+/* Suppresses the WebKit autofill yellow flash on text inputs by extending the
+ * background-color transition far beyond any realistic interaction window.
+ * Pair with the global `:-webkit-autofill` rule in @layer base. */
+@utility autofill-no-flash {
+  transition: background-color 5000000s ease-in-out 0s;
+}
+
+@utility surface-glow {
+  @apply before:shadow-glow;
+}
+
+@utility focus-ring {
+  @apply outline-hidden ring-2 ring-ring;
+}
+
+@utility error-state {
+  @apply border-destructive ring-destructive/60;
+}
+
+@utility disabled-state {
+  @apply pointer-events-none opacity-disabled;
+}
+
+@layer base {
+  ::-webkit-scrollbar {
+    @apply size-1.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-foreground/20 rounded-full transition-colors;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-foreground/50;
+  }
+
+  @-moz-document url-prefix() {
+    * {
+      scrollbar-color: var(--foregound) transparent;
+      scrollbar-width: thin;
+    }
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:focus {
+    transition:
+      background-color 0s 600000s,
+      color 0s 600000s;
+  }
+
+  * {
+    @apply border-border outline-ring;
+  }
+
+  /* Unify text-selection across <input>/<textarea>/[contenteditable].
+     Browsers draw different defaults for each; a soft translucent fill reads
+     well on both light and dark backgrounds. White text ensures contrast
+     even when the underlying text is muted/gray. */
+  ::selection {
+    color: var(--foreground);
+    background-color: color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  a {
+    @apply transition-colors;
+  }
+
+  a,
+  button,
+  *[role="button"],
+  :not(input)[role="checkbox"],
+  :not(input)[role="radio"],
+  *[role="menuitem"],
+  *[role="menuitemcheckbox"],
+  *[role="menuitemradio"],
+  *[role="option"],
+  *[role="tab"],
+  :not(input)[role="switch"],
+  :not(input)[role="combobox"],
+  :not(input)[role="slider"],
+  *[role="treeitem"] {
+    @apply cursor-pointer active:not-aria-[haspopup]:brightness-80 disabled:cursor-default;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  *[role="button"]:focus-visible,
+  :not(input)[role="checkbox"]:focus-visible,
+  :not(input)[role="radio"]:focus-visible,
+  *[role="menuitem"]:focus-visible,
+  *[role="menuitemcheckbox"]:focus-visible,
+  *[role="menuitemradio"]:focus-visible,
+  *[role="option"]:focus-visible,
+  *[role="tab"]:focus-visible,
+  :not(input)[role="switch"]:focus-visible,
+  :not(input)[role="combobox"]:focus-visible,
+  :not(input)[role="slider"]:focus-visible,
+  *[role="treeitem"]:focus-visible {
+    @apply outline-hidden ring-2 ring-ring;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    @apply font-mono;
+  }
+}
