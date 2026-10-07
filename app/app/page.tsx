@@ -5,7 +5,7 @@ import {
   MessageCircleIcon,
 } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 import { CreateBotForm } from "~/components/dashboard/create-bot-form";
 
@@ -14,9 +14,21 @@ import { Card } from "~/ui/card";
 
 import { requireUser } from "~/lib/supabase/auth";
 
-export const dynamic = "force-dynamic";
+export default function DashboardPage() {
+  return (
+    <Suspense
+      fallback={
+        <p aria-live="polite" className="text-muted-foreground text-sm">
+          Loading workspace…
+        </p>
+      }
+    >
+      <DashboardContent />
+    </Suspense>
+  );
+}
 
-export default async function DashboardPage() {
+async function DashboardContent() {
   const user = await requireUser();
   const { data: bots, error } = await user.supabase
     .from("bots")

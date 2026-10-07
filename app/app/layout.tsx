@@ -1,10 +1,26 @@
-import type { PropsWithChildren } from "react";
+import { type PropsWithChildren, Suspense } from "react";
 
 import { AppShell } from "~/components/layout/app-shell";
 
 import { requireUser } from "~/lib/supabase/auth";
 
-export default async function ProductLayout({ children }: PropsWithChildren) {
+export default function ProductLayout({ children }: PropsWithChildren) {
+  return (
+    <Suspense
+      fallback={
+        <div className="container flex-1 py-8">
+          <p aria-live="polite" className="text-muted-foreground text-sm">
+            Loading workspace…
+          </p>
+        </div>
+      }
+    >
+      <WorkspaceShell>{children}</WorkspaceShell>
+    </Suspense>
+  );
+}
+
+async function WorkspaceShell({ children }: PropsWithChildren) {
   const user = await requireUser();
   const { data } = await user.supabase
     .from("bots")

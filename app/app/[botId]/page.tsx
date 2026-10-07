@@ -6,15 +6,32 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 
 import { requireUser } from "~/lib/supabase/auth";
 
-export const dynamic = "force-dynamic";
+export default function BotOverviewPage({
+  params,
+}: {
+  params: Promise<{ botId: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <p aria-live="polite" className="text-muted-foreground text-sm">
+          Loading chatbot…
+        </p>
+      }
+    >
+      <BotOverviewContent params={params} />
+    </Suspense>
+  );
+}
 
-export default async function BotOverviewPage({
+async function BotOverviewContent({
   params,
 }: {
   params: Promise<{ botId: string }>;
