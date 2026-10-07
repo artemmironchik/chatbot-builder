@@ -29,7 +29,7 @@ async function WorkspaceShell({ children }: PropsWithChildren) {
     .limit(1);
 
   return (
-    <AppShell bot={data?.[0] ?? null} email={user.email}>
+    <AppShell bot={data?.[0] ?? null} email={user.email} name={user.name}>
       {children}
     </AppShell>
   );

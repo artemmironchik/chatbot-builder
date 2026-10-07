@@ -8,7 +8,7 @@ import { Button } from "~/ui/button";
 
 import { createClient } from "~/lib/supabase/client";
 
-export function SignOutButton() {
+export function SignOutButton({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
 
@@ -22,14 +22,16 @@ export function SignOutButton() {
 
   return (
     <Button
-      className="justify-start"
+      aria-label={compact ? "Sign out" : undefined}
+      className={compact ? "size-9 shrink-0 px-0" : "justify-start"}
       disabled={pending}
       onClick={signOut}
       size="sm"
+      title={compact ? "Sign out" : undefined}
       variant="ghost"
     >
-      <LogOutIcon />
-      Sign out
+      <LogOutIcon aria-hidden="true" />
+      {!compact && "Sign out"}
     </Button>
   );
 }

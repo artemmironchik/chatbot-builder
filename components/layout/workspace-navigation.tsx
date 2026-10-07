@@ -1,0 +1,191 @@
+"use client";
+
+import {
+  BookOpenIcon,
+  Code2Icon,
+  LayoutDashboardIcon,
+  MenuIcon,
+  MessageSquareTextIcon,
+  Settings2Icon,
+} from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+
+import { SignOutButton } from "~/components/auth/sign-out-button";
+import type { BotRow } from "~/types/database";
+import { Button } from "~/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "~/ui/sheet";
+
+import { cn } from "~/lib/cn";
+
+const navigation = [
+  { icon: LayoutDashboardIcon, label: "Overview", path: "" },
+  { icon: BookOpenIcon, label: "Knowledge", path: "/knowledge" },
+  { icon: MessageSquareTextIcon, label: "Playground", path: "/playground" },
+  { icon: Code2Icon, label: "Install widget", path: "/install" },
+  { icon: Settings2Icon, label: "Settings", path: "/settings" },
+] as const;
+
+type WorkspaceNavigationProps = {
+  bot: Pick<BotRow, "id" | "name"> | null;
+  email: string;
+  name: string;
+};
+
+export function WorkspaceNavigation({
+  bot,
+  email,
+  name,
+}: WorkspaceNavigationProps) {
+  const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  return (
+    <>
+      <div className="flex items-center justify-between gap-3 lg:hidden">
+        <div className="flex min-w-0 flex-col gap-1">
+          <Link className="font-semibold text-foreground" href="/app">
+            Answerly
+          </Link>
+          <p className="truncate text-muted-foreground text-xs">
+            {bot?.name ?? "Your workspace"}
+          </p>
+        </div>
+        <Sheet onOpenChange={setMobileMenuOpen} open={mobileMenuOpen}>
+          <SheetTrigger
+            render={
+              <Button
+                aria-label="Open workspace menu"
+                className="size-10"
+                size="sm"
+                variant="outline"
+              />
+            }
+          >
+            <MenuIcon aria-hidden="true" className="size-5" />
+          </SheetTrigger>
+          <SheetContent
+            className="max-w-[18rem] gap-0 p-0 motion-reduce:transition-none"
+            side="left"
+          >
+            <SheetHeader className="border-b pe-12 text-left">
+              <SheetTitle>Answerly</SheetTitle>
+              <SheetDescription>
+                {bot?.name ?? "Your workspace"}
+              </SheetDescription>
+            </SheetHeader>
+            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-4">
+              <WorkspaceLinks
+                bot={bot}
+                onNavigate={() => setMobileMenuOpen(false)}
+                pathname={pathname}
+              />
+              <div className="mt-auto border-t pt-4">
+                <AccountProfile email={email} name={name} />
+              </div>
+            </div>
+          </SheetContent>
+        </Sheet>
+      </div>
+
+      <aside className="hidden flex-col gap-5 lg:sticky lg:top-24 lg:flex lg:h-[calc(100svh-8rem)]">
+        <div className="flex flex-col gap-1">
+          <Link className="font-semibold text-foreground" href="/app">
+            Answerly
+          </Link>
+          <p className="truncate text-muted-foreground text-xs">
+            {bot?.name ?? "Your workspace"}
+          </p>
+        </div>
+        <WorkspaceLinks bot={bot} pathname={pathname} />
+        <div className="mt-auto border-t pt-4">
+          <AccountProfile compact email={email} name={name} />
+        </div>
+      </aside>
+    </>
+  );
+}
+
+function WorkspaceLinks({
+  bot,
+  onNavigate,
+  pathname,
+}: {
+  bot: WorkspaceNavigationProps["bot"];
+  onNavigate?: () => void;
+  pathname: string;
+}) {
+  return (
+    <nav aria-label="Workspace" className="flex flex-col gap-1">
+      {navigation.map(({ icon: Icon, label, path }) => {
+        const href = path ? (bot ? `/app/${bot.id}${path}` : "/app") : "/app";
+        const disabled = Boolean(path) && !bot;
+        const active =
+          href === "/app"
+            ? pathname === href
+            : pathname.startsWith(href);
+
+        return (
+          <Link
+            aria-current={active ? "page" : undefined}
+            aria-disabled={disabled}
+            className={cn(
+              "inline-flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors",
+              active
+                ? "bg-muted font-medium text-foreground"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              "aria-disabled:pointer-events-none aria-disabled:opacity-50"
+            )}
+            href={href}
+            key={label}
+            onClick={onNavigate}
+          >
+            <Icon aria-hidden="true" className="size-4" />
+            {label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+function AccountProfile({
+  compact = false,
+  email,
+  name,
+}: {
+  compact?: boolean;
+  email: string;
+  name: string;
+}) {
+  const initials = name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+
+  return (
+    <div className="flex min-w-0 items-center gap-2.5">
+      <span
+        aria-hidden="true"
+        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 font-medium text-primary text-xs"
+      >
+        {initials}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate font-medium text-foreground text-sm">{name}</p>
+        <p className="truncate text-muted-foreground text-xs">{email}</p>
+      </div>
+      <SignOutButton compact={compact} />
+    </div>
+  );
+}
