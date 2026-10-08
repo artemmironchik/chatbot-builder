@@ -1,4 +1,5 @@
 export type BotRow = {
+  instructions: string;
   created_at: string;
   description: string;
   greeting: string;

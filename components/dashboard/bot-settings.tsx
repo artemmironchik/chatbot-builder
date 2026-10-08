@@ -1,0 +1,193 @@
+"use client";
+import {
+  CheckIcon,
+  LoaderCircleIcon,
+  MessageCircleIcon,
+  SaveIcon,
+} from "lucide-react";
+import { useRouter } from "next/navigation";
+import { type FormEvent, useState } from "react";
+
+import { Button } from "~/ui/button";
+import { Card } from "~/ui/card";
+import { Input } from "~/ui/input";
+import { Label } from "~/ui/label";
+import { Textarea } from "~/ui/textarea";
+
+import { clientRequest } from "~/lib/client-request";
+
+import type { BotRow } from "~/types/database";
+
+import { tryCatch } from "~/utils/try-catch";
+
+type Settings = Pick<
+  BotRow,
+  "name" | "description" | "greeting" | "instructions" | "theme_color"
+>;
+export function BotSettings({ bot }: { bot: BotRow }) {
+  const router = useRouter();
+  const [values, setValues] = useState<Settings>({
+    name: bot.name,
+    description: bot.description,
+    greeting: bot.greeting,
+    instructions: bot.instructions ?? "",
+    theme_color: bot.theme_color,
+  });
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
+  function update(key: keyof Settings, value: string) {
+    setValues((current) => ({ ...current, [key]: value }));
+    setSaved(false);
+  }
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPending(true);
+    setError("");
+    setSaved(false);
+    const { error: saveError } = await tryCatch(
+      clientRequest(`/api/bots/${bot.id}`, "PATCH", values)
+    );
+    setPending(false);
+    if (saveError) {
+      setError(saveError.message);
+      return;
+    }
+    setSaved(true);
+    router.refresh();
+  }
+  return (
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+      <form className="flex flex-col gap-6" onSubmit={save}>
+        <Card className="gap-5 p-5 sm:p-6">
+          <h2 className="font-heading font-semibold text-lg">
+            Chatbot details
+          </h2>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="settings-name">Chatbot name</Label>
+            <Input
+              id="settings-name"
+              maxLength={60}
+              minLength={2}
+              onChange={(event) => update("name", event.target.value)}
+              required
+              value={values.name}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="settings-description">Description</Label>
+            <Input
+              aria-label="Description"
+              id="settings-description"
+              maxLength={240}
+              onChange={(event) => update("description", event.target.value)}
+              placeholder="Help customers with orders and returns"
+              value={values.description}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="settings-greeting">Welcome message</Label>
+            <Textarea
+              id="settings-greeting"
+              maxLength={240}
+              onChange={(event) => update("greeting", event.target.value)}
+              required
+              value={values.greeting}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="settings-instructions">Response style</Label>
+            <Textarea
+              aria-label="Response style"
+              id="settings-instructions"
+              maxLength={1000}
+              onChange={(event) => update("instructions", event.target.value)}
+              placeholder="Be warm, clear, and concise."
+              value={values.instructions}
+            />
+            <p className="text-muted-foreground text-xs">
+              Set the tone. Answers will stay grounded in your knowledge.
+            </p>
+          </div>
+        </Card>
+        <Card className="gap-4 p-5 sm:p-6">
+          <h2 className="font-heading font-semibold text-lg">Appearance</h2>
+          <div className="flex items-center gap-3">
+            <input
+              aria-label="Choose accent color"
+              className="size-10 cursor-pointer rounded-lg border bg-transparent p-1"
+              onChange={(event) => update("theme_color", event.target.value)}
+              type="color"
+              value={values.theme_color}
+            />
+            <div className="flex flex-col gap-1">
+              <Label htmlFor="settings-color">Accent color</Label>
+              <Input
+                id="settings-color"
+                maxLength={7}
+                onChange={(event) => update("theme_color", event.target.value)}
+                pattern="#[0-9a-fA-F]{6}"
+                required
+                value={values.theme_color}
+              />
+            </div>
+          </div>
+          <p className="text-muted-foreground text-xs">
+            Used for the widget launcher and conversation highlights.
+          </p>
+        </Card>
+        {error ? (
+          <p className="text-destructive text-sm" role="alert">
+            {error}
+          </p>
+        ) : null}
+        <div className="flex flex-wrap items-center justify-end gap-3">
+          {saved ? (
+            <span
+              className="inline-flex items-center gap-1.5 text-sm text-success-foreground"
+              role="status"
+            >
+              <CheckIcon className="size-4" />
+              Changes saved
+            </span>
+          ) : null}
+          <Button disabled={pending} type="submit">
+            {pending ? (
+              <LoaderCircleIcon className="animate-spin" />
+            ) : (
+              <SaveIcon />
+            )}
+            Save changes
+          </Button>
+        </div>
+      </form>
+      <section aria-label="Live preview" className="flex flex-col gap-3">
+        <h2 className="font-medium text-sm">Live preview</h2>
+        <Card className="gap-0 overflow-hidden p-0">
+          <div className="flex items-center gap-3 border-b p-4">
+            <span
+              className="flex size-10 items-center justify-center rounded-xl text-white"
+              style={{ backgroundColor: values.theme_color }}
+            >
+              <MessageCircleIcon className="size-5" />
+            </span>
+            <div>
+              <p className="font-semibold text-sm">
+                {values.name || "Your assistant"}
+              </p>
+              <p className="text-muted-foreground text-xs">Ask a question</p>
+            </div>
+          </div>
+          <div className="min-h-72 p-4">
+            <p className="max-w-[90%] rounded-2xl rounded-tl-md bg-muted p-3 text-sm leading-6">
+              {values.greeting || "Welcome!"}
+            </p>
+          </div>
+          <div className="border-t p-4 text-muted-foreground text-sm">
+            Type your question…
+          </div>
+        </Card>
+      </section>
+    </div>
+  );
+}
