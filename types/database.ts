@@ -38,6 +38,16 @@ export type Database = {
     CompositeTypes: Record<never, never>;
     Enums: Record<never, never>;
     Functions: {
+      rate_bot_answer: {
+        Args: {
+          p_bot_id: string;
+          p_id: string;
+          p_question: string;
+          p_answer: string;
+          p_helpful: boolean;
+        };
+        Returns: boolean;
+      };
       consume_bot_question: {
         Args: { p_bot_id: string };
         Returns: boolean;
@@ -61,6 +71,19 @@ export type Database = {
       };
     };
     Tables: {
+      answer_feedback: Table<
+        {
+          id: string;
+          bot_id: string;
+          owner_id: string;
+          question: string;
+          answer: string;
+          helpful: boolean;
+          created_at: string;
+        },
+        never,
+        never
+      >;
       bots: Table<
         BotRow,
         Omit<BotRow, "created_at" | "id" | "updated_at"> & {

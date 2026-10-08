@@ -7,6 +7,7 @@ import {
   MenuIcon,
   MessageSquareTextIcon,
   Settings2Icon,
+  ThumbsUpIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -35,6 +36,7 @@ const navigation = [
   { icon: LayoutDashboardIcon, label: "Overview", path: "" },
   { icon: BookOpenIcon, label: "Knowledge", path: "/knowledge" },
   { icon: MessageSquareTextIcon, label: "Playground", path: "/playground" },
+  { icon: ThumbsUpIcon, label: "Feedback", path: "/feedback" },
   { icon: Code2Icon, label: "Install widget", path: "/install" },
   { icon: Settings2Icon, label: "Settings", path: "/settings" },
 ] as const;
