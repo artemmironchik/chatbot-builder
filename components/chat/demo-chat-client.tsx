@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-import { AccountButton } from "~/components/auth/account-links";
 import { ChatPanel } from "~/components/chat/chat-panel";
 import { useSignedIn } from "~/components/providers/auth-provider";
 
@@ -50,7 +49,7 @@ export function DemoChatClient({
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex h-full min-h-0 flex-col gap-3">
       <div className="flex flex-wrap gap-2">
         {["What is the return window?", "How long does shipping take?"].map(
           (question) => (
@@ -65,7 +64,7 @@ export function DemoChatClient({
           )
         )}
       </div>
-      <div className="h-140">
+      <div className="min-h-0 flex-1">
         <ChatPanel
           beforeSend={beforeSend}
           color={bot.theme_color}
@@ -83,9 +82,14 @@ export function DemoChatClient({
                   assistant from your own files.
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <AccountButton size="sm">Create free account</AccountButton>
                   <Button
-                    render={<Link href="/sign-in" />}
+                    render={<Link href="/sign-up" target="_top" />}
+                    size="sm"
+                  >
+                    Create free account
+                  </Button>
+                  <Button
+                    render={<Link href="/sign-in" target="_top" />}
                     size="sm"
                     variant="outline"
                   >
