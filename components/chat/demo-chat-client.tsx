@@ -8,12 +8,16 @@ import { useSignedIn } from "~/components/providers/auth-provider";
 
 import { Button } from "~/ui/button";
 
+import type { BotRow } from "~/types/database";
+
 export function DemoChatClient({
   bot,
 }: {
-  bot: { id: string; name: string; greeting: string; theme_color: string };
+  bot: Pick<
+    BotRow,
+    "id" | "name" | "greeting" | "theme_color" | "suggested_questions"
+  >;
 }) {
-  const [suggestion, setSuggestion] = useState("");
   const [limitReached, setLimitReached] = useState(false);
   const attempts = useRef(0);
   const signedIn = useSignedIn();
@@ -50,24 +54,11 @@ export function DemoChatClient({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
-      <div className="flex flex-wrap gap-2">
-        {["What is the return window?", "How long does shipping take?"].map(
-          (question) => (
-            <Button
-              key={question}
-              onClick={() => setSuggestion(question)}
-              size="sm"
-              variant="outline"
-            >
-              {question}
-            </Button>
-          )
-        )}
-      </div>
       <div className="min-h-0 flex-1">
         <ChatPanel
           beforeSend={beforeSend}
           color={bot.theme_color}
+          compact
           composerNotice={
             limitReached && !signedIn ? (
               <div
@@ -102,7 +93,7 @@ export function DemoChatClient({
           endpoint={`/api/widget/${bot.id}/chat`}
           greeting="Hi! Ask me about returns, shipping, or refunds."
           name="Askumo assistant"
-          suggestedQuestion={suggestion}
+          suggestions={bot.suggested_questions}
         />
       </div>
     </div>

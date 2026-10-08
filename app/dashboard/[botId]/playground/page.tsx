@@ -48,6 +48,7 @@ async function PlaygroundContent({
             greeting={bot.greeting}
             name={bot.name}
             setupBotId={botId}
+            suggestions={bot.suggested_questions}
           />
         </div>
       ) : (

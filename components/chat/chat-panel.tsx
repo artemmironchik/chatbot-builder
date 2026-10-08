@@ -1,14 +1,9 @@
 "use client";
 import { ArrowUpIcon, MessageCircleIcon, RotateCcwIcon } from "lucide-react";
-import {
-  type FormEvent,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { AnswerActions } from "~/components/chat/answer-actions";
+import { SuggestedQuestions } from "~/components/chat/suggested-questions";
 import { VoiceInput } from "~/components/chat/voice-input";
 
 import { Button } from "~/ui/button";
@@ -20,6 +15,7 @@ import {
 } from "~/ui/input-group";
 
 import { readAnswerStream } from "~/lib/chat/read-stream";
+import { cn } from "~/lib/cn";
 
 import { tryCatch } from "~/utils/try-catch";
 
@@ -41,6 +37,8 @@ export function ChatPanel({
   beforeSend,
   composerNotice,
   setupBotId,
+  suggestions = [],
+  compact = false,
 }: {
   name: string;
   greeting: string;
@@ -50,6 +48,8 @@ export function ChatPanel({
   beforeSend?: () => boolean;
   composerNotice?: ReactNode;
   setupBotId?: string;
+  suggestions?: string[];
+  compact?: boolean;
 }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState("");
@@ -66,9 +66,8 @@ export function ChatPanel({
     if (messages.length || pending)
       bottom.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [messages, pending]);
-  async function send(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const text = question.trim();
+  async function send(input: string) {
+    const text = input.trim();
     if (!text || pending || voiceBusy) return;
     if (beforeSend && !beforeSend()) return;
     setPending(true);
@@ -158,6 +157,13 @@ export function ChatPanel({
         <p className="max-w-[90%] self-start whitespace-pre-wrap rounded-2xl rounded-tl-md bg-muted p-3 text-sm leading-6">
           {greeting}
         </p>
+        {messages.length === 0 ? (
+          <SuggestedQuestions
+            disabled={pending || voiceBusy}
+            onSelect={send}
+            questions={suggestions}
+          />
+        ) : null}
         {messages
           .filter((message) => message.content)
           .map((message) => (
@@ -216,14 +222,27 @@ export function ChatPanel({
         ) : null}
         <div ref={bottom} />
       </div>
-      <form className="flex flex-col gap-3 border-t p-4" onSubmit={send}>
+      <form
+        className={cn("flex flex-col gap-3 border-t", compact ? "p-3" : "p-4")}
+        onSubmit={(event) => {
+          event.preventDefault();
+          send(question);
+        }}
+      >
         {composerNotice}
         {error ? (
           <p className="text-destructive text-sm" role="alert">
             {error}
           </p>
         ) : null}
-        <InputGroup aria-label="Message composer" className="rounded-3xl">
+        <InputGroup
+          aria-label="Message composer"
+          className={cn(
+            "rounded-3xl",
+            compact &&
+              "[&_[data-slot=textarea]]:max-h-28 [&_[data-slot=textarea]]:min-h-10 [&_[data-slot=textarea]]:py-2 [&_[data-slot=textarea]]:max-sm:min-h-10"
+          )}
+        >
           <InputGroupTextarea
             aria-label="Your question"
             className="flex-1"
@@ -242,6 +261,7 @@ export function ChatPanel({
             }}
             placeholder="Ask a question…"
             required
+            rows={compact ? 1 : undefined}
             value={question}
           />
           <InputGroupAddon align="block-end" className="justify-end gap-2">

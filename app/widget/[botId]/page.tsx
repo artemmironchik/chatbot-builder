@@ -49,9 +49,11 @@ async function WidgetContent({
       ) : (
         <ChatPanel
           color={bot.theme_color}
+          compact
           endpoint={`/api/widget/${botId}/chat`}
           greeting={bot.greeting}
           name={bot.name}
+          suggestions={bot.suggested_questions}
         />
       )}
     </main>
