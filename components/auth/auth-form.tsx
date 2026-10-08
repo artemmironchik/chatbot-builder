@@ -2,72 +2,24 @@
 
 import { ArrowRightIcon, LoaderCircleIcon } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { type FormEvent, useState } from "react";
+import { useActionState } from "react";
 
-import { ROUTES } from "~/constants/routes";
+import { authenticate } from "~/app/auth/actions";
+
 import { Button } from "~/ui/button";
 import { Input } from "~/ui/input";
 import { Label } from "~/ui/label";
 
-import { createClient } from "~/lib/supabase/client";
-
 export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
-  const router = useRouter();
-  const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
   const isSignUp = mode === "sign-up";
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setPending(true);
-    setMessage("");
-    setError("");
-
-    const formData = new FormData(event.currentTarget);
-    const email = String(formData.get("email") ?? "").trim();
-    const password = String(formData.get("password") ?? "");
-
-    try {
-      const supabase = createClient();
-      const result = isSignUp
-        ? await supabase.auth.signUp({
-            email,
-            password,
-            options: {
-              emailRedirectTo: `${window.location.origin}/auth/callback`,
-            },
-          })
-        : await supabase.auth.signInWithPassword({ email, password });
-
-      if (result.error) {
-        setError(result.error.message);
-        return;
-      }
-
-      if (!result.data.session) {
-        setMessage(
-          "Check your email for a confirmation link to finish signing up."
-        );
-        return;
-      }
-
-      router.replace(ROUTES.DASHBOARD);
-      router.refresh();
-    } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "We could not sign you in. Please try again."
-      );
-    } finally {
-      setPending(false);
-    }
-  }
+  const [{ error, message }, formAction, pending] = useActionState(
+    authenticate.bind(null, mode),
+    { error: "", message: "" },
+    isSignUp ? "/sign-up" : "/sign-in"
+  );
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+    <form action={formAction} className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         <Label htmlFor="email">Work email</Label>
         <Input

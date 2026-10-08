@@ -8,5 +8,13 @@ export function GET(request: NextRequest) {
     "/app".length
   )}`;
 
-  return NextResponse.redirect(destination);
+  destination.search = "";
+  destination.hash = "";
+
+  return NextResponse.redirect(destination, {
+    headers: {
+      "Cache-Control": "no-store",
+      "Referrer-Policy": "no-referrer",
+    },
+  });
 }
