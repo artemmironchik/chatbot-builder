@@ -27,7 +27,7 @@ export async function requireUser() {
     typeof claims.user_metadata === "object" && claims.user_metadata !== null
       ? (claims.user_metadata as Record<string, unknown>)
       : {};
-  const nameClaim = [claims.name, metadata.full_name, metadata.name].find(
+  const nameClaim = [metadata.full_name, metadata.name, claims.name].find(
     (value): value is string =>
       typeof value === "string" && value.trim().length > 0
   );

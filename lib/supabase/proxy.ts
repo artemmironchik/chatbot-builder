@@ -32,20 +32,29 @@ export async function updateSession(request: NextRequest) {
   });
 
   const { data, error } = await supabase.auth.getClaims();
-  if (
-    !error &&
-    data?.claims?.sub &&
-    (request.method === "GET" || request.method === "HEAD") &&
-    (request.nextUrl.pathname === "/sign-in" ||
-      request.nextUrl.pathname === "/sign-up")
-  ) {
+  const signedIn = !error && Boolean(data?.claims?.sub);
+  const pathname = request.nextUrl.pathname;
+  const navigation = request.method === "GET" || request.method === "HEAD";
+  const privatePage =
+    pathname === ROUTES.DASHBOARD ||
+    pathname.startsWith(`${ROUTES.DASHBOARD}/`);
+  const authPage = pathname === "/sign-in" || pathname === "/sign-up";
+
+  if (navigation && ((!signedIn && privatePage) || (signedIn && authPage))) {
     const destination = request.nextUrl.clone();
-    destination.pathname = ROUTES.DASHBOARD;
+    const selectedPlan = destination.searchParams.get("plan");
+    destination.pathname = signedIn ? ROUTES.DASHBOARD : ROUTES.SIGN_IN;
     destination.search = "";
-    const redirect = NextResponse.redirect(destination);
-    for (const cookie of response.cookies.getAll()) {
-      redirect.cookies.set(cookie);
+
+    if (signedIn && (selectedPlan === "starter" || selectedPlan === "pro")) {
+      destination.pathname = "/dashboard/billing";
+      destination.searchParams.set("plan", selectedPlan);
     }
+
+    const redirect = NextResponse.redirect(destination);
+    for (const cookie of response.cookies.getAll())
+      redirect.cookies.set(cookie);
+
     return redirect;
   }
   return response;
