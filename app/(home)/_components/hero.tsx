@@ -63,8 +63,8 @@ export function Hero() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <Button render={<Link href="#pricing" />} size="lg">
-              See the free plan
+            <Button render={<Link href="/sign-up" />} size="lg">
+              Start for free
               <ArrowRightIcon />
             </Button>
             <Button
@@ -236,10 +236,10 @@ export function Hero() {
             </ul>
             <Button
               className="mt-auto"
-              render={<Link href="#how-it-works" />}
+              render={<Link href="/sign-up" />}
               variant="outline"
             >
-              See how it works
+              Start for free
             </Button>
           </Card>
           <Card className="flex flex-col gap-5 border-primary/30 p-6">
@@ -290,21 +290,58 @@ export function Hero() {
         </div>
       </section>
 
-      <footer className="flex flex-col gap-4 border-t pt-6 text-muted-foreground text-sm sm:flex-row sm:items-center sm:justify-between">
-        <Link
-          className="inline-flex items-center gap-2 font-semibold text-foreground"
-          href={ROUTES.HOME}
-        >
-          <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
-          Answerly
-        </Link>
-        <p>Helpful answers, grounded in your knowledge.</p>
-        <Link
-          className="underline-offset-4 hover:underline"
-          href={ROUTES.SHOWCASE}
-        >
-          Component showcase
-        </Link>
+      <footer className="flex flex-col gap-8 border-t pt-8 text-sm">
+        <div className="grid gap-8 sm:grid-cols-[1fr_auto_auto] sm:gap-16">
+          <div className="flex flex-col items-start gap-3">
+            <Link
+              className="inline-flex items-center gap-2 font-semibold text-foreground"
+              href={ROUTES.HOME}
+            >
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full bg-primary"
+              />
+              Answerly
+            </Link>
+            <p className="max-w-xs text-muted-foreground leading-6">
+              Helpful answers for your customers, grounded in your company
+              knowledge.
+            </p>
+          </div>
+          <nav aria-label="Product" className="flex flex-col items-start gap-3">
+            <p className="font-medium">Product</p>
+            <Link
+              className="text-muted-foreground hover:text-foreground"
+              href="#how-it-works"
+            >
+              How it works
+            </Link>
+            <Link
+              className="text-muted-foreground hover:text-foreground"
+              href="#pricing"
+            >
+              Pricing
+            </Link>
+          </nav>
+          <nav aria-label="Account" className="flex flex-col items-start gap-3">
+            <p className="font-medium">Get started</p>
+            <Link
+              className="text-muted-foreground hover:text-foreground"
+              href="/sign-up"
+            >
+              Create an account
+            </Link>
+            <Link
+              className="text-muted-foreground hover:text-foreground"
+              href={ROUTES.SIGN_IN}
+            >
+              Sign in
+            </Link>
+          </nav>
+        </div>
+        <p className="border-t pt-5 text-muted-foreground text-xs">
+          © 2026 Answerly. All rights reserved.
+        </p>
       </footer>
     </main>
   );
