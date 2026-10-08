@@ -3,9 +3,10 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
+import { billingReturn } from "~/lib/billing/auth-return";
 import { createClient } from "~/lib/supabase/server";
 
-import { getUrl, ROUTES } from "~/constants/routes";
+import { getUrl } from "~/constants/routes";
 
 import { tryCatch } from "~/utils/try-catch";
 
@@ -28,6 +29,8 @@ async function authenticate(
     };
   }
 
+  const destination = billingReturn(formData.get("plan"));
+
   const credentials = credentialsSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
@@ -46,7 +49,11 @@ async function authenticate(
       return mode === "sign-up"
         ? supabase.auth.signUp({
             ...credentials.data,
-            options: { emailRedirectTo: getUrl("/auth/callback") },
+            options: {
+              emailRedirectTo: getUrl(
+                `/auth/callback?next=${encodeURIComponent(destination)}`
+              ),
+            },
           })
         : supabase.auth.signInWithPassword(credentials.data);
     })()
@@ -70,7 +77,7 @@ async function authenticate(
     };
   }
 
-  redirect(ROUTES.DASHBOARD);
+  redirect(destination);
 }
 
 export async function signIn(previousState: AuthFormState, formData: FormData) {

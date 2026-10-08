@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { AuthForm } from "~/components/auth/auth-form";
+import { AuthEntry } from "~/components/auth/auth-entry";
 
 import { Card } from "~/ui/card";
 
@@ -8,7 +9,11 @@ import { isSupabaseConfigured } from "~/lib/supabase/config";
 
 export const metadata: Metadata = { title: "Create an account | Askumo" };
 
-export default function SignUpPage() {
+export default function SignUpPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const configured = isSupabaseConfigured();
 
   return (
@@ -26,7 +31,9 @@ export default function SignUpPage() {
           </p>
         </div>
         {configured ? (
-          <AuthForm mode="sign-up" />
+          <Suspense fallback={null}>
+            <AuthEntry mode="sign-up" searchParams={searchParams} />
+          </Suspense>
         ) : (
           <p className="rounded-xl border bg-muted/50 p-4 text-muted-foreground text-sm leading-6">
             Add your Supabase project URL and publishable key to the environment

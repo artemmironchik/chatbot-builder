@@ -22,6 +22,11 @@ export async function GET(request: NextRequest) {
     const requestedDestination = new URL(requestedNext, request.url);
     if (requestedDestination.origin === destination.origin) {
       destination.pathname = requestedDestination.pathname;
+      if (requestedDestination.pathname === "/dashboard/billing") {
+        const plan = requestedDestination.searchParams.get("plan");
+        if (plan === "starter" || plan === "pro")
+          destination.searchParams.set("plan", plan);
+      }
     }
   }
 
