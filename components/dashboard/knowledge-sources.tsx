@@ -146,7 +146,7 @@ export function KnowledgeSources({
           disabled={pending || documents.length >= 3}
           label="Upload a knowledge file"
           maxFiles={1}
-          maxSize={5}
+          maxSize={3}
           onAccept={upload}
           onFileReject={(_file, message) => setError(message)}
           onValueChange={setFiles}
@@ -161,7 +161,7 @@ export function KnowledgeSources({
                   : "Drop a file here to add knowledge"}
               </FileUploadDropzoneTitle>
               <FileUploadDropzoneDescription>
-                PDF, TXT, or Markdown · Up to 5 MB per file
+                PDF, TXT, or Markdown · Up to 3 MB per file
               </FileUploadDropzoneDescription>
             </FileUploadDropzoneContent>
             <FileUploadDropzoneMessage />

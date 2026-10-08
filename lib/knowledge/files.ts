@@ -1,6 +1,6 @@
 import "server-only";
 import { ApiError } from "~/lib/api";
-export const MAX_FILE_BYTES = 5 * 1024 * 1024;
+export const MAX_FILE_BYTES = 3 * 1024 * 1024;
 export function fileMime(name: string) {
   const extension = name.toLowerCase().split(".").at(-1);
   if (extension === "pdf") return "application/pdf";

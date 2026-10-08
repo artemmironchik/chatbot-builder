@@ -11,7 +11,7 @@ import type { DocumentRow } from "~/types/database";
 const MAX_TEXT_LENGTH = 50_000;
 export async function readKnowledgeText(file: Blob, mime: string) {
   if (file.size > MAX_FILE_BYTES)
-    throw new ApiError("Files must be 5 MB or smaller.");
+    throw new ApiError("Files must be 3 MB or smaller.");
   const bytes = new Uint8Array(await file.arrayBuffer());
   let text: string;
   if (mime === "application/pdf") {

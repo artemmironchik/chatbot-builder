@@ -17,7 +17,7 @@ export function POST(
     const { supabase, ownerId } = await apiOwnedBot(botId);
     const parsed = schema.safeParse(await request.json());
     if (!parsed.success)
-      throw new ApiError("Choose a supported file up to 5 MB.");
+      throw new ApiError("Choose a supported file up to 3 MB.");
     const { name, size } = parsed.data;
     const mime = fileMime(name);
     const id = crypto.randomUUID();
