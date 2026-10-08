@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
+import { ROUTES } from "~/constants/routes";
+
 import { env } from "~/env";
 
 export async function updateSession(request: NextRequest) {
@@ -29,6 +31,22 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  await supabase.auth.getClaims();
+  const { data, error } = await supabase.auth.getClaims();
+  if (
+    !error &&
+    data?.claims?.sub &&
+    (request.method === "GET" || request.method === "HEAD") &&
+    (request.nextUrl.pathname === "/sign-in" ||
+      request.nextUrl.pathname === "/sign-up")
+  ) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = ROUTES.DASHBOARD;
+    destination.search = "";
+    const redirect = NextResponse.redirect(destination);
+    for (const cookie of response.cookies.getAll()) {
+      redirect.cookies.set(cookie);
+    }
+    return redirect;
+  }
   return response;
 }
