@@ -77,6 +77,14 @@ export function ChatPanel({
       ...current.slice(-79),
       { id: crypto.randomUUID(), role: "user", content: text },
     ]);
+    const history = messages
+      .filter(
+        (message) =>
+          message.role === "user" ||
+          (message.complete && message.content.trim())
+      )
+      .slice(-8)
+      .map(({ role, content }) => ({ role, content: content.slice(0, 2000) }));
     const replyId = crypto.randomUUID();
     const abort = new AbortController();
     activeRequest.current = abort;
@@ -85,19 +93,25 @@ export function ChatPanel({
       { id: replyId, role: "assistant", content: "", question: text },
     ]);
     const result = await tryCatch(
-      readAnswerStream(endpoint, text, abort.signal, (event) => {
-        setMessages((current) =>
-          current.map((message) =>
-            message.id === replyId
-              ? event.type === "delta"
-                ? { ...message, content: message.content + event.text }
-                : event.type === "done"
-                  ? { ...message, sources: event.sources, complete: true }
-                  : message
-              : message
-          )
-        );
-      })
+      readAnswerStream(
+        endpoint,
+        text,
+        abort.signal,
+        (event) => {
+          setMessages((current) =>
+            current.map((message) =>
+              message.id === replyId
+                ? event.type === "delta"
+                  ? { ...message, content: message.content + event.text }
+                  : event.type === "done"
+                    ? { ...message, sources: event.sources, complete: true }
+                    : message
+                : message
+            )
+          );
+        },
+        history
+      )
     );
     if (abort.signal.aborted) return;
     activeRequest.current = null;
