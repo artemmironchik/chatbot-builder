@@ -91,6 +91,7 @@ export function POST(request: Request) {
       {
         customer,
         mode: "subscription",
+        managed_payments: { enabled: false },
         allowed_payment_method_types: ["card"],
         line_items: [{ price: price.id, quantity: 1 }],
         client_reference_id: user.id,
