@@ -1,11 +1,10 @@
 import type { PropsWithChildren } from "react";
 
+import type { WorkspaceBot } from "~/components/layout/onboarding-steps";
 import { WorkspaceNavigation } from "~/components/layout/workspace-navigation";
 
-import type { BotRow } from "~/types/database";
-
 type AppShellProps = PropsWithChildren<{
-  bots: Pick<BotRow, "id" | "name">[];
+  bots: WorkspaceBot[];
   email: string;
   name: string;
 }>;

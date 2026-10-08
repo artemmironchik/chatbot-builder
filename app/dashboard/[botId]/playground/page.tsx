@@ -47,6 +47,7 @@ async function PlaygroundContent({
             endpoint={`/api/bots/${botId}/chat`}
             greeting={bot.greeting}
             name={bot.name}
+            setupBotId={botId}
           />
         </div>
       ) : (

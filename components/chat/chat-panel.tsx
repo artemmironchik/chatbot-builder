@@ -40,6 +40,7 @@ export function ChatPanel({
   suggestedQuestion,
   beforeSend,
   composerNotice,
+  setupBotId,
 }: {
   name: string;
   greeting: string;
@@ -48,6 +49,7 @@ export function ChatPanel({
   suggestedQuestion?: string;
   beforeSend?: () => boolean;
   composerNotice?: ReactNode;
+  setupBotId?: string;
 }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState("");
@@ -101,6 +103,15 @@ export function ChatPanel({
     if (abort.signal.aborted) return;
     activeRequest.current = null;
     setPending(false);
+    if (!result.error && setupBotId) {
+      try {
+        localStorage.setItem(`askumo-tested-${setupBotId}`, "true");
+        window.dispatchEvent(new Event("askumo-onboarding"));
+      } catch {
+        // Setup hints remain optional when browser storage is unavailable.
+      }
+    }
+
     if (result.error) {
       setError(result.error.message);
       setQuestion(text);

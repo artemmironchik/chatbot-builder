@@ -17,12 +17,25 @@ async function WorkspaceShell({ children }: PropsWithChildren) {
   const user = await requireUser();
   const { data } = await user.supabase
     .from("bots")
-    .select("id,name")
+    .select("id,name,is_public")
     .eq("owner_id", user.id)
     .order("created_at", { ascending: true });
 
+  const { data: documents } = await user.supabase
+    .from("documents")
+    .select("bot_id")
+    .eq("owner_id", user.id)
+    .eq("status", "ready");
+
+  const bots = (data ?? []).map((bot) => ({
+    ...bot,
+    hasKnowledge: (documents ?? []).some(
+      (document) => document.bot_id === bot.id
+    ),
+  }));
+
   return (
-    <AppShell bots={data ?? []} email={user.email} name={user.name}>
+    <AppShell bots={bots} email={user.email} name={user.name}>
       {children}
     </AppShell>
   );

@@ -9,6 +9,7 @@ import {
   MessageSquareTextIcon,
   Settings2Icon,
   ThumbsUpIcon,
+  UserRoundIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -16,6 +17,10 @@ import { useState } from "react";
 
 import { SignOutButton } from "~/components/auth/sign-out-button";
 import { Brand } from "~/components/layout/brand";
+import {
+  OnboardingSteps,
+  type WorkspaceBot,
+} from "~/components/layout/onboarding-steps";
 
 import { Button } from "~/ui/button";
 import {
@@ -41,10 +46,11 @@ const navigation = [
   { icon: Code2Icon, label: "Install widget", path: "/install" },
   { icon: Settings2Icon, label: "Settings", path: "/settings" },
   { icon: CreditCardIcon, label: "Plan and billing", path: "/billing" },
+  { icon: UserRoundIcon, label: "Account settings", path: "/account" },
 ] as const;
 
 type WorkspaceNavigationProps = {
-  bots: Pick<BotRow, "id" | "name">[];
+  bots: WorkspaceBot[];
   email: string;
   name: string;
 };
@@ -65,10 +71,7 @@ export function WorkspaceNavigation({
     <>
       <div className="flex items-center justify-between gap-3 lg:hidden">
         <div className="flex min-w-0 flex-col gap-1">
-          <Link
-            className="font-semibold text-foreground"
-            href={ROUTES.DASHBOARD}
-          >
+          <Link className="font-semibold text-foreground" href={ROUTES.HOME}>
             <Brand />
           </Link>
         </div>
@@ -91,7 +94,12 @@ export function WorkspaceNavigation({
           >
             <SheetHeader className="border-b pe-12 text-left">
               <SheetTitle>
-                <Brand />
+                <Link
+                  href={ROUTES.HOME}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <Brand />
+                </Link>
               </SheetTitle>
               <SheetDescription className="sr-only">
                 Workspace navigation and account
@@ -103,6 +111,10 @@ export function WorkspaceNavigation({
                 onNavigate={() => setMobileMenuOpen(false)}
                 pathname={pathname}
               />
+              <OnboardingSteps
+                bot={bot}
+                onNavigate={() => setMobileMenuOpen(false)}
+              />
             </div>
             <div className="shrink-0 border-t p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <AccountProfile email={email} name={name} />
@@ -113,14 +125,14 @@ export function WorkspaceNavigation({
 
       <aside className="hidden flex-col gap-5 lg:sticky lg:top-8 lg:flex lg:h-[calc(100svh-4rem)]">
         <div className="flex flex-col gap-1">
-          <Link
-            className="font-semibold text-foreground"
-            href={ROUTES.DASHBOARD}
-          >
+          <Link className="font-semibold text-foreground" href={ROUTES.HOME}>
             <Brand />
           </Link>
         </div>
-        <WorkspaceLinks bot={bot} pathname={pathname} />
+        <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto">
+          <WorkspaceLinks bot={bot} pathname={pathname} />
+          <OnboardingSteps bot={bot} />
+        </div>
         <div className="mt-auto border-t pt-4">
           <AccountProfile compact email={email} name={name} />
         </div>
@@ -142,12 +154,13 @@ function WorkspaceLinks({
     <nav aria-label="Workspace" className="flex flex-col gap-1">
       {navigation.map(({ icon: Icon, label, path }) => {
         const href =
-          path === "/billing"
-            ? "/dashboard/billing"
+          path === "/billing" || path === "/account"
+            ? `/dashboard${path}`
             : path && bot
               ? `${ROUTES.DASHBOARD}/${bot.id}${path}`
               : ROUTES.DASHBOARD;
-        const disabled = Boolean(path) && path !== "/billing" && !bot;
+        const disabled =
+          Boolean(path) && path !== "/billing" && path !== "/account" && !bot;
         const active =
           !disabled &&
           (path
@@ -204,10 +217,14 @@ function AccountProfile({
       >
         {initials}
       </span>
-      <div className="min-w-0 flex-1">
+      <Link
+        aria-label="Account settings"
+        className="min-w-0 flex-1"
+        href="/dashboard/account"
+      >
         <p className="truncate font-medium text-foreground text-sm">{name}</p>
         <p className="truncate text-muted-foreground text-xs">{email}</p>
-      </div>
+      </Link>
       <SignOutButton compact={compact} />
     </div>
   );

@@ -7,19 +7,18 @@ import { type FormEvent, useState } from "react";
 import { Button } from "~/ui/button";
 import { Input } from "~/ui/input";
 import { Label } from "~/ui/label";
+import { toast } from "~/ui/toast-helpers";
 
 import { createClient } from "~/lib/supabase/client";
 
 import { ROUTES } from "~/constants/routes";
 
-export function CreateBotForm() {
+export function CreateBotForm({ onCreated }: { onCreated?: () => void }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState("");
 
   async function createBot(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
     setPending(true);
 
     const formData = new FormData(event.currentTarget);
@@ -30,11 +29,12 @@ export function CreateBotForm() {
     });
 
     if (createError) {
-      setError(createError.message);
+      toast.error(createError.message);
       setPending(false);
       return;
     }
 
+    onCreated?.();
     router.push(`${ROUTES.DASHBOARD}/${data.id}`);
     router.refresh();
   }
@@ -53,11 +53,6 @@ export function CreateBotForm() {
           required
         />
       </div>
-      {error ? (
-        <p aria-live="polite" className="text-destructive text-sm" role="alert">
-          {error}
-        </p>
-      ) : null}
       <Button className="self-start" disabled={pending} type="submit">
         {pending ? <LoaderCircleIcon className="animate-spin" /> : <PlusIcon />}
         Create chatbot
