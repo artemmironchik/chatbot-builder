@@ -9,7 +9,7 @@ import type { createClient } from "~/lib/supabase/server";
 import type { DocumentRow } from "~/types/database";
 
 const MAX_TEXT_LENGTH = 50_000;
-async function extractKnowledge(file: Blob, mime: string) {
+export async function readKnowledgeText(file: Blob, mime: string) {
   if (file.size > MAX_FILE_BYTES)
     throw new ApiError("Files must be 5 MB or smaller.");
   const bytes = new Uint8Array(await file.arrayBuffer());
@@ -31,7 +31,12 @@ async function extractKnowledge(file: Blob, mime: string) {
       throw new ApiError("Choose a plain text or Markdown file.");
     text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
   }
-  text = text.replace(/\s+/g, " ").trim();
+  return text;
+}
+async function extractKnowledge(file: Blob, mime: string) {
+  const text = (await readKnowledgeText(file, mime))
+    .replace(/\s+/g, " ")
+    .trim();
   if (!text)
     throw new ApiError(
       "No readable text found. Scanned PDFs need a text layer."

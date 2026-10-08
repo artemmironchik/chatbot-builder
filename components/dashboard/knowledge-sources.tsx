@@ -3,6 +3,8 @@ import { FileTextIcon, LoaderCircleIcon, Trash2Icon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { FilePreview } from "~/components/dashboard/file-preview";
+
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -233,6 +235,11 @@ export function KnowledgeSources({
                         Retry processing
                       </Button>
                     ) : null}
+                    <FilePreview
+                      botId={botId}
+                      documentId={document.id}
+                      name={document.original_name}
+                    />
                     <AlertDialog>
                       <AlertDialogTrigger
                         render={
