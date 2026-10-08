@@ -55,7 +55,7 @@ const groups = [
       {
         question: "What if the documents don’t contain an answer?",
         answer:
-          "The assistant searches its indexed knowledge and is instructed to answer only from relevant sources. If it cannot find supporting information, it says so. AI can still make mistakes, so check citations and test important questions before publishing.",
+          "The assistant can greet visitors, respond to thanks, ask clarifying questions, and use recent messages to understand follow-ups. Company facts must come from relevant knowledge sources; if the documents do not support an answer, it says so. AI can still make mistakes, so check citations and test important questions before publishing.",
       },
       {
         question: "How can I improve a poor answer?",

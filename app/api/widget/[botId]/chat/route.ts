@@ -17,7 +17,8 @@ export function POST(
       supabase,
       { id: bot.id, instructions: "" },
       parsed.data.question,
-      request.signal
+      request.signal,
+      parsed.data.history
     );
   });
 }

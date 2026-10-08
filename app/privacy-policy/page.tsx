@@ -88,9 +88,9 @@ const sections = [
       <>
         <p>
           Askumo uses Google’s Gemini API. Knowledge text is sent for indexing;
-          questions, relevant knowledge sections, file names, and response
-          instructions are sent to generate answers. Voice recordings are sent
-          for transcription.
+          questions, recent conversation messages, relevant knowledge sections,
+          file names, and response instructions are sent to generate answers.
+          Voice recordings are sent for transcription.
         </p>
         <p>
           Google’s handling of this content depends on the service tier and

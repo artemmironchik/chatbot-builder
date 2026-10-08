@@ -1,3 +1,5 @@
+import type { ConversationTurn } from "~/lib/chat/conversation";
+
 export type AnswerEvent =
   | { type: "delta"; text: string }
   | { type: "done"; sources: { number: number; name: string }[] }
@@ -6,12 +8,13 @@ export async function readAnswerStream(
   endpoint: string,
   question: string,
   signal: AbortSignal,
-  onEvent: (event: AnswerEvent) => void
+  onEvent: (event: AnswerEvent) => void,
+  history: ConversationTurn[] = []
 ) {
   const response = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-askumo-request": "1" },
-    body: JSON.stringify({ question }),
+    body: JSON.stringify({ question, history }),
     signal,
   });
   if (!response.ok) {

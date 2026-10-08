@@ -12,6 +12,12 @@ export function POST(
     const parsed = questionSchema.safeParse(await request.json());
     if (!parsed.success)
       throw new ApiError("Enter a question with 1,000 characters or fewer.");
-    return answerQuestion(supabase, bot, parsed.data.question, request.signal);
+    return answerQuestion(
+      supabase,
+      bot,
+      parsed.data.question,
+      request.signal,
+      parsed.data.history
+    );
   });
 }

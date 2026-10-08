@@ -7,6 +7,10 @@ import {
   streamGroundedAnswer,
 } from "~/lib/ai/google";
 import { ApiError } from "~/lib/api";
+import {
+  type ConversationTurn,
+  conversationTurnSchema,
+} from "~/lib/chat/conversation";
 import type { createClient } from "~/lib/supabase/server";
 
 import logger from "~/utils/logger";
@@ -14,12 +18,14 @@ import { tryCatch } from "~/utils/try-catch";
 
 export const questionSchema = z.object({
   question: z.string().trim().min(1).max(1000),
+  history: z.array(conversationTurnSchema).max(8).default([]),
 });
 export async function answerQuestion(
   supabase: Awaited<ReturnType<typeof createClient>>,
   bot: { id: string; instructions: string },
   question: string,
-  signal: AbortSignal
+  signal: AbortSignal,
+  history: ConversationTurn[] = []
 ) {
   if (!isAIConfigured())
     throw new ApiError(
@@ -42,7 +48,15 @@ export async function answerQuestion(
     );
   const result = await tryCatch(
     (async () => {
-      const embedding = await embedQuestion(question);
+      const previousQuestions = history
+        .filter((turn) => turn.role === "user")
+        .slice(-2)
+        .map((turn) => turn.content)
+        .join("\n");
+      const retrievalQuestion = previousQuestions
+        ? `Earlier questions: ${previousQuestions}\nCurrent question: ${question}`
+        : question;
+      const embedding = await embedQuestion(retrievalQuestion);
       const { data, error } = await supabase.rpc("search_bot_knowledge", {
         p_bot_id: bot.id,
         p_query_embedding: embedding,
@@ -66,30 +80,25 @@ export async function answerQuestion(
           const outcome = await tryCatch(
             (async () => {
               let answer = "";
-              if (sources.length) {
-                const generation = streamGroundedAnswer({
-                  question,
-                  instructions: bot.instructions,
-                  signal: responseSignal,
-                  sources: sources.map((source) => ({
-                    name: source.source_name,
-                    content: source.content,
-                  })),
-                });
-                for await (const part of generation.fullStream) {
-                  if (responseSignal.aborted) return;
-                  if (part.type === "error") throw part.error;
-                  if (part.type === "text-delta") {
-                    answer += part.text;
-                    emit({ type: "delta", text: part.text });
-                  }
+              const generation = streamGroundedAnswer({
+                question,
+                history,
+                instructions: bot.instructions,
+                signal: responseSignal,
+                sources: sources.map((source) => ({
+                  name: source.source_name,
+                  content: source.content,
+                })),
+              });
+              for await (const part of generation.fullStream) {
+                if (responseSignal.aborted) return;
+                if (part.type === "error") throw part.error;
+                if (part.type === "text-delta") {
+                  answer += part.text;
+                  emit({ type: "delta", text: part.text });
                 }
-                if (!answer.trim()) throw new Error("Empty assistant response");
-              } else {
-                answer =
-                  "I couldn’t find an answer in the available information. Try asking about something in the knowledge sources.";
-                emit({ type: "delta", text: answer });
               }
+              if (!answer.trim()) throw new Error("Empty assistant response");
               const cited = [...answer.matchAll(/\[(\d+)\]/g)].map(
                 (match) => Number(match[1]) - 1
               );
