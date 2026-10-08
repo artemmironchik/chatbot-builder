@@ -18,6 +18,7 @@ async function WorkspaceShell({ children }: PropsWithChildren) {
   const { data } = await user.supabase
     .from("bots")
     .select("id,name")
+    .eq("owner_id", user.id)
     .order("created_at", { ascending: true })
     .limit(1);
 

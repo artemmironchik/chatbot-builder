@@ -47,6 +47,7 @@ async function BotOverviewContent({
     .from("bots")
     .select("id,name,description,greeting,is_public,theme_color")
     .eq("id", botId)
+    .eq("owner_id", user.id)
     .maybeSingle();
 
   if (error || !bot) notFound();
@@ -55,6 +56,7 @@ async function BotOverviewContent({
     .from("documents")
     .select("id,original_name,status,chunk_count,created_at")
     .eq("bot_id", botId)
+    .eq("owner_id", user.id)
     .order("created_at", { ascending: false });
   const readyCount =
     documents?.filter((document) => document.status === "ready").length ?? 0;

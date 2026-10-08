@@ -26,9 +26,6 @@ export default function NotFound() {
         </EmptyHeader>
         <EmptyContent className="flex-row flex-wrap justify-center gap-3">
           <Button render={<Link href={ROUTES.HOME} />}>Go home</Button>
-          <Button render={<Link href={ROUTES.SHOWCASE} />} variant="outline">
-            Open showcase
-          </Button>
         </EmptyContent>
       </Empty>
     </main>

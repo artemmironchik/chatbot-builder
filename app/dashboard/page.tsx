@@ -37,6 +37,7 @@ async function DashboardContent() {
   const { data: bots, error } = await user.supabase
     .from("bots")
     .select("id,name,description,is_public,created_at")
+    .eq("owner_id", user.id)
     .order("created_at", { ascending: true });
 
   if (error) {
