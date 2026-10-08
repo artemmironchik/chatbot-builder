@@ -7,14 +7,28 @@ import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 
 import { PLANS, type PlanId } from "~/lib/billing/plans";
+import { cn } from "~/lib/cn";
 
 export function PricingCards({ currentPlan }: { currentPlan?: PlanId }) {
   return (
     <div className="grid gap-4 md:grid-cols-3">
       {Object.entries(PLANS).map(([id, plan]) => (
-        <Card className="flex flex-col gap-5 p-6" key={id}>
+        <Card
+          className={cn(
+            "flex flex-col gap-5 p-6",
+            currentPlan === id && "border-primary ring-1 ring-primary/20"
+          )}
+          key={id}
+        >
           <div>
-            <h3 className="font-semibold text-lg">{plan.name}</h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-semibold text-lg">{plan.name}</h3>
+              {currentPlan === id ? (
+                <span className="rounded-full bg-primary/10 px-2 py-1 font-medium text-primary text-xs">
+                  Current plan
+                </span>
+              ) : null}
+            </div>
             <p className="mt-1 text-muted-foreground text-sm">
               {id === "free"
                 ? "Explore what Askumo can do."
@@ -53,14 +67,14 @@ export function PricingCards({ currentPlan }: { currentPlan?: PlanId }) {
                   Current plan
                 </Button>
               ) : (
-                <PlanButton manage />
+                <PlanButton label="Switch to Free" manage />
               )
             ) : (
               <AccountButton className="mt-auto" variant="outline" />
             )
           ) : (
             <PlanButton
-              disabled={currentPlan === id}
+              manage={currentPlan === id}
               plan={id as "starter" | "pro"}
             />
           )}

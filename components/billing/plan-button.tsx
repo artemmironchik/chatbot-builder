@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 import { useSignedIn } from "~/components/providers/auth-provider";
 
@@ -16,19 +17,55 @@ export function PlanButton({
   plan,
   manage = false,
   disabled = false,
+  label,
 }: {
   plan?: PaidPlanId;
   manage?: boolean;
   disabled?: boolean;
+  label?: string;
 }) {
   const signedIn = useSignedIn();
+  const router = useRouter();
+  const portalOpened = useRef(false);
   const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    function restore() {
+      if (portalOpened.current) {
+        setPending(false);
+        portalOpened.current = false;
+        router.refresh();
+      }
+    }
+
+    function restorePage() {
+      setPending(false);
+      restore();
+    }
+
+    window.addEventListener("pageshow", restorePage);
+    window.addEventListener("focus", restore);
+
+    return () => {
+      window.removeEventListener("pageshow", restorePage);
+      window.removeEventListener("focus", restore);
+    };
+  }, [router]);
 
   async function open() {
     if (!signedIn) {
       window.location.assign(`/sign-in?plan=${plan ?? "starter"}`);
       return;
     }
+
+    const portalTab = window.open("about:blank", "_blank");
+
+    if (!portalTab) {
+      toast.error("Allow pop-ups to open billing.");
+      return;
+    }
+
+    portalTab.opener = null;
 
     setPending(true);
 
@@ -40,10 +77,21 @@ export function PlanButton({
       )
     );
 
+    setPending(false);
+
     if (result.error) {
+      portalTab.close();
       toast.error(result.error.message);
-      setPending(false);
-    } else window.location.assign(result.data.url);
+      return;
+    }
+
+    if (portalTab.closed) {
+      toast.error("The billing tab was closed. Please try again.");
+      return;
+    }
+
+    portalOpened.current = true;
+    portalTab.location.replace(result.data.url);
   }
 
   return (
@@ -55,11 +103,13 @@ export function PlanButton({
     >
       {pending
         ? "Opening…"
-        : manage
-          ? "Manage subscription"
-          : disabled
-            ? "Current plan"
-            : `Choose ${plan === "pro" ? "Pro" : "Starter"}`}
+        : label
+          ? label
+          : manage
+            ? "Manage subscription"
+            : disabled
+              ? "Current plan"
+              : `Choose ${plan === "pro" ? "Pro" : "Starter"}`}
     </Button>
   );
 }

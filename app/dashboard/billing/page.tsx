@@ -70,7 +70,6 @@ async function BillingContent({
             </p>
           ) : null}
         </div>
-        {account?.customer_id ? <PlanButton manage /> : null}
       </Card>
       {(params.plan === "starter" || params.plan === "pro") &&
       params.plan !== planId ? (
