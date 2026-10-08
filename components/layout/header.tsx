@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { AccountButton, SignInLink } from "~/components/auth/account-links";
 import { Brand } from "~/components/layout/brand";
 
 import { Button } from "~/ui/button";
@@ -51,17 +51,8 @@ export function Header() {
               </Button>
             ))}
           </nav>
-          <Button
-            render={<Link href={ROUTES.SIGN_IN} />}
-            size="sm"
-            variant="ghost"
-          >
-            Sign in
-          </Button>
-          <Button render={<Link href="/sign-up" />} size="sm">
-            Start free
-            <ArrowRightIcon />
-          </Button>
+          <SignInLink />
+          <AccountButton size="sm">Start free</AccountButton>
         </div>
       </div>
     </header>

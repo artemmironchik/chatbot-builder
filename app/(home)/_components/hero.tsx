@@ -1,5 +1,4 @@
 import {
-  ArrowRightIcon,
   CheckIcon,
   CodeIcon,
   FileTextIcon,
@@ -8,6 +7,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+import {
+  AccountButton,
+  FooterAccountLinks,
+} from "~/components/auth/account-links";
 import { Brand } from "~/components/layout/brand";
 
 import { Button } from "~/ui/button";
@@ -65,10 +68,7 @@ export function Hero() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <Button render={<Link href="/sign-up" />} size="lg">
-              Start for free
-              <ArrowRightIcon />
-            </Button>
+            <AccountButton size="lg" />
             <Button
               render={<Link href="#how-it-works" />}
               size="lg"
@@ -236,13 +236,7 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-            <Button
-              className="mt-auto"
-              render={<Link href="/sign-up" />}
-              variant="outline"
-            >
-              Start for free
-            </Button>
+            <AccountButton className="mt-auto" variant="outline" />
           </Card>
           <Card className="flex flex-col gap-5 border-primary/30 p-6">
             <div className="flex items-start justify-between gap-3">
@@ -327,18 +321,7 @@ export function Hero() {
           </nav>
           <nav aria-label="Account" className="flex flex-col items-start gap-3">
             <p className="font-medium">Get started</p>
-            <Link
-              className="text-muted-foreground hover:text-foreground"
-              href="/sign-up"
-            >
-              Create an account
-            </Link>
-            <Link
-              className="text-muted-foreground hover:text-foreground"
-              href={ROUTES.SIGN_IN}
-            >
-              Sign in
-            </Link>
+            <FooterAccountLinks />
           </nav>
         </div>
         <p className="border-t pt-5 text-muted-foreground text-xs">

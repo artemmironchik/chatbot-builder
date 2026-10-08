@@ -5,6 +5,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { type PropsWithChildren, Suspense } from "react";
 
 import { Header } from "~/components/layout/header";
+import { AuthProvider } from "~/components/providers/auth-provider";
 import { HotkeysProvider } from "~/components/providers/hotkeys-provider";
 import { ThemeProvider } from "~/components/providers/theme";
 
@@ -38,20 +39,22 @@ export default function RootLayout({ children }: Readonly<PropsWithChildren>) {
     >
       <body className="relative">
         <NuqsAdapter>
-          <HotkeysProvider>
-            <ThemeProvider>
-              <TooltipProvider>
-                <ToastProvider position="bottom-left">
-                  <div className="relative isolate flex min-h-svh flex-col">
-                    <Suspense fallback={null}>
-                      <Header />
-                    </Suspense>
-                    {children}
-                  </div>
-                </ToastProvider>
-              </TooltipProvider>
-            </ThemeProvider>
-          </HotkeysProvider>
+          <AuthProvider>
+            <HotkeysProvider>
+              <ThemeProvider>
+                <TooltipProvider>
+                  <ToastProvider position="bottom-left">
+                    <div className="relative isolate flex min-h-svh flex-col">
+                      <Suspense fallback={null}>
+                        <Header />
+                      </Suspense>
+                      {children}
+                    </div>
+                  </ToastProvider>
+                </TooltipProvider>
+              </ThemeProvider>
+            </HotkeysProvider>
+          </AuthProvider>
         </NuqsAdapter>
       </body>
     </html>
