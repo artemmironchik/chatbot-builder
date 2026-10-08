@@ -63,13 +63,11 @@ export function FilePreview({
       <Dialog onOpenChange={setOpen} open={open}>
         <DialogContent bottomStickOnMobile={false} className="w-full max-w-5xl">
           <DialogHeader>
-            <div className="flex flex-wrap items-start justify-between gap-3 pe-8">
-              <div className="min-w-0 flex-1 space-y-2">
-                <DialogTitle className="break-all">{name}</DialogTitle>
-                <DialogDescription>
-                  File content · Only visible in your workspace
-                </DialogDescription>
-              </div>
+            <DialogTitle className="break-all pe-8">{name}</DialogTitle>
+            <div className="flex items-center justify-between gap-3">
+              <DialogDescription>
+                File content · Only visible in your workspace
+              </DialogDescription>
               <Button
                 className="shrink-0 text-muted-foreground"
                 render={
