@@ -6,11 +6,13 @@ import {
   SparklesIcon,
 } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 
 import {
   AccountButton,
   FooterAccountLinks,
 } from "~/components/auth/account-links";
+import { DemoChat } from "~/components/chat/demo-chat";
 import { Brand } from "~/components/layout/brand";
 
 import { Button } from "~/ui/button";
@@ -136,6 +138,9 @@ export function Hero() {
         </Card>
       </section>
 
+      <Suspense fallback={null}>
+        <DemoChat />
+      </Suspense>
       <section
         aria-labelledby="how-it-works-heading"
         className="flex flex-col gap-8"
