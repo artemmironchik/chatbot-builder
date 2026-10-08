@@ -5,23 +5,26 @@ import {
   MessageCircleIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { Suspense, type ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 
 import { CreateBotForm } from "~/components/dashboard/create-bot-form";
-import { ROUTES } from "~/constants/routes";
+import { WorkspaceLoading } from "~/components/layout/workspace-loading";
 
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 
 import { requireUser } from "~/lib/supabase/auth";
 
+import { ROUTES } from "~/constants/routes";
+
 export default function DashboardPage() {
   return (
     <Suspense
       fallback={
-        <p aria-live="polite" className="text-muted-foreground text-sm">
-          Loading workspace…
-        </p>
+        <WorkspaceLoading
+          className="min-h-[calc(100svh-4rem)]"
+          label="Loading workspace…"
+        />
       }
     >
       <DashboardContent />

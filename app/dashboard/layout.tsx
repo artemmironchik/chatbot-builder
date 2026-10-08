@@ -1,20 +1,13 @@
 import { type PropsWithChildren, Suspense } from "react";
 
 import { AppShell } from "~/components/layout/app-shell";
+import { WorkspaceLoading } from "~/components/layout/workspace-loading";
 
 import { requireUser } from "~/lib/supabase/auth";
 
 export default function ProductLayout({ children }: PropsWithChildren) {
   return (
-    <Suspense
-      fallback={
-        <div className="container flex-1 py-8">
-          <p aria-live="polite" className="text-muted-foreground text-sm">
-            Loading workspace…
-          </p>
-        </div>
-      }
-    >
+    <Suspense fallback={<WorkspaceLoading className="min-h-svh" />}>
       <WorkspaceShell>{children}</WorkspaceShell>
     </Suspense>
   );

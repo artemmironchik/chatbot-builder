@@ -13,8 +13,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { SignOutButton } from "~/components/auth/sign-out-button";
-import { ROUTES } from "~/constants/routes";
-import type { BotRow } from "~/types/database";
+
 import { Button } from "~/ui/button";
 import {
   Sheet,
@@ -26,6 +25,10 @@ import {
 } from "~/ui/sheet";
 
 import { cn } from "~/lib/cn";
+
+import type { BotRow } from "~/types/database";
+
+import { ROUTES } from "~/constants/routes";
 
 const navigation = [
   { icon: LayoutDashboardIcon, label: "Overview", path: "" },
@@ -100,7 +103,7 @@ export function WorkspaceNavigation({
         </Sheet>
       </div>
 
-      <aside className="hidden flex-col gap-5 lg:sticky lg:top-24 lg:flex lg:h-[calc(100svh-8rem)]">
+      <aside className="hidden flex-col gap-5 lg:sticky lg:top-8 lg:flex lg:h-[calc(100svh-4rem)]">
         <div className="flex flex-col gap-1">
           <Link
             className="font-semibold text-foreground"
@@ -139,9 +142,11 @@ function WorkspaceLinks({
             : ROUTES.DASHBOARD;
         const disabled = Boolean(path) && !bot;
         const active =
-          href === ROUTES.DASHBOARD
-            ? pathname === href
-            : pathname.startsWith(href);
+          !disabled &&
+          (path
+            ? pathname === href || pathname.startsWith(`${href}/`)
+            : pathname === ROUTES.DASHBOARD ||
+              (bot !== null && pathname === `${ROUTES.DASHBOARD}/${bot.id}`));
 
         return (
           <Link
@@ -150,13 +155,14 @@ function WorkspaceLinks({
             className={cn(
               "inline-flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors",
               active
-                ? "bg-muted font-medium text-foreground"
+                ? "font-medium text-primary"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
               "aria-disabled:pointer-events-none aria-disabled:opacity-50"
             )}
             href={href}
             key={label}
             onClick={onNavigate}
+            tabIndex={disabled ? -1 : undefined}
           >
             <Icon aria-hidden="true" className="size-4" />
             {label}
