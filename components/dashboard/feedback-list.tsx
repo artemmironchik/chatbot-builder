@@ -98,7 +98,7 @@ export function FeedbackList({
             onClick={() => setView(tab.value)}
             variant={view === tab.value ? "secondary" : "outline"}
           >
-            {tab.label} ({tab.count})
+            {`${tab.label} (${tab.count})`}
           </Button>
         ))}
       </div>
