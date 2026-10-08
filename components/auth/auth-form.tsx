@@ -78,6 +78,23 @@ export function AuthForm({
         {isSignUp ? "Create your account" : "Sign in"}
         {pending ? null : <ArrowRightIcon />}
       </Button>
+      <p className="text-center text-muted-foreground text-xs leading-5">
+        Read our{" "}
+        <Link
+          className="text-foreground underline underline-offset-4"
+          href="/terms-of-service"
+        >
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link
+          className="text-foreground underline underline-offset-4"
+          href="/privacy-policy"
+        >
+          Privacy Policy
+        </Link>
+        .
+      </p>
       <p className="text-center text-muted-foreground text-sm">
         {isSignUp ? "Already have an account? " : "New to Askumo? "}
         <Link

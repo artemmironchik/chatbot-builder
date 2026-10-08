@@ -13,6 +13,7 @@ import { ROUTES } from "~/constants/routes";
 const navItems = [
   { href: `${ROUTES.HOME}#how-it-works`, label: "How it works" },
   { href: `${ROUTES.HOME}#pricing`, label: "Pricing" },
+  { href: "/faq", label: "FAQ" },
 ] as const;
 
 export function Header() {
