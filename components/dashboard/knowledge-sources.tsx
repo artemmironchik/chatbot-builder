@@ -50,9 +50,13 @@ type Source = Pick<
 export function KnowledgeSources({
   botId,
   documents,
+  fileLimit,
+  accountFileCount,
 }: {
   botId: string;
   documents: Source[];
+  fileLimit: number;
+  accountFileCount: number;
 }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
@@ -143,7 +147,7 @@ export function KnowledgeSources({
       <Card className="gap-4 p-5 sm:p-6">
         <FileUpload
           accept=".pdf,.txt,.md,.markdown"
-          disabled={pending || documents.length >= 3}
+          disabled={pending || accountFileCount >= fileLimit}
           label="Upload a knowledge file"
           maxFiles={1}
           maxSize={3}
@@ -171,8 +175,8 @@ export function KnowledgeSources({
           </FileUploadDropzone>
         </FileUpload>
         <p className="text-muted-foreground text-xs">
-          {documents.length} of 3 sources used. Original files stay private to
-          your workspace.
+          {accountFileCount} of {fileLimit} sources used across this account.
+          Original files stay private to your workspace.
         </p>
       </Card>
       {error ? (

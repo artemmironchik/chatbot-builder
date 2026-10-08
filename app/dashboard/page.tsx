@@ -13,6 +13,7 @@ import { WorkspaceLoading } from "~/components/layout/workspace-loading";
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 
+import { getBillingAccount } from "~/lib/billing/account";
 import { requireUser } from "~/lib/supabase/auth";
 
 import { ROUTES } from "~/constants/routes";
@@ -55,12 +56,12 @@ async function DashboardContent() {
   }
 
   const bot = bots?.[0];
-  const { count: documentCount } = bot
-    ? await user.supabase
-        .from("documents")
-        .select("id", { count: "exact", head: true })
-        .eq("bot_id", bot.id)
-    : { count: 0 };
+  const { plan, planId } = await getBillingAccount(user.supabase, user.id);
+  const { count: documentCount } = await user.supabase
+    .from("documents")
+    .select("id", { count: "exact", head: true })
+    .eq("owner_id", user.id);
+
   const periodStart = `${new Date().toISOString().slice(0, 7)}-01`;
   const { data: usage } = await user.supabase
     .from("monthly_usage")
@@ -85,7 +86,7 @@ async function DashboardContent() {
           </p>
         </div>
         <span className="rounded-full border bg-card px-3 py-1.5 font-medium text-sm">
-          Free plan
+          {plan.name} plan
         </span>
       </header>
 
@@ -98,39 +99,48 @@ async function DashboardContent() {
             <UsageCard
               icon={<BotIcon aria-hidden="true" className="size-4" />}
               label="Chatbots"
-              value="1 / 1"
+              value={`${bots?.length ?? 0} / ${plan.bots}`}
             />
             <UsageCard
               icon={<FileTextIcon aria-hidden="true" className="size-4" />}
               label="Knowledge files"
-              value={`${documentCount ?? 0} / 3`}
+              value={`${documentCount ?? 0} / ${plan.files}`}
             />
             <UsageCard
               icon={<MessageCircleIcon aria-hidden="true" className="size-4" />}
               label="Questions this month"
-              value={`${usage?.question_count ?? 0} / 100`}
+              value={`${usage?.question_count ?? 0} / ${plan.questions}`}
             />
           </section>
-          <Card className="gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 flex-col gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-semibold text-xl">{bot.name}</h2>
-                <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground text-xs">
-                  {bot.is_public ? "Published" : "Draft"}
-                </span>
-              </div>
-              <p className="text-muted-foreground text-sm leading-6">
-                {bot.description || "Add a short description in settings."}
-              </p>
-            </div>
-            <Button render={<Link href={`${ROUTES.DASHBOARD}/${bot.id}`} />}>
-              Open chatbot
-              <ArrowRightIcon />
-            </Button>
-          </Card>
+          <div className="grid gap-4">
+            {bots?.map((bot) => (
+              <Card
+                className="gap-5 p-6 sm:flex-row sm:items-center sm:justify-between"
+                key={bot.id}
+              >
+                <div className="flex min-w-0 flex-col gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="font-semibold text-xl">{bot.name}</h2>
+                    <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground text-xs">
+                      {bot.is_public ? "Published" : "Draft"}
+                    </span>
+                  </div>
+                  <p className="text-muted-foreground text-sm leading-6">
+                    {bot.description || "Add a short description in settings."}
+                  </p>
+                </div>
+                <Button
+                  render={<Link href={`${ROUTES.DASHBOARD}/${bot.id}`} />}
+                >
+                  Open chatbot
+                  <ArrowRightIcon />
+                </Button>
+              </Card>
+            ))}
+          </div>
           <section className="grid gap-4 md:grid-cols-2">
             <QuickStartCard
-              description="Add up to three PDFs or text files and see their processing status."
+              description={`Add up to ${plan.files} PDFs or text files and see their processing status.`}
               href={`${ROUTES.DASHBOARD}/${bot.id}/knowledge`}
               label="Add knowledge"
               number="01"
@@ -153,14 +163,26 @@ async function DashboardContent() {
               Create your first chatbot
             </h2>
             <p className="max-w-2xl text-muted-foreground text-sm leading-6">
-              Start with one assistant, three private knowledge files, and 100
-              customer questions each month. You can publish it when it is
-              ready.
+              Add private knowledge, try real questions, and publish when ready.
             </p>
           </div>
           <CreateBotForm />
         </Card>
       )}
+      {bot && (bots?.length ?? 0) < plan.bots ? (
+        <Card className="gap-4 p-6">
+          <h2 className="font-semibold text-xl">Create another chatbot</h2>
+          <CreateBotForm />
+        </Card>
+      ) : bot && planId !== "pro" ? (
+        <Button
+          className="self-start"
+          render={<Link href="/dashboard/billing" />}
+          variant="outline"
+        >
+          Upgrade for more chatbots
+        </Button>
+      ) : null}
     </div>
   );
 }

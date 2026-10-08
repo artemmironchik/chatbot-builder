@@ -19,11 +19,10 @@ async function WorkspaceShell({ children }: PropsWithChildren) {
     .from("bots")
     .select("id,name")
     .eq("owner_id", user.id)
-    .order("created_at", { ascending: true })
-    .limit(1);
+    .order("created_at", { ascending: true });
 
   return (
-    <AppShell bot={data?.[0] ?? null} email={user.email} name={user.name}>
+    <AppShell bots={data ?? []} email={user.email} name={user.name}>
       {children}
     </AppShell>
   );

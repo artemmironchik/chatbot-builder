@@ -4,6 +4,7 @@ import { KnowledgeSources } from "~/components/dashboard/knowledge-sources";
 import { PageHeading } from "~/components/dashboard/page-heading";
 import { WorkspaceLoading } from "~/components/layout/workspace-loading";
 
+import { getBillingAccount } from "~/lib/billing/account";
 import { getOwnedBot } from "~/lib/bots/ownership";
 export default function KnowledgePage({
   params,
@@ -31,6 +32,12 @@ async function KnowledgeContent({
     .eq("bot_id", botId)
     .eq("owner_id", user.id)
     .order("created_at", { ascending: false });
+  const { plan } = await getBillingAccount(user.supabase, user.id);
+  const { count } = await user.supabase
+    .from("documents")
+    .select("id", { count: "exact", head: true })
+    .eq("owner_id", user.id);
+
   if (error) throw new Error("Unable to load knowledge sources.");
   return (
     <div className="flex flex-col gap-8">
@@ -38,7 +45,12 @@ async function KnowledgeContent({
         description="Give your chatbot trusted information to answer from."
         title="Knowledge sources"
       />
-      <KnowledgeSources botId={botId} documents={documents ?? []} />
+      <KnowledgeSources
+        accountFileCount={count ?? 0}
+        botId={botId}
+        documents={documents ?? []}
+        fileLimit={plan.files}
+      />
     </div>
   );
 }

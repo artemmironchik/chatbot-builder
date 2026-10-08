@@ -37,7 +37,7 @@ export function POST(
     if (error)
       throw new ApiError(
         error.code === "P0001"
-          ? "Your plan includes up to 3 knowledge files."
+          ? "Your plan has reached its knowledge file limit. Upgrade to add more."
           : "Unable to prepare the upload. Please try again.",
         error.code === "P0001" ? 409 : 503
       );

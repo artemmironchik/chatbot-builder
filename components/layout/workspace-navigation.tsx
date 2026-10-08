@@ -3,6 +3,7 @@
 import {
   BookOpenIcon,
   Code2Icon,
+  CreditCardIcon,
   LayoutDashboardIcon,
   MenuIcon,
   MessageSquareTextIcon,
@@ -39,20 +40,25 @@ const navigation = [
   { icon: ThumbsUpIcon, label: "Feedback", path: "/feedback" },
   { icon: Code2Icon, label: "Install widget", path: "/install" },
   { icon: Settings2Icon, label: "Settings", path: "/settings" },
+  { icon: CreditCardIcon, label: "Plan and billing", path: "/billing" },
 ] as const;
 
 type WorkspaceNavigationProps = {
-  bot: Pick<BotRow, "id" | "name"> | null;
+  bots: Pick<BotRow, "id" | "name">[];
   email: string;
   name: string;
 };
 
 export function WorkspaceNavigation({
-  bot,
+  bots,
   email,
   name,
 }: WorkspaceNavigationProps) {
   const pathname = usePathname();
+  const bot =
+    bots.find((item) => pathname.startsWith(`/dashboard/${item.id}`)) ??
+    bots[0] ??
+    null;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -128,7 +134,7 @@ function WorkspaceLinks({
   onNavigate,
   pathname,
 }: {
-  bot: WorkspaceNavigationProps["bot"];
+  bot: Pick<BotRow, "id" | "name"> | null;
   onNavigate?: () => void;
   pathname: string;
 }) {
@@ -136,10 +142,12 @@ function WorkspaceLinks({
     <nav aria-label="Workspace" className="flex flex-col gap-1">
       {navigation.map(({ icon: Icon, label, path }) => {
         const href =
-          path && bot
-            ? `${ROUTES.DASHBOARD}/${bot.id}${path}`
-            : ROUTES.DASHBOARD;
-        const disabled = Boolean(path) && !bot;
+          path === "/billing"
+            ? "/dashboard/billing"
+            : path && bot
+              ? `${ROUTES.DASHBOARD}/${bot.id}${path}`
+              : ROUTES.DASHBOARD;
+        const disabled = Boolean(path) && path !== "/billing" && !bot;
         const active =
           !disabled &&
           (path

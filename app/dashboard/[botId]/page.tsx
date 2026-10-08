@@ -13,6 +13,7 @@ import { WorkspaceLoading } from "~/components/layout/workspace-loading";
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 
+import { getBillingAccount } from "~/lib/billing/account";
 import { requireUser } from "~/lib/supabase/auth";
 
 import { ROUTES } from "~/constants/routes";
@@ -43,6 +44,7 @@ async function BotOverviewContent({
 }) {
   const { botId } = await params;
   const user = await requireUser();
+  const { plan } = await getBillingAccount(user.supabase, user.id);
   const { data: bot, error } = await user.supabase
     .from("bots")
     .select("id,name,description,greeting,is_public,theme_color")
@@ -116,10 +118,13 @@ async function BotOverviewContent({
         aria-label="Chatbot setup progress"
         className="grid gap-3 sm:grid-cols-3"
       >
-        <StatusCard label="Knowledge files ready" value={`${readyCount} / 3`} />
         <StatusCard
-          label="Questions this month"
-          value={`${usage?.question_count ?? 0} / 100`}
+          label="Knowledge files ready"
+          value={`${readyCount} / ${plan.files}`}
+        />
+        <StatusCard
+          label="Account questions this month"
+          value={`${usage?.question_count ?? 0} / ${plan.questions}`}
         />
         <StatusCard
           label="Website status"
