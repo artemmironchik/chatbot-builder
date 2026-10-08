@@ -24,6 +24,7 @@ export const env = createEnv({
    * middlewares) or client-side so we need to destruct manually.
    */
   runtimeEnv: {
+    GOOGLE_GENERATIVE_AI_API_KEY: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
     IS_SCAN_MODE: process.env.IS_SCAN_MODE,
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -38,6 +39,7 @@ export const env = createEnv({
    * isn't built with invalid env vars.
    */
   server: {
+    GOOGLE_GENERATIVE_AI_API_KEY: z.string().min(1).optional(),
     IS_SCAN_MODE: z.enum(["true", "false"]).default("false"),
     NODE_ENV: z
       .enum(["development", "test", "production"])

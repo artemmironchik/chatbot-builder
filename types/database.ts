@@ -21,7 +21,8 @@ export type DocumentRow = {
   original_name: string;
   owner_id: string;
   processing_error: string | null;
-  status: "processing" | "ready" | "failed";
+  processing_started_at: string | null;
+  status: "queued" | "processing" | "ready" | "failed";
   storage_path: string;
 };
 
@@ -69,7 +70,10 @@ export type Database = {
       >;
       documents: Table<
         DocumentRow,
-        Omit<DocumentRow, "created_at" | "id"> & { id?: string },
+        Omit<DocumentRow, "created_at" | "id" | "processing_started_at"> & {
+          id?: string;
+          processing_started_at?: string | null;
+        },
         Partial<Omit<DocumentRow, "created_at" | "id" | "owner_id">>
       >;
       knowledge_chunks: Table<
