@@ -4,12 +4,13 @@ import { ArrowRightIcon, LoaderCircleIcon, PlusIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
-import { ROUTES } from "~/constants/routes";
 import { Button } from "~/ui/button";
 import { Input } from "~/ui/input";
 import { Label } from "~/ui/label";
 
 import { createClient } from "~/lib/supabase/client";
+
+import { ROUTES } from "~/constants/routes";
 
 export function CreateBotForm() {
   const router = useRouter();

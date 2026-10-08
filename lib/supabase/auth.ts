@@ -29,7 +29,7 @@ export async function requireUser() {
       : {};
   const nameClaim = [claims.name, metadata.full_name, metadata.name].find(
     (value): value is string =>
-      typeof value === "string" && value.trim().length > 0,
+      typeof value === "string" && value.trim().length > 0
   );
 
   return {
