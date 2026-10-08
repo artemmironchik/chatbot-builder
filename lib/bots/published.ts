@@ -9,7 +9,7 @@ export async function getPublishedBot(botId: string) {
   const supabase = createPublicClient();
   const { data: bot, error } = await supabase
     .from("bots")
-    .select("id,name,greeting,theme_color")
+    .select("id,name,greeting,theme_color,suggested_questions")
     .eq("id", botId)
     .eq("is_public", true)
     .maybeSingle();

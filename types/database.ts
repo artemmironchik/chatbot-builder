@@ -20,6 +20,7 @@ export type AnswerFeedbackRow = {
 };
 export type BotRow = {
   instructions: string;
+  suggested_questions: string[];
   created_at: string;
   description: string;
   greeting: string;

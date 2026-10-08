@@ -8,6 +8,8 @@ import {
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
 
+import { SuggestedQuestions } from "~/components/chat/suggested-questions";
+
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 import { Input } from "~/ui/input";
@@ -23,7 +25,12 @@ import { tryCatch } from "~/utils/try-catch";
 
 type Settings = Pick<
   BotRow,
-  "name" | "description" | "greeting" | "instructions" | "theme_color"
+  | "name"
+  | "description"
+  | "greeting"
+  | "instructions"
+  | "theme_color"
+  | "suggested_questions"
 >;
 export function BotSettings({ bot }: { bot: BotRow }) {
   const router = useRouter();
@@ -33,6 +40,7 @@ export function BotSettings({ bot }: { bot: BotRow }) {
     greeting: bot.greeting,
     instructions: bot.instructions ?? "",
     theme_color: bot.theme_color,
+    suggested_questions: bot.suggested_questions ?? [],
   });
   const [pending, setPending] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -41,7 +49,10 @@ export function BotSettings({ bot }: { bot: BotRow }) {
     const timeout = setTimeout(() => setSaved(false), 3000);
     return () => clearTimeout(timeout);
   }, [saved]);
-  function update(key: keyof Settings, value: string) {
+  function update(
+    key: Exclude<keyof Settings, "suggested_questions">,
+    value: string
+  ) {
     setValues((current) => ({ ...current, [key]: value }));
     setSaved(false);
   }
@@ -50,7 +61,12 @@ export function BotSettings({ bot }: { bot: BotRow }) {
     setPending(true);
     setSaved(false);
     const { error: saveError } = await tryCatch(
-      clientRequest(`/api/bots/${bot.id}`, "PATCH", values)
+      clientRequest(`/api/bots/${bot.id}`, "PATCH", {
+        ...values,
+        suggested_questions: values.suggested_questions
+          .map((question) => question.trim())
+          .filter(Boolean),
+      })
     );
     setPending(false);
     if (saveError) {
@@ -113,6 +129,40 @@ export function BotSettings({ bot }: { bot: BotRow }) {
               Set the tone. Answers will stay grounded in your knowledge.
             </p>
           </div>
+        </Card>
+        <Card className="gap-5 p-5 sm:p-6">
+          <div>
+            <h2 className="font-heading font-semibold text-lg">
+              Suggested questions
+            </h2>
+            <p className="mt-1 text-muted-foreground text-sm">
+              Offer up to 3 starting questions. Leave any field blank to hide
+              it.
+            </p>
+          </div>
+          {[0, 1, 2].map((index) => (
+            <div className="flex flex-col gap-2" key={index}>
+              <Label htmlFor={`suggested-question-${index}`}>
+                Question {index + 1}
+              </Label>
+              <Input
+                aria-label={`Question ${index + 1}`}
+                id={`suggested-question-${index}`}
+                maxLength={120}
+                onChange={(event) => {
+                  const questions = [...values.suggested_questions];
+                  questions[index] = event.target.value;
+                  setValues((current) => ({
+                    ...current,
+                    suggested_questions: questions,
+                  }));
+                  setSaved(false);
+                }}
+                placeholder="What can you help me with?"
+                value={values.suggested_questions[index] ?? ""}
+              />
+            </div>
+          ))}
         </Card>
         <Card className="gap-4 p-5 sm:p-6">
           <h2 className="font-heading font-semibold text-lg">Appearance</h2>
@@ -177,10 +227,15 @@ export function BotSettings({ bot }: { bot: BotRow }) {
               <p className="text-muted-foreground text-xs">Ask a question</p>
             </div>
           </div>
-          <div className="min-h-72 p-4">
+          <div className="flex min-h-72 flex-col gap-4 p-4">
             <p className="max-w-[90%] rounded-2xl rounded-tl-md bg-muted p-3 text-sm leading-6">
               {values.greeting || "Welcome!"}
             </p>
+            <SuggestedQuestions
+              questions={values.suggested_questions
+                .map((question) => question.trim())
+                .filter(Boolean)}
+            />
           </div>
           <div className="border-t p-4 text-muted-foreground text-sm">
             Type your question…

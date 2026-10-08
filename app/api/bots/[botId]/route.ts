@@ -9,6 +9,10 @@ const settingsSchema = z.object({
   description: z.string().trim().max(240),
   greeting: z.string().trim().min(1).max(240),
   instructions: z.string().trim().max(1000),
+  suggested_questions: z
+    .array(z.string().trim().min(1).max(120))
+    .max(3)
+    .optional(),
   theme_color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
 });
 export function PATCH(
@@ -21,7 +25,9 @@ export function PATCH(
     const { supabase, ownerId } = await apiOwnedBot(botId);
     const parsed = settingsSchema.safeParse(await request.json());
     if (!parsed.success)
-      throw new ApiError("Check the name, welcome message, and accent color.");
+      throw new ApiError(
+        "Check your settings. Use up to 3 suggested questions, each at most 120 characters."
+      );
     const { error } = await supabase
       .from("bots")
       .update(parsed.data)
