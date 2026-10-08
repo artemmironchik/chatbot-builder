@@ -27,7 +27,7 @@ async function SettingsContent({
     <div className="flex flex-col gap-8">
       <PageHeading
         description="A few simple choices shape every conversation."
-        title="Make your chatbot yours"
+        title="Chatbot settings"
       />
       <BotSettings bot={bot} />
     </div>

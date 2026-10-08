@@ -6,13 +6,14 @@ import {
   SaveIcon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 import { Input } from "~/ui/input";
 import { Label } from "~/ui/label";
 import { Textarea } from "~/ui/textarea";
+import { toast } from "~/ui/toast-helpers";
 
 import { clientRequest } from "~/lib/client-request";
 
@@ -34,8 +35,12 @@ export function BotSettings({ bot }: { bot: BotRow }) {
     theme_color: bot.theme_color,
   });
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    if (!saved) return;
+    const timeout = setTimeout(() => setSaved(false), 3000);
+    return () => clearTimeout(timeout);
+  }, [saved]);
   function update(key: keyof Settings, value: string) {
     setValues((current) => ({ ...current, [key]: value }));
     setSaved(false);
@@ -43,14 +48,13 @@ export function BotSettings({ bot }: { bot: BotRow }) {
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setPending(true);
-    setError("");
     setSaved(false);
     const { error: saveError } = await tryCatch(
       clientRequest(`/api/bots/${bot.id}`, "PATCH", values)
     );
     setPending(false);
     if (saveError) {
-      setError(saveError.message);
+      toast.error(saveError.message);
       return;
     }
     setSaved(true);
@@ -136,11 +140,6 @@ export function BotSettings({ bot }: { bot: BotRow }) {
             Used for the widget launcher and conversation highlights.
           </p>
         </Card>
-        {error ? (
-          <p className="text-destructive text-sm" role="alert">
-            {error}
-          </p>
-        ) : null}
         <div className="flex flex-wrap items-center justify-end gap-3">
           {saved ? (
             <span
