@@ -1,3 +1,14 @@
+export type AnswerFeedbackRow = {
+  id: string;
+  bot_id: string;
+  owner_id: string;
+  question: string;
+  answer: string;
+  helpful: boolean;
+  created_at: string;
+  reviewed_at: string | null;
+  review_note: string;
+};
 export type BotRow = {
   instructions: string;
   created_at: string;
@@ -72,17 +83,9 @@ export type Database = {
     };
     Tables: {
       answer_feedback: Table<
-        {
-          id: string;
-          bot_id: string;
-          owner_id: string;
-          question: string;
-          answer: string;
-          helpful: boolean;
-          created_at: string;
-        },
+        AnswerFeedbackRow,
         never,
-        never
+        Partial<Pick<AnswerFeedbackRow, "reviewed_at" | "review_note">>
       >;
       bots: Table<
         BotRow,
