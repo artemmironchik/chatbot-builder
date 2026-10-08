@@ -63,9 +63,6 @@ export function WorkspaceNavigation({
           >
             <Brand />
           </Link>
-          <p className="truncate text-muted-foreground text-xs">
-            {bot?.name ?? "Your workspace"}
-          </p>
         </div>
         <Sheet onOpenChange={setMobileMenuOpen} open={mobileMenuOpen}>
           <SheetTrigger
@@ -88,8 +85,8 @@ export function WorkspaceNavigation({
               <SheetTitle>
                 <Brand />
               </SheetTitle>
-              <SheetDescription>
-                {bot?.name ?? "Your workspace"}
+              <SheetDescription className="sr-only">
+                Workspace navigation and account
               </SheetDescription>
             </SheetHeader>
             <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-4">
@@ -98,9 +95,9 @@ export function WorkspaceNavigation({
                 onNavigate={() => setMobileMenuOpen(false)}
                 pathname={pathname}
               />
-              <div className="mt-auto border-t pt-4">
-                <AccountProfile email={email} name={name} />
-              </div>
+            </div>
+            <div className="shrink-0 border-t p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <AccountProfile email={email} name={name} />
             </div>
           </SheetContent>
         </Sheet>
@@ -114,9 +111,6 @@ export function WorkspaceNavigation({
           >
             <Brand />
           </Link>
-          <p className="truncate text-muted-foreground text-xs">
-            {bot?.name ?? "Your workspace"}
-          </p>
         </div>
         <WorkspaceLinks bot={bot} pathname={pathname} />
         <div className="mt-auto border-t pt-4">
