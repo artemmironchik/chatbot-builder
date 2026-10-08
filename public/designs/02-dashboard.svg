@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960">
+<rect width="1440" height="960" fill="#F7F8F6"/>
+<rect x="0" y="0" width="250" height="960" rx="0" fill="#FDFEFC" stroke="none" stroke-width="1"/>
+<line x1="249" y1="0" x2="249" y2="960" stroke="#E7EAE6" stroke-width="1"/>
+<text x="27" y="38" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="750" fill="#202521" text-anchor="start">✳  answerly</text>
+<line x1="20" y1="65" x2="230" y2="65" stroke="#E7EAE6" stroke-width="1"/>
+<text x="28" y="100" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#727B74" text-anchor="start">WORKSPACE</text>
+<rect x="15" y="99" width="220" height="38" rx="9" fill="#EAF5EF" stroke="none" stroke-width="1"/>
+<text x="31" y="124" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#187D5A" text-anchor="start">◫</text>
+<text x="59" y="124" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#187D5A" text-anchor="start">Overview</text>
+<text x="31" y="172" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#727B74" text-anchor="start">▤</text>
+<text x="59" y="172" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#475149" text-anchor="start">Knowledge</text>
+<text x="31" y="220" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#727B74" text-anchor="start">◉</text>
+<text x="59" y="220" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#475149" text-anchor="start">Playground</text>
+<text x="31" y="268" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#727B74" text-anchor="start">⌘</text>
+<text x="59" y="268" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#475149" text-anchor="start">Install widget</text>
+<text x="31" y="316" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#727B74" text-anchor="start">⚙</text>
+<text x="59" y="316" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#475149" text-anchor="start">Settings</text>
+<line x1="20" y1="396" x2="230" y2="396" stroke="#E7EAE6" stroke-width="1"/>
+<text x="28" y="425" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#727B74" text-anchor="start">YOUR PLAN</text>
+<rect x="18" y="443" width="214" height="86" rx="12" fill="#FFFFFF" stroke="#E7EAE6" stroke-width="1"/>
+<text x="33" y="469" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="650" fill="#202521" text-anchor="start">Free plan</text>
+<text x="33" y="494" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#727B74" text-anchor="start">62 of 100 questions used</text>
+<rect x="33" y="505" width="180" height="6" rx="3" fill="#F1F4F1" stroke="none" stroke-width="1"/>
+<rect x="33" y="505" width="112" height="6" rx="3" fill="#187D5A" stroke="none" stroke-width="1"/>
+<text x="28" y="567" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="650" fill="#187D5A" text-anchor="start">Upgrade plan  →</text>
+<line x1="20" y1="897" x2="230" y2="897" stroke="#E7EAE6" stroke-width="1"/>
+<circle cx="41" cy="925" r="15" fill="#DDF3E6" stroke="none"/>
+<text x="41" y="930" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#187D5A" text-anchor="middle">M</text>
+<text x="67" y="923" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#202521" text-anchor="start">Maya Chen</text>
+<text x="67" y="940" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#727B74" text-anchor="start">maya@acme.co</text>
+<rect x="250" y="0" width="1190" height="60" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="278" y="37" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="500" fill="#727B74" text-anchor="start">Acme Support  /  Overview</text>
+<circle cx="1391" cy="30" r="15" fill="#F1F4F1" stroke="none"/>
+<text x="1391" y="35" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#202521" text-anchor="middle">M</text>
+<line x1="250" y1="60" x2="1440" y2="60" stroke="#E7EAE6" stroke-width="1"/>
+<text x="288" y="114" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="27" font-weight="700" fill="#202521" text-anchor="start">Good morning, Maya</text>
+<text x="288" y="142" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#727B74" text-anchor="start">Your chatbot is ready to help customers.</text>
+<rect x="1157" y="88" width="134" height="40" rx="9" fill="#FFFFFF" stroke="#E7EAE6" stroke-width="1"/><text x="1224.0" y="114" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#202521" text-anchor="middle">Test chatbot</text>
+<rect x="1300" y="88" width="110" height="40" rx="9" fill="#187D5A" stroke="#187D5A" stroke-width="1"/><text x="1355.0" y="114" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Install widget</text>
+<rect x="288" y="178" width="248" height="118" rx="14" fill="#FFFFFF" stroke="#E7EAE6" stroke-width="1"/>
+<text x="306" y="209" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="550" fill="#727B74" text-anchor="start">Knowledge sources</text>
+<text x="306" y="253" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="29" font-weight="700" fill="#202521" text-anchor="start">1</text>
+<text x="306" y="278" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500" fill="#187D5A" text-anchor="start">All sources ready</text>
+<rect x="556" y="178" width="248" height="118" rx="14" fill="#FFFFFF" stroke="#E7EAE6" stroke-width="1"/>
+<text x="574" y="209" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="550" fill="#727B74" text-anchor="start">Questions this month</text>
+<text x="574" y="253" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="29" font-weight="700" fill="#202521" text-anchor="start">62</text>
+<text x="574" y="278" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500" fill="#727B74" text-anchor="start">of 100 on Free</text>
+<rect x="824" y="178" width="248" height="118" rx="14" fill="#FFFFFF" stroke="#E7EAE6" stroke-width="1"/>
+<text x="842" y="209" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="550" fill="#727B74" text-anchor="start">Helpful answers</text>
+<text x="842" y="253" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="29" font-weight="700" fill="#202521" text-anchor="start">94%</text>
+<text x="842" y="278" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500" fill="#727B74" text-anchor="start">based on feedback</text>
+<rect x="1092" y="178" width="248" height="118" rx="14" fill="#FFFFFF" stroke="#E7EAE6" stroke-width="1"/>
+<text x="1110" y="209" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="550" fill="#727B74" text-anchor="start">Active chatbot</text>
+<text x="1110" y="253" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="29" font-weight="700" fill="#202521" text-anchor="start">1</text>
+<text x="1110" y="278" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500" fill="#727B74" text-anchor="start">Acme Support</text>
+<rect x="288" y="320" width="720" height="335" rx="14" fill="#FFFFFF" stroke="#E7EAE6" stroke-width="1"/>
+<text x="312" y="356" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="650" fill="#202521" text-anchor="start">Recent conversations</text>
+<text x="984" y="356" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#187D5A" text-anchor="end">View all →</text>
+<line x1="312" y1="378" x2="984" y2="378" stroke="#E7EAE6" stroke-width="1"/>
+<circle cx="328" cy="412" r="13" fill="#EAF5EF" stroke="none"/>
+<text x="328" y="416" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#187D5A" text-anchor="middle">✳</text>
+<text x="352" y="416" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="550" fill="#202521" text-anchor="start">How do I return an order?</text>
+<text x="770" y="416" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="450" fill="#727B74" text-anchor="end">2 min ago</text>
+<rect x="868" y="399" width="94" height="25" rx="13" fill="#F1F4F1" stroke="none" stroke-width="1"/><text x="915.0" y="416" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#727B74" text-anchor="middle">Answered</text>
+<line x1="312" y1="433" x2="984" y2="433" stroke="#E7EAE6" stroke-width="1"/>
+<circle cx="328" cy="467" r="13" fill="#EAF5EF" stroke="none"/>
+<text x="328" y="471" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#187D5A" text-anchor="middle">✳</text>
+<text x="352" y="471" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="550" fill="#202521" text-anchor="start">Do you ship internationally?</text>
+<text x="770" y="471" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="450" fill="#727B74" text-anchor="end">18 min ago</text>
+<rect x="868" y="454" width="94" height="25" rx="13" fill="#F1F4F1" stroke="none" stroke-width="1"/><text x="915.0" y="471" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#727B74" text-anchor="middle">Answered</text>
+<line x1="312" y1="488" x2="984" y2="488" stroke="#E7EAE6" stroke-width="1"/>
+<circle cx="328" cy="522" r="13" fill="#EAF5EF" stroke="none"/>
+<text x="328" y="526" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#187D5A" text-anchor="middle">✳</text>
+<text x="352" y="526" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="550" fill="#202521" text-anchor="start">Can I change my delivery address?</text>
+<text x="770" y="526" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="450" fill="#727B74" text-anchor="end">1 hr ago</text>
+<rect x="868" y="509" width="94" height="25" rx="13" fill="#FFF1E5" stroke="none" stroke-width="1"/><text x="915.0" y="526" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#A35B20" text-anchor="middle">Needs review</text>
+<line x1="312" y1="543" x2="984" y2="543" stroke="#E7EAE6" stroke-width="1"/>
+<circle cx="328" cy="577" r="13" fill="#EAF5EF" stroke="none"/>
+<text x="328" y="581" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#187D5A" text-anchor="middle">✳</text>
+<text x="352" y="581" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="550" fill="#202521" text-anchor="start">What payment methods do you accept?</text>
+<text x="770" y="581" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="450" fill="#727B74" text-anchor="end">3 hrs ago</text>
+<rect x="868" y="564" width="94" height="25" rx="13" fill="#F1F4F1" stroke="none" stroke-width="1"/><text x="915.0" y="581" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#727B74" text-anchor="middle">Answered</text>
+<line x1="312" y1="598" x2="984" y2="598" stroke="#E7EAE6" stroke-width="1"/>
+<rect x="1028" y="320" width="382" height="335" rx="14" fill="#FFFFFF" stroke="#E7EAE6" stroke-width="1"/>
+<text x="1052" y="356" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="650" fill="#202521" text-anchor="start">Knowledge health</text>
+<rect x="1299" y="337" width="88" height="25" rx="13" fill="#EAF5EF" stroke="none" stroke-width="1"/><text x="1343.0" y="354" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#187D5A" text-anchor="middle">All ready</text>
+<text x="1052" y="408" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#727B74" text-anchor="start">Your chatbot can answer from</text>
+<text x="1052" y="430" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="550" fill="#202521" text-anchor="start">1 source with 24 indexed sections.</text>
+<rect x="1052" y="458" width="334" height="1" rx="0" fill="#E7EAE6" stroke="none" stroke-width="1"/>
+<text x="1052" y="493" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="550" fill="#727B74" text-anchor="start">Recent source</text>
+<circle cx="1065" cy="526" r="14" fill="#FCEEDD" stroke="none"/>
+<text x="1065" y="531" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="650" fill="#A3652C" text-anchor="middle">▤</text>
+<text x="1090" y="522" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#202521" text-anchor="start">Returns &amp; refunds.pdf</text>
+<text x="1090" y="542" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#727B74" text-anchor="start">Ready · Updated today</text>
+<rect x="1052" y="584" width="152" height="40" rx="9" fill="#FFFFFF" stroke="#E7EAE6" stroke-width="1"/><text x="1128.0" y="610" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#202521" text-anchor="middle">Manage sources</text>
+<rect x="288" y="678" width="1122" height="208" rx="15" fill="#EAF5EF" stroke="none" stroke-width="1"/>
+<circle cx="338" cy="731" r="25" fill="#FFFFFF" stroke="none"/>
+<text x="338" y="738" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#187D5A" text-anchor="middle">✳</text>
+<text x="383" y="726" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="650" fill="#202521" text-anchor="start">Make Answerly yours</text>
+<text x="383" y="752" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#727B74" text-anchor="start">Add a welcome message and accent color to match your brand.</text>
+<rect x="383" y="784" width="144" height="40" rx="9" fill="#FFFFFF" stroke="#E7EAE6" stroke-width="1"/><text x="455.0" y="810" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#202521" text-anchor="middle">Customize chatbot</text>
+<rect x="1010" y="710" width="360" height="144" rx="14" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="1032" y="741" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#187D5A" text-anchor="start">Next step</text>
+<text x="1032" y="772" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="650" fill="#202521" text-anchor="start">Add your widget to your site</text>
+<text x="1032" y="798" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#727B74" text-anchor="start">Copy the snippet and paste it before</text>
+<text x="1032" y="816" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#727B74" text-anchor="start">your website’s closing body tag.</text>
+<text x="1032" y="838" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#187D5A" text-anchor="start">Open install guide  →</text>
+</svg>

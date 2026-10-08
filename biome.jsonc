@@ -22,7 +22,7 @@
     ]
   },
   "formatter": {
-    "lineEnding": "crlf",
+    "lineEnding": "lf",
     "formatWithErrors": true,
     "indentWidth": 2,
     "indentStyle": "space",
@@ -35,15 +35,7 @@
       "trailingCommas": "es5"
     }
   },
-  "json": {
-    "formatter": {
-      "lineEnding": "crlf"
-    }
-  },
   "css": {
-    "formatter": {
-      "lineEnding": "crlf"
-    },
     "parser": {
       "tailwindDirectives": true,
       "allowWrongLineComments": true,

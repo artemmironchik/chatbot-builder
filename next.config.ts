@@ -69,9 +69,9 @@ const nextConfig: NextConfig = {
       headers: [
         // Security headers
         { key: "X-Content-Type-Options", value: "nosniff" },
-        { key: "X-Frame-Options", value: "DENY" },
+
         { key: "X-XSS-Protection", value: "1; mode=block" },
-        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Referrer-Policy", value: "no-referrer" },
         { key: "Content-Security-Policy", value: CSP_HEADER },
         // HSTS — skipped in dev so localhost over http is not pinned to https
         ...(isDev
@@ -84,7 +84,8 @@ const nextConfig: NextConfig = {
             ]),
         {
           key: "Permissions-Policy",
-          value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+          value:
+            "camera=(), microphone=(self), geolocation=(), interest-cohort=()",
         },
         { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
         // Cross-Origin-Embedder-Policy intentionally omitted — even
@@ -93,10 +94,12 @@ const nextConfig: NextConfig = {
         // opt in and audit their embeds.
         // DNS prefetch for performance
         { key: "X-DNS-Prefetch-Control", value: "on" },
-        // Default cache for dynamic content
-        { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
       ],
       source: "/:path*",
+    },
+    {
+      source: "/((?!widget/).*)",
+      headers: [{ key: "X-Frame-Options", value: "DENY" }],
     },
     // Cache immutable static assets (Next.js hashed files)
     {
@@ -173,6 +176,8 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+
+  allowedDevOrigins: ["chlorine-prideful-tracing.ngrok-free.dev"],
 };
 
 export default nextConfig;

@@ -3,19 +3,28 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { AccountButton, SignInLink } from "~/components/auth/account-links";
+import { Brand } from "~/components/layout/brand";
+
 import { Button } from "~/ui/button";
-import { ThemeToggle } from "~/ui/theme-toggle";
 
 import { ROUTES } from "~/constants/routes";
 
 const navItems = [
-  { href: ROUTES.HOME, label: "Home" },
-  { href: ROUTES.SHOWCASE, label: "Showcase" },
+  { href: `${ROUTES.HOME}#how-it-works`, label: "How it works" },
+  { href: `${ROUTES.HOME}#pricing`, label: "Pricing" },
+  { href: "/faq", label: "FAQ" },
 ] as const;
 
 export function Header() {
   const pathname = usePathname();
-  if (pathname.startsWith(ROUTES.SHOWCASE)) return null;
+  if (
+    pathname.startsWith(ROUTES.SHOWCASE) ||
+    pathname.startsWith(ROUTES.DASHBOARD) ||
+    pathname.startsWith("/widget")
+  ) {
+    return null;
+  }
 
   return (
     <header className="sticky top-0 z-40 border-border/90 border-b bg-background/90 backdrop-blur">
@@ -24,24 +33,27 @@ export function Header() {
           className="inline-flex items-center gap-2 font-semibold text-foreground text-sm"
           href={ROUTES.HOME}
         >
-          <span className="size-2 rounded-full bg-primary" />
-          Template
+          <Brand />
         </Link>
 
         <div className="flex items-center gap-3">
-          <nav className="flex items-center gap-2">
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-2 sm:flex"
+          >
             {navItems.map((item) => (
               <Button
                 key={item.href}
                 render={<Link href={item.href} />}
                 size="sm"
-                variant={item.href === ROUTES.SHOWCASE ? "outline" : "ghost"}
+                variant="ghost"
               >
                 {item.label}
               </Button>
             ))}
           </nav>
-          <ThemeToggle />
+          <SignInLink />
+          <AccountButton size="sm">Start free</AccountButton>
         </div>
       </div>
     </header>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960">
+<rect width="1440" height="960" fill="#F7F8F6"/>
+<rect x="0" y="0" width="1440" height="66" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="35" y="42" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="750" fill="#202521" text-anchor="start">✳  answerly</text>
+<text x="1230" y="39" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#727B74" text-anchor="start">Product   Pricing   Log in</text>
+<rect x="1350" y="13" width="68" height="40" rx="9" fill="#187D5A" stroke="#187D5A" stroke-width="1"/><text x="1384.0" y="39" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Start free</text>
+<line x1="0" y1="65" x2="1440" y2="65" stroke="#E7EAE6" stroke-width="1"/>
+<text x="52" y="120" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="700" fill="#202521" text-anchor="start">Turn your company knowledge into a helpful chatbot</text>
+<text x="52" y="149" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#727B74" text-anchor="start"></text>
+<text x="78" y="238" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="750" fill="#202521" text-anchor="start">Answers from your docs.</text>
+<text x="78" y="294" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="750" fill="#187D5A" text-anchor="start">Ready for your website.</text>
+<text x="80" y="345" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="400" fill="#727B74" text-anchor="start">Add your FAQs and company files. Answerly learns the essentials,</text>
+<text x="80" y="371" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="400" fill="#727B74" text-anchor="start">so customers can get clear answers any time.</text>
+<rect x="80" y="407" width="142" height="40" rx="9" fill="#187D5A" stroke="#187D5A" stroke-width="1"/><text x="151.0" y="433" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Build your chatbot</text>
+<text x="245" y="433" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#727B74" text-anchor="start">Free to start · No card required</text>
+<rect x="80" y="488" width="154" height="25" rx="13" fill="#F1F4F1" stroke="none" stroke-width="1"/><text x="157.0" y="505" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#727B74" text-anchor="middle">SET UP IN MINUTES</text>
+<text x="80" y="545" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="650" fill="#202521" text-anchor="start">01  Add your knowledge</text>
+<text x="80" y="572" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#727B74" text-anchor="start">Upload PDFs, text, or Markdown.</text>
+<text x="80" y="621" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="650" fill="#202521" text-anchor="start">02  Test every answer</text>
+<text x="80" y="648" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#727B74" text-anchor="start">See the sources behind each reply.</text>
+<text x="80" y="697" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="650" fill="#202521" text-anchor="start">03  Add it to your site</text>
+<text x="80" y="724" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#727B74" text-anchor="start">Copy one snippet. You’re live.</text>
+<rect x="770" y="174" width="590" height="598" rx="22" fill="#FFFFFF" stroke="#E7EAE6" stroke-width="1"/>
+<rect x="770" y="174" width="590" height="64" rx="22" fill="#EAF5EF" stroke="none" stroke-width="1"/>
+<circle cx="811" cy="206" r="17" fill="#187D5A" stroke="none"/>
+<text x="811" y="212" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">✳</text>
+<text x="840" y="202" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="650" fill="#202521" text-anchor="start">Acme Support</text>
+<text x="840" y="221" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#727B74" text-anchor="start">Usually replies instantly</text>
+<circle cx="1324" cy="206" r="4" fill="#187D5A" stroke="none"/>
+<text x="797" y="286" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="550" fill="#202521" text-anchor="start">Hey! How can we help today?</text>
+<rect x="795" y="314" width="367" height="72" rx="13" fill="#F1F4F1" stroke="none" stroke-width="1"/>
+<text x="813" y="342" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#202521" text-anchor="start">Where can I find the return policy?</text>
+<text x="813" y="365" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#202521" text-anchor="start">It’s in your order confirmation email.</text>
+<rect x="795" y="410" width="510" height="126" rx="13" fill="#EAF5EF" stroke="none" stroke-width="1"/>
+<text x="813" y="438" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#202521" text-anchor="start">You can return unused items within 30 days</text>
+<text x="813" y="460" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#202521" text-anchor="start">of delivery. Start a return from Account →</text>
+<text x="813" y="482" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#727B74" text-anchor="start">Orders. I found this in:</text>
+<rect x="813" y="494" width="147" height="25" rx="13" fill="#EAF5EF" stroke="none" stroke-width="1"/><text x="886.5" y="511" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#187D5A" text-anchor="middle">Returns &amp; refunds</text>
+<rect x="795" y="689" width="510" height="51" rx="10" fill="#FFFFFF" stroke="#E7EAE6" stroke-width="1"/>
+<text x="815" y="721" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#9AA19B" text-anchor="start">Ask a question…</text>
+<circle cx="1270" cy="715" r="17" fill="#187D5A" stroke="none"/>
+<text x="1270" y="720" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="650" fill="#FFFFFF" text-anchor="middle">↑</text>
+<text x="1081" y="757" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#9AA19B" text-anchor="middle">Powered by Answerly</text>
+<text x="720" y="830" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="650" fill="#202521" text-anchor="middle">Simple for your team. Helpful for your customers.</text>
+<text x="720" y="860" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#727B74" text-anchor="middle">Free plan includes one chatbot and 100 questions each month.</text>
+</svg>

@@ -1,0 +1,66 @@
+.cubes {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  height: 3rem;
+  perspective: 12rem;
+}
+
+.cube {
+  position: relative;
+  width: 1.1rem;
+  height: 1.1rem;
+  transform-style: preserve-3d;
+  animation: cube-float 1.4s ease-in-out infinite;
+}
+
+.cube:nth-child(2) {
+  animation-delay: -1.2s;
+}
+
+.cube:nth-child(3) {
+  animation-delay: -1s;
+}
+
+.front,
+.top,
+.side {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  border-radius: 2px;
+}
+
+.front {
+  background: color-mix(in srgb, var(--primary) 35%, var(--background));
+  transform: translateZ(0.55rem);
+}
+
+.top {
+  background: color-mix(in srgb, var(--primary) 15%, var(--background));
+  transform: rotateX(90deg) translateZ(0.55rem);
+}
+
+.side {
+  background: color-mix(in srgb, var(--primary) 65%, var(--background));
+  transform: rotateY(90deg) translateZ(0.55rem);
+}
+
+@keyframes cube-float {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translateY(0) rotateX(-25deg) rotateY(-35deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-0.65rem) rotateX(-25deg) rotateY(-35deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cube {
+    transform: rotateX(-25deg) rotateY(-35deg);
+    animation: none;
+  }
+}
