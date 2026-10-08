@@ -8,6 +8,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+import { Brand } from "~/components/layout/brand";
+
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 
@@ -214,7 +216,7 @@ export function Hero() {
             <div>
               <h3 className="font-semibold text-lg">Free</h3>
               <p className="mt-1 text-muted-foreground text-sm">
-                For trying Answerly with your customers.
+                For trying Askumo with your customers.
               </p>
             </div>
             <p className="font-semibold text-4xl">
@@ -273,7 +275,7 @@ export function Hero() {
                   aria-hidden="true"
                   className="size-4 text-success-foreground"
                 />
-                Remove Answerly branding
+                Remove Askumo branding
               </li>
               <li className="flex items-center gap-2">
                 <CheckIcon
@@ -301,7 +303,7 @@ export function Hero() {
                 aria-hidden="true"
                 className="size-2 rounded-full bg-primary"
               />
-              Answerly
+              <Brand />
             </Link>
             <p className="max-w-xs text-muted-foreground leading-6">
               Helpful answers for your customers, grounded in your company
@@ -340,7 +342,7 @@ export function Hero() {
           </nav>
         </div>
         <p className="border-t pt-5 text-muted-foreground text-xs">
-          © 2026 Answerly. All rights reserved.
+          © 2026 Askumo. All rights reserved.
         </p>
       </footer>
     </main>

@@ -13,6 +13,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { SignOutButton } from "~/components/auth/sign-out-button";
+import { Brand } from "~/components/layout/brand";
 
 import { Button } from "~/ui/button";
 import {
@@ -60,7 +61,7 @@ export function WorkspaceNavigation({
             className="font-semibold text-foreground"
             href={ROUTES.DASHBOARD}
           >
-            Answerly
+            <Brand />
           </Link>
           <p className="truncate text-muted-foreground text-xs">
             {bot?.name ?? "Your workspace"}
@@ -84,7 +85,9 @@ export function WorkspaceNavigation({
             side="left"
           >
             <SheetHeader className="border-b pe-12 text-left">
-              <SheetTitle>Answerly</SheetTitle>
+              <SheetTitle>
+                <Brand />
+              </SheetTitle>
               <SheetDescription>
                 {bot?.name ?? "Your workspace"}
               </SheetDescription>
@@ -109,7 +112,7 @@ export function WorkspaceNavigation({
             className="font-semibold text-foreground"
             href={ROUTES.DASHBOARD}
           >
-            Answerly
+            <Brand />
           </Link>
           <p className="truncate text-muted-foreground text-xs">
             {bot?.name ?? "Your workspace"}

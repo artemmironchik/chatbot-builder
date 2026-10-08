@@ -59,7 +59,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
         {pending ? null : <ArrowRightIcon />}
       </Button>
       <p className="text-center text-muted-foreground text-sm">
-        {isSignUp ? "Already have an account? " : "New to Answerly? "}
+        {isSignUp ? "Already have an account? " : "New to Askumo? "}
         <Link
           className="font-medium text-foreground underline-offset-4 hover:underline"
           href={isSignUp ? "/sign-in" : "/sign-up"}

@@ -6,7 +6,7 @@ import { Card } from "~/ui/card";
 
 import { isSupabaseConfigured } from "~/lib/supabase/config";
 
-export const metadata: Metadata = { title: "Create an account | Answerly" };
+export const metadata: Metadata = { title: "Create an account | Askumo" };
 
 export default function SignUpPage() {
   const configured = isSupabaseConfigured();
@@ -19,7 +19,7 @@ export default function SignUpPage() {
             Start free
           </p>
           <h1 className="font-heading font-semibold text-3xl tracking-tight">
-            Create your Answerly account
+            Create your Askumo account
           </h1>
           <p className="text-muted-foreground text-sm leading-6">
             Build your first support chatbot. No card required.

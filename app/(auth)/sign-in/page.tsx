@@ -6,7 +6,7 @@ import { Card } from "~/ui/card";
 
 import { isSupabaseConfigured } from "~/lib/supabase/config";
 
-export const metadata: Metadata = { title: "Sign in | Answerly" };
+export const metadata: Metadata = { title: "Sign in | Askumo" };
 
 export default function SignInPage() {
   const configured = isSupabaseConfigured();
@@ -19,7 +19,7 @@ export default function SignInPage() {
             Welcome back
           </p>
           <h1 className="font-heading font-semibold text-3xl tracking-tight">
-            Sign in to Answerly
+            Sign in to Askumo
           </h1>
           <p className="text-muted-foreground text-sm leading-6">
             Manage your chatbot, knowledge, and website installation.

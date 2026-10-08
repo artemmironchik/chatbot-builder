@@ -4,6 +4,8 @@ import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { Brand } from "~/components/layout/brand";
+
 import { Button } from "~/ui/button";
 
 import { ROUTES } from "~/constants/routes";
@@ -30,8 +32,7 @@ export function Header() {
           className="inline-flex items-center gap-2 font-semibold text-foreground text-sm"
           href={ROUTES.HOME}
         >
-          <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
-          Answerly
+          <Brand />
         </Link>
 
         <div className="flex items-center gap-3">

@@ -16,9 +16,17 @@ import { cn } from "~/lib/cn";
 import { FONT_FAMILY } from "~/styles/fonts";
 
 export const metadata: Metadata = {
+  applicationName: "Askumo",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   description:
     "Turn your company knowledge into clear, source-backed answers for your customers.",
-  title: "Answerly — helpful answers from your knowledge",
+  title: "Askumo — helpful answers from your knowledge",
 };
 
 export default function RootLayout({ children }: Readonly<PropsWithChildren>) {
