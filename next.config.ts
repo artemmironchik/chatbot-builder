@@ -84,7 +84,7 @@ const nextConfig: NextConfig = {
             ]),
         {
           key: "Permissions-Policy",
-          value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+          value: "camera=(), microphone=(self), geolocation=(), interest-cohort=()",
         },
         { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
         // Cross-Origin-Embedder-Policy intentionally omitted — even
