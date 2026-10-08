@@ -1,19 +1,24 @@
 (() => {
-  const script=document.currentScript;
+  const script = document.currentScript;
 
-  const bot=script?.dataset.bot;
+  const bot = script?.dataset.bot;
 
- if(!bot||! /^[0-9a-f-]{36}$/i.test(bot)||document.getElementById("askumo-widget"))return;
+  if (
+    !bot ||
+    !/^[0-9a-f-]{36}$/i.test(bot) ||
+    document.getElementById("askumo-widget")
+  )
+    return;
 
-  const origin=new URL(script.src).origin;
+  const origin = new URL(script.src).origin;
 
-  const root=document.createElement("div");
-root.id="askumo-widget";
+  const root = document.createElement("div");
+  root.id = "askumo-widget";
 
-  const shadow=root.attachShadow({mode:"open"});
+  const shadow = root.attachShadow({ mode: "open" });
 
-  const style=document.createElement("style");
-style.textContent=`:host{position:fixed;
+  const style = document.createElement("style");
+  style.textContent = `:host{position:fixed;
 right:20px;
 bottom:20px;
 z-index:2147483000;
@@ -37,37 +42,48 @@ border-radius:20px;
 background:white;
 box-shadow:0 16px 56px #0003}iframe[hidden]{display:none}@media(prefers-reduced-motion:reduce){button{transition:none}}`;
 
-  const button=document.createElement("button");
-button.type="button";
-button.textContent="✦";
-button.setAttribute("aria-label","Open assistant");
-button.setAttribute("aria-expanded","false");
-button.setAttribute("aria-controls","askumo-chat");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "✦";
+  button.setAttribute("aria-label", "Open assistant");
+  button.setAttribute("aria-expanded", "false");
+  button.setAttribute("aria-controls", "askumo-chat");
 
-  const frame=document.createElement("iframe");
-frame.id="askumo-chat";
-frame.title="Askumo assistant";
-frame.allow="microphone";
-frame.hidden=true;
-frame.src=`${origin}/widget/${bot}`;
+  const frame = document.createElement("iframe");
+  frame.id = "askumo-chat";
+  frame.title = "Askumo assistant";
+  frame.allow = "microphone";
+  frame.hidden = true;
+  frame.src = `${origin}/widget/${bot}`;
 
-  const toggle=()=>{frame.hidden=!frame.hidden;
-button.setAttribute("aria-expanded",String(!frame.hidden));
-button.setAttribute("aria-label",frame.hidden?"Open assistant":"Close assistant");
-button.textContent=frame.hidden?"✦":"×";
-};
+  const toggle = () => {
+    frame.hidden = !frame.hidden;
+    button.setAttribute("aria-expanded", String(!frame.hidden));
+    button.setAttribute(
+      "aria-label",
+      frame.hidden ? "Open assistant" : "Close assistant"
+    );
+    button.textContent = frame.hidden ? "✦" : "×";
+  };
 
- button.addEventListener("click",toggle);
-shadow.addEventListener("keydown",event=>{if(event.key==="Escape"&&!frame.hidden){toggle();
-button.focus();
-}});
+  button.addEventListener("click", toggle);
+  shadow.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !frame.hidden) {
+      toggle();
+      button.focus();
+    }
+  });
 
- fetch(`${origin}/api/widget/${bot}`,{credentials:"omit"}).then(response=>{if(!response.ok)throw new Error("Unavailable");
-return response.json();
-}).then(profile=>{if(/^#[0-9a-f]{6}$/i.test(profile.theme_color))button.style.backgroundColor=profile.theme_color;
-shadow.append(style,frame,button);
-if (!document.getElementById("askumo-widget")) document.body.append(root);
-}).catch(()=>{});
-
+  fetch(`${origin}/api/widget/${bot}`, { credentials: "omit" })
+    .then((response) => {
+      if (!response.ok) throw new Error("Unavailable");
+      return response.json();
+    })
+    .then((profile) => {
+      if (/^#[0-9a-f]{6}$/i.test(profile.theme_color))
+        button.style.backgroundColor = profile.theme_color;
+      shadow.append(style, frame, button);
+      if (!document.getElementById("askumo-widget")) document.body.append(root);
+    })
+    .catch(() => {});
 })();
-

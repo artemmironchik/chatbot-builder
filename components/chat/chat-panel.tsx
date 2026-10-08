@@ -99,7 +99,7 @@ export function ChatPanel({
     }
   }
   return (
-    <Card className="flex h-full min-h-100 flex-col gap-0 overflow-hidden p-0">
+    <Card className="flex h-full min-h-0 flex-col gap-0 overflow-hidden p-0">
       <header className="flex items-center justify-between gap-3 border-b p-4">
         <div className="flex items-center gap-3">
           <span
