@@ -25,6 +25,7 @@ export const env = createEnv({
    */
   runtimeEnv: {
     DEMO_BOT_ID: process.env.DEMO_BOT_ID,
+    DEMO_VIDEO_URL: process.env.DEMO_VIDEO_URL,
     GOOGLE_GENERATIVE_AI_API_KEY: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
     IS_SCAN_MODE: process.env.IS_SCAN_MODE,
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
@@ -33,6 +34,8 @@ export const env = createEnv({
     NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV,
     NODE_ENV: process.env.NODE_ENV,
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
+    STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
+    SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY,
     STRIPE_PRICE_ID: process.env.STRIPE_PRICE_ID,
   },
   /**
@@ -41,12 +44,22 @@ export const env = createEnv({
    */
   server: {
     DEMO_BOT_ID: z.uuid().optional(),
+    DEMO_VIDEO_URL: z
+      .string()
+      .refine(
+        (value) =>
+          value.startsWith("https://") ||
+          (value.startsWith("/") && !value.startsWith("//"))
+      )
+      .optional(),
     GOOGLE_GENERATIVE_AI_API_KEY: z.string().min(1).optional(),
     IS_SCAN_MODE: z.enum(["true", "false"]).default("false"),
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .default("development"),
     STRIPE_SECRET_KEY: z.string().startsWith("sk_test_").optional(),
+    STRIPE_WEBHOOK_SECRET: z.string().startsWith("whsec_").optional(),
+    SUPABASE_SECRET_KEY: z.string().min(1).optional(),
     STRIPE_PRICE_ID: z.string().startsWith("price_").optional(),
   },
   /**

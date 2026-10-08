@@ -1,3 +1,12 @@
+export type BillingAccountRow = {
+  owner_id: string;
+  customer_id: string;
+  subscription_id: string | null;
+  plan: "free" | "starter" | "pro";
+  status: string;
+  period_end: string | null;
+  cancel_at_period_end: boolean;
+};
 export type AnswerFeedbackRow = {
   id: string;
   bot_id: string;
@@ -82,6 +91,11 @@ export type Database = {
       };
     };
     Tables: {
+      billing_accounts: Table<
+        BillingAccountRow,
+        BillingAccountRow,
+        Partial<BillingAccountRow>
+      >;
       answer_feedback: Table<
         AnswerFeedbackRow,
         never,
