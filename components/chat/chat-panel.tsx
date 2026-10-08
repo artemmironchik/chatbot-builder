@@ -1,6 +1,12 @@
 "use client";
 import { ArrowUpIcon, MessageCircleIcon, RotateCcwIcon } from "lucide-react";
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import {
+  type FormEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { AnswerActions } from "~/components/chat/answer-actions";
 import { VoiceInput } from "~/components/chat/voice-input";
@@ -32,12 +38,16 @@ export function ChatPanel({
   color,
   endpoint,
   suggestedQuestion,
+  beforeSend,
+  composerNotice,
 }: {
   name: string;
   greeting: string;
   color: string;
   endpoint: string;
   suggestedQuestion?: string;
+  beforeSend?: () => boolean;
+  composerNotice?: ReactNode;
 }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState("");
@@ -58,6 +68,7 @@ export function ChatPanel({
     event.preventDefault();
     const text = question.trim();
     if (!text || pending || voiceBusy) return;
+    if (beforeSend && !beforeSend()) return;
     setPending(true);
     setError("");
     setQuestion("");
@@ -195,6 +206,7 @@ export function ChatPanel({
         <div ref={bottom} />
       </div>
       <form className="flex flex-col gap-3 border-t p-4" onSubmit={send}>
+        {composerNotice}
         {error ? (
           <p className="text-destructive text-sm" role="alert">
             {error}

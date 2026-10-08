@@ -1,7 +1,6 @@
 import {
   CheckIcon,
   CodeIcon,
-  FileTextIcon,
   MessageCircleIcon,
   SparklesIcon,
 } from "lucide-react";
@@ -12,13 +11,17 @@ import {
   AccountButton,
   FooterAccountLinks,
 } from "~/components/auth/account-links";
+import { PricingCards } from "~/components/billing/pricing-cards";
 import { DemoChat } from "~/components/chat/demo-chat";
+import { LandingProductDemo } from "~/components/landing-product-demo";
 import { Brand } from "~/components/layout/brand";
 
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 
 import { ROUTES } from "~/constants/routes";
+
+import { env } from "~/env";
 
 const workflow = [
   {
@@ -40,17 +43,16 @@ const workflow = [
   },
 ] as const;
 
-const freeFeatures = [
-  "1 chatbot",
-  "3 knowledge files",
-  "100 questions each month",
-  "Website chat widget",
-] as const;
-
 export function Hero() {
   return (
     <main className="container flex flex-1 flex-col gap-24 py-10 sm:gap-28 sm:py-16">
-      <section className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <section
+        className={
+          env.DEMO_VIDEO_URL
+            ? "grid items-center gap-12 lg:grid-cols-2"
+            : "flex flex-col items-start gap-12"
+        }
+      >
         <div className="flex flex-col items-start gap-6">
           <div className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 font-medium text-muted-foreground text-xs">
             <SparklesIcon
@@ -83,59 +85,7 @@ export function Hero() {
             No card required · Keep control of your company knowledge
           </p>
         </div>
-
-        <Card className="mx-auto w-full max-w-xl overflow-hidden p-0">
-          <div className="flex items-center gap-3 border-b p-5">
-            <div className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <SparklesIcon aria-hidden="true" className="size-4" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="font-semibold text-sm">Acme Support</p>
-              <p className="text-muted-foreground text-xs">
-                Usually replies instantly
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-2 text-muted-foreground text-xs">
-              <span
-                aria-hidden="true"
-                className="size-2 rounded-full bg-success"
-              />
-              Online
-            </span>
-          </div>
-          <div
-            aria-label="Sample chatbot conversation"
-            className="flex flex-col gap-5 p-5 sm:p-6"
-            role="group"
-          >
-            <p className="max-w-[88%] text-sm leading-6">
-              Hi! Ask me about orders, returns, or shipping.
-            </p>
-            <div className="ml-auto max-w-[88%] rounded-2xl bg-muted px-4 py-3 text-sm leading-6">
-              Where can I find the return policy?
-            </div>
-            <div className="max-w-[92%] rounded-2xl bg-primary/10 px-4 py-3 text-sm leading-6">
-              Unused items can be returned within 30 days of delivery. Start a
-              return from Account → Orders.
-              <div className="mt-3 flex items-center gap-2 border-primary/15 border-t pt-3 text-muted-foreground text-xs">
-                <FileTextIcon aria-hidden="true" className="size-3.5" />
-                Source: Returns &amp; refunds.pdf
-              </div>
-            </div>
-            <div className="flex items-center gap-2 rounded-xl border bg-background px-4 py-3 text-muted-foreground text-sm">
-              <span className="min-w-0 flex-1">Ask a question…</span>
-              <span
-                aria-hidden="true"
-                className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground"
-              >
-                ↑
-              </span>
-            </div>
-            <p className="text-center text-muted-foreground text-xs">
-              A preview of your customer chat
-            </p>
-          </div>
-        </Card>
+        <LandingProductDemo />
       </section>
 
       <Suspense fallback={null}>
@@ -216,79 +166,7 @@ export function Hero() {
             Try the complete build-and-embed workflow on the free plan.
           </p>
         </div>
-        <div className="mx-auto grid w-full max-w-3xl gap-4 md:grid-cols-2">
-          <Card className="flex flex-col gap-5 p-6">
-            <div>
-              <h3 className="font-semibold text-lg">Free</h3>
-              <p className="mt-1 text-muted-foreground text-sm">
-                For trying Askumo with your customers.
-              </p>
-            </div>
-            <p className="font-semibold text-4xl">
-              $0{" "}
-              <span className="font-normal text-base text-muted-foreground">
-                forever
-              </span>
-            </p>
-            <ul className="flex flex-col gap-3 text-sm">
-              {freeFeatures.map((feature) => (
-                <li className="flex items-center gap-2" key={feature}>
-                  <CheckIcon
-                    aria-hidden="true"
-                    className="size-4 text-success-foreground"
-                  />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-            <AccountButton className="mt-auto" variant="outline" />
-          </Card>
-          <Card className="flex flex-col gap-5 border-primary/30 p-6">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h3 className="font-semibold text-lg">Pro</h3>
-                <p className="mt-1 text-muted-foreground text-sm">
-                  For growing support teams.
-                </p>
-              </div>
-              <span className="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary text-xs">
-                Planned
-              </span>
-            </div>
-            <p className="font-semibold text-4xl">
-              $19{" "}
-              <span className="font-normal text-base text-muted-foreground">
-                per month
-              </span>
-            </p>
-            <ul className="flex flex-col gap-3 text-sm">
-              <li className="flex items-center gap-2">
-                <CheckIcon
-                  aria-hidden="true"
-                  className="size-4 text-success-foreground"
-                />
-                More knowledge files and questions
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckIcon
-                  aria-hidden="true"
-                  className="size-4 text-success-foreground"
-                />
-                Remove Askumo branding
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckIcon
-                  aria-hidden="true"
-                  className="size-4 text-success-foreground"
-                />
-                Everything in Free
-              </li>
-            </ul>
-            <p className="mt-auto rounded-lg bg-muted px-3 py-2 text-muted-foreground text-xs">
-              Checkout is not active yet. No payment details are collected.
-            </p>
-          </Card>
-        </div>
+        <PricingCards />
       </section>
 
       <footer className="flex flex-col gap-8 border-t pt-8 text-sm">
