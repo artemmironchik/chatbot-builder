@@ -16,7 +16,7 @@ const credentialsSchema = z.object({
   password: z.string().min(8),
 });
 
-export async function authenticate(
+async function authenticate(
   mode: "sign-in" | "sign-up",
   _previousState: AuthFormState,
   formData: FormData
@@ -71,4 +71,12 @@ export async function authenticate(
   }
 
   redirect(ROUTES.DASHBOARD);
+}
+
+export async function signIn(previousState: AuthFormState, formData: FormData) {
+  return await authenticate("sign-in", previousState, formData);
+}
+
+export async function signUp(previousState: AuthFormState, formData: FormData) {
+  return await authenticate("sign-up", previousState, formData);
 }

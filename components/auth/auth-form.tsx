@@ -4,7 +4,7 @@ import { ArrowRightIcon, LoaderCircleIcon } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
 
-import { authenticate } from "~/app/auth/actions";
+import { signIn, signUp } from "~/app/auth/actions";
 
 import { Button } from "~/ui/button";
 import { Input } from "~/ui/input";
@@ -13,7 +13,7 @@ import { Label } from "~/ui/label";
 export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const isSignUp = mode === "sign-up";
   const [{ error, message }, formAction, pending] = useActionState(
-    authenticate.bind(null, mode),
+    isSignUp ? signUp : signIn,
     { error: "", message: "" },
     isSignUp ? "/sign-up" : "/sign-in"
   );
