@@ -19,8 +19,6 @@ import { SiteFooter } from "~/components/layout/site-footer";
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 
-import { env } from "~/env";
-
 const workflow = [
   {
     description:
@@ -76,13 +74,7 @@ export function Hero() {
   return (
     <>
       <main className="container flex flex-1 flex-col gap-24 py-10 sm:gap-28 sm:py-16">
-        <section
-          className={
-            env.DEMO_VIDEO_URL
-              ? "grid items-center gap-12 lg:grid-cols-2"
-              : "flex flex-col items-start gap-12"
-          }
-        >
+        <section className="grid min-w-0 items-center gap-12 lg:grid-cols-2">
           <div className="flex flex-col items-start gap-6">
             <div className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 font-medium text-muted-foreground text-xs">
               <SparklesIcon
