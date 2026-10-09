@@ -8,6 +8,7 @@ import { WorkspaceLoading } from "~/components/layout/workspace-loading";
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 
+import { getBillingAccount } from "~/lib/billing/account";
 import { getOwnedBot } from "~/lib/bots/ownership";
 export default function PlaygroundPage({
   params,
@@ -27,6 +28,7 @@ async function PlaygroundContent({
 }) {
   const { botId } = await params;
   const { bot, user } = await getOwnedBot(botId);
+  const { plan } = await getBillingAccount(user.supabase, user.id);
   const { count, error } = await user.supabase
     .from("documents")
     .select("id", { count: "exact", head: true })
@@ -49,6 +51,7 @@ async function PlaygroundContent({
             name={bot.name}
             setupBotId={botId}
             suggestions={bot.suggested_questions}
+            voiceEnabled={plan.voice}
           />
         </div>
       ) : (

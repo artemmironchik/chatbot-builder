@@ -59,6 +59,8 @@ export type Database = {
     CompositeTypes: Record<never, never>;
     Enums: Record<never, never>;
     Functions: {
+      bot_voice_enabled: { Args: { p_bot_id: string }; Returns: boolean };
+      consume_bot_voice: { Args: { p_bot_id: string }; Returns: boolean };
       rate_bot_answer: {
         Args: {
           p_bot_id: string;

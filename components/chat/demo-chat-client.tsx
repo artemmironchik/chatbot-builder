@@ -12,7 +12,9 @@ import type { BotRow } from "~/types/database";
 
 export function DemoChatClient({
   bot,
+  voiceEnabled,
 }: {
+  voiceEnabled: boolean;
   bot: Pick<
     BotRow,
     "id" | "name" | "greeting" | "theme_color" | "suggested_questions"
@@ -94,6 +96,7 @@ export function DemoChatClient({
           greeting="Hi! Ask me about returns, shipping, or refunds."
           name="Askumo assistant"
           suggestions={bot.suggested_questions}
+          voiceEnabled={voiceEnabled}
         />
       </div>
     </div>

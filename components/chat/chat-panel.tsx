@@ -39,6 +39,7 @@ export function ChatPanel({
   setupBotId,
   suggestions = [],
   compact = false,
+  voiceEnabled = false,
 }: {
   name: string;
   greeting: string;
@@ -50,6 +51,7 @@ export function ChatPanel({
   setupBotId?: string;
   suggestions?: string[];
   compact?: boolean;
+  voiceEnabled?: boolean;
 }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState("");
@@ -279,13 +281,15 @@ export function ChatPanel({
             value={question}
           />
           <InputGroupAddon align="block-end" className="justify-end gap-2">
-            <VoiceInput
-              disabled={pending}
-              endpoint={endpoint}
-              onBusy={setVoiceBusy}
-              onError={setError}
-              onText={setQuestion}
-            />
+            {voiceEnabled ? (
+              <VoiceInput
+                disabled={pending}
+                endpoint={endpoint}
+                onBusy={setVoiceBusy}
+                onError={setError}
+                onText={setQuestion}
+              />
+            ) : null}
             <Button
               aria-label="Send question"
               className="rounded-full"

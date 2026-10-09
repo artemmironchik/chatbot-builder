@@ -48,8 +48,11 @@ export function PricingCards({ currentPlan }: { currentPlan?: PlanId }) {
               `${plan.bots} chatbot${plan.bots > 1 ? "s" : ""}`,
               `${plan.files} knowledge files · 3 MB each`,
               `${plan.questions.toLocaleString("en-US")} questions per month`,
-              "Website widget and voice input",
-              "Answer feedback and source citations",
+              ...(id === "free"
+                ? ["Website widget", "Playground, feedback, and citations"]
+                : id === "starter"
+                  ? ["Everything in Free", "Voice input"]
+                  : ["Everything in Starter"]),
             ].map((feature) => (
               <li className="flex items-start gap-2" key={feature}>
                 <CheckIcon
