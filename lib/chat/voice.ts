@@ -3,6 +3,7 @@ import "server-only";
 import { isAIConfigured, transcribeVoice } from "~/lib/ai/google";
 import { ApiError } from "~/lib/api";
 import type { createClient } from "~/lib/supabase/server";
+import { invalidateWorkspace } from "~/lib/workspace/invalidation";
 
 import { tryCatch } from "~/utils/try-catch";
 export async function voiceQuestion(
@@ -39,6 +40,7 @@ export async function voiceQuestion(
       "This assistant has reached its voice and question limit.",
       429
     );
+  invalidateWorkspace();
   const result = await tryCatch(
     transcribeVoice(
       new Uint8Array(await audio.arrayBuffer()),

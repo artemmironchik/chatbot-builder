@@ -1,4 +1,5 @@
 import "server-only";
+
 import { z } from "zod";
 
 import {
@@ -12,6 +13,7 @@ import {
   conversationTurnSchema,
 } from "~/lib/chat/conversation";
 import type { createClient } from "~/lib/supabase/server";
+import { invalidateWorkspace } from "~/lib/workspace/invalidation";
 
 import logger from "~/utils/logger";
 import { tryCatch } from "~/utils/try-catch";
@@ -46,6 +48,7 @@ export async function answerQuestion(
       "This assistant has reached its question limit for this month.",
       429
     );
+  invalidateWorkspace();
   const result = await tryCatch(
     (async () => {
       const previousQuestions = history

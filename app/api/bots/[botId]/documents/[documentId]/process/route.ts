@@ -3,6 +3,7 @@ import { z } from "zod";
 import { isAIConfigured } from "~/lib/ai/google";
 import { ApiError, apiOwnedBot, apiResponse, requireMutation } from "~/lib/api";
 import { processDocument } from "~/lib/knowledge/processing";
+import { invalidateWorkspace } from "~/lib/workspace/invalidation";
 
 import { tryCatch } from "~/utils/try-catch";
 export const maxDuration = 60;
@@ -41,6 +42,7 @@ export function POST(
       throw new ApiError("Unable to start processing. Please retry.", 503);
     if (!document)
       throw new ApiError("This source is already processing or ready.", 409);
+    invalidateWorkspace();
     const { error } = await tryCatch(processDocument(supabase, document));
     if (error) {
       const message =
@@ -52,11 +54,13 @@ export function POST(
         .update({ status: "failed", processing_error: message })
         .eq("id", documentId)
         .eq("owner_id", ownerId);
+      invalidateWorkspace();
       throw new ApiError(
         message,
         error instanceof ApiError ? error.status : 503
       );
     }
+    invalidateWorkspace();
     return { success: true };
   });
 }

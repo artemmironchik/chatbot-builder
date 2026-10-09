@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { ApiError, apiOwnedBot, apiResponse, requireMutation } from "~/lib/api";
 import { fileMime, MAX_FILE_BYTES } from "~/lib/knowledge/files";
+import { invalidateWorkspace } from "~/lib/workspace/invalidation";
 
 const schema = z.object({
   name: z.string().trim().min(1).max(180),
@@ -41,6 +42,7 @@ export function POST(
           : "Unable to prepare the upload. Please try again.",
         error.code === "P0001" ? 409 : 503
       );
+    invalidateWorkspace();
     return { id, path, mime };
   });
 }

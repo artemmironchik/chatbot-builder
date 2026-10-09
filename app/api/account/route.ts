@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { ApiError, apiResponse, requireMutation } from "~/lib/api";
 import { createClient } from "~/lib/supabase/server";
+import { invalidateWorkspace } from "~/lib/workspace/invalidation";
 
 const accountUpdate = z.discriminatedUnion("action", [
   z.object({
@@ -36,6 +37,7 @@ export function PATCH(request: Request) {
       if (updateError)
         throw new ApiError("Unable to save your name. Please try again.");
 
+      invalidateWorkspace();
       return { name: update.name };
     }
 

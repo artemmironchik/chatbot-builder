@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { ApiError, apiOwnedBot, apiResponse, requireMutation } from "~/lib/api";
+import { invalidateWorkspace } from "~/lib/workspace/invalidation";
 export function POST(
   request: Request,
   { params }: { params: Promise<{ botId: string }> }
@@ -32,6 +33,7 @@ export function POST(
       .eq("owner_id", ownerId);
     if (error)
       throw new ApiError("Unable to update publishing. Please try again.", 503);
+    invalidateWorkspace();
     return { published: parsed.data.published };
   });
 }

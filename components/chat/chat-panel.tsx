@@ -2,6 +2,8 @@
 import { ArrowUpIcon, MessageCircleIcon, RotateCcwIcon } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
+import { refreshWorkspace } from "~/app/dashboard/workspace-actions";
+
 import { AnswerActions } from "~/components/chat/answer-actions";
 import { SuggestedQuestions } from "~/components/chat/suggested-questions";
 import { VoiceInput } from "~/components/chat/voice-input";
@@ -116,6 +118,7 @@ export function ChatPanel({
       )
     );
     if (abort.signal.aborted) return;
+    if (endpoint.startsWith("/api/bots/")) await tryCatch(refreshWorkspace());
     activeRequest.current = null;
     setPending(false);
     if (!result.error && setupBotId) {
