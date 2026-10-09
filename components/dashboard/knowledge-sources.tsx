@@ -38,6 +38,7 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
@@ -112,7 +113,10 @@ export function KnowledgeSources({
           ...documents,
         ]
       : documents;
-  const [busy, setBusy] = useState<string | null>(null);
+  const [busy, setBusy] = useState<{
+    id: string;
+    action: "processing" | "removing";
+  } | null>(null);
   const [search, setSearch] = useState("");
   const [documentType, setDocumentType] = useState("all");
   const [sort, setSort] = useState("newest");
@@ -156,7 +160,7 @@ export function KnowledgeSources({
   }, [hasProcessing, router]);
 
   async function process(id: string) {
-    setBusy(id);
+    setBusy({ id, action: "processing" });
     const { error: processError } = await tryCatch(
       clientRequest(`/api/bots/${botId}/documents/${id}/process`, "POST")
     );
@@ -220,7 +224,7 @@ export function KnowledgeSources({
   }
 
   async function remove(id: string) {
-    setBusy(id);
+    setBusy({ id, action: "removing" });
     const { error: removeError } = await tryCatch(
       clientRequest(`/api/bots/${botId}/documents/${id}`, "DELETE")
     );
@@ -236,7 +240,8 @@ export function KnowledgeSources({
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-muted-foreground text-sm">
-          {accountFileCount} of {fileLimit} files used · Originals stay private
+          {accountFileCount} of {fileLimit} files used across all chatbots ·
+          Originals stay private
         </p>
         <Dialog onOpenChange={setUploadOpen} open={uploadOpen}>
           <DialogTrigger
@@ -300,7 +305,9 @@ export function KnowledgeSources({
         </Dialog>
       </div>
       <section className="flex flex-col gap-3">
-        <h2 className="font-heading font-semibold text-xl">Your sources</h2>
+        <h2 className="font-heading font-semibold text-xl">
+          Your sources ({visibleDocuments.length})
+        </h2>
         <div className="flex items-center gap-3">
           <InputGroup className="min-w-0 flex-1">
             <InputGroupAddon>
@@ -327,46 +334,50 @@ export function KnowledgeSources({
                 : ""}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-52">
-              <DropdownMenuLabel>Document type</DropdownMenuLabel>
-              <DropdownMenuRadioGroup
-                onValueChange={(value) => {
-                  setDocumentType(value);
-                  setPage(0);
-                }}
-                value={documentType}
-              >
-                {[
-                  { value: "all", label: "All types" },
-                  { value: "PDF", label: "PDF" },
-                  { value: "TXT", label: "Text" },
-                  { value: "Markdown", label: "Markdown" },
-                ].map((item) => (
-                  <DropdownMenuRadioItem key={item.value} value={item.value}>
-                    {item.label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Document type</DropdownMenuLabel>
+                <DropdownMenuRadioGroup
+                  onValueChange={(value) => {
+                    setDocumentType(value);
+                    setPage(0);
+                  }}
+                  value={documentType}
+                >
+                  {[
+                    { value: "all", label: "All types" },
+                    { value: "PDF", label: "PDF" },
+                    { value: "TXT", label: "Text" },
+                    { value: "Markdown", label: "Markdown" },
+                  ].map((item) => (
+                    <DropdownMenuRadioItem key={item.value} value={item.value}>
+                      {item.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuGroup>
               <DropdownMenuSeparator />
-              <DropdownMenuLabel>Sort by</DropdownMenuLabel>
-              <DropdownMenuRadioGroup
-                onValueChange={(value) => {
-                  setSort(value);
-                  setPage(0);
-                }}
-                value={sort}
-              >
-                {[
-                  { value: "newest", label: "Newest first" },
-                  { value: "oldest", label: "Oldest first" },
-                  { value: "largest", label: "Largest first" },
-                  { value: "smallest", label: "Smallest first" },
-                  { value: "type", label: "Document type" },
-                ].map((item) => (
-                  <DropdownMenuRadioItem key={item.value} value={item.value}>
-                    {item.label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+                <DropdownMenuRadioGroup
+                  onValueChange={(value) => {
+                    setSort(value);
+                    setPage(0);
+                  }}
+                  value={sort}
+                >
+                  {[
+                    { value: "newest", label: "Newest first" },
+                    { value: "oldest", label: "Oldest first" },
+                    { value: "largest", label: "Largest first" },
+                    { value: "smallest", label: "Smallest first" },
+                    { value: "type", label: "Document type" },
+                  ].map((item) => (
+                    <DropdownMenuRadioItem key={item.value} value={item.value}>
+                      {item.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -409,16 +420,19 @@ export function KnowledgeSources({
                         ) : null}
                       </div>
                     </div>
-                    <div className="flex shrink-0 items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:shrink-0 sm:justify-end">
                       {document.status === "processing" ||
                       activeUpload?.id === document.id ||
-                      busy === document.id ? (
+                      busy?.id === document.id ? (
                         <UploadProgress
                           compact
                           label={
                             activeUpload?.id === document.id
                               ? activeUpload.phase
-                              : "Processing…"
+                              : busy?.id === document.id &&
+                                  busy.action === "removing"
+                                ? "Removing…"
+                                : "Processing…"
                           }
                         />
                       ) : (
@@ -443,7 +457,7 @@ export function KnowledgeSources({
                           size="sm"
                           variant="outline"
                         >
-                          {busy === document.id ? (
+                          {busy?.id === document.id ? (
                             <LoaderCircleIcon className="animate-spin" />
                           ) : null}
                           Retry processing
@@ -460,6 +474,10 @@ export function KnowledgeSources({
                       />
                       <FilePreview
                         botId={botId}
+                        disabled={
+                          document.status === "queued" ||
+                          activeUpload?.id === document.id
+                        }
                         documentId={document.id}
                         name={document.original_name}
                       />
@@ -469,13 +487,14 @@ export function KnowledgeSources({
                             <Button
                               aria-label={`Remove ${document.original_name}`}
                               disabled={
-                                busy === document.id ||
+                                busy !== null ||
+                                activeUpload?.id === document.id ||
                                 document.status === "processing"
                               }
                               size="sm"
                               variant="ghost"
                             >
-                              {busy === document.id ? (
+                              {busy?.id === document.id ? (
                                 <LoaderCircleIcon className="animate-spin" />
                               ) : (
                                 <Trash2Icon />

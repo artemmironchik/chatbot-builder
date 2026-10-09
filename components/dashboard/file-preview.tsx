@@ -18,10 +18,12 @@ export function FilePreview({
   botId,
   documentId,
   name,
+  disabled = false,
 }: {
   botId: string;
   documentId: string;
   name: string;
+  disabled?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState<string | null>(null);
@@ -54,6 +56,7 @@ export function FilePreview({
     <>
       <Button
         aria-label={`Preview ${name}`}
+        disabled={disabled}
         onClick={() => setOpen(true)}
         size="sm"
         variant="ghost"
