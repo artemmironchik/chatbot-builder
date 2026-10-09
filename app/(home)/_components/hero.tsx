@@ -1,8 +1,11 @@
 import {
+  BookOpenIcon,
   CheckIcon,
   CodeIcon,
   MessageCircleIcon,
+  SlidersHorizontalIcon,
   SparklesIcon,
+  ThumbsUpIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -38,6 +41,37 @@ const workflow = [
   },
 ] as const;
 
+const capabilities = [
+  {
+    icon: BookOpenIcon,
+    title: "Keep knowledge organized",
+    description:
+      "Upload, preview, and search company files in one place. Update a policy once and give the assistant a better source to answer from.",
+    detail: "Searchable sources · Private originals",
+  },
+  {
+    icon: MessageCircleIcon,
+    title: "Test before you go live",
+    description:
+      "Use Playground to try real customer conversations, check source citations, and fine-tune the assistant before publishing.",
+    detail: "Streamed answers · Conversation context",
+  },
+  {
+    icon: ThumbsUpIcon,
+    title: "Turn feedback into better answers",
+    description:
+      "See which responses helped and which missed the mark. Review notes, improve the knowledge, and retest the question.",
+    detail: "Helpful ratings · Review and retest",
+  },
+  {
+    icon: SlidersHorizontalIcon,
+    title: "Build an assistant that fits",
+    description:
+      "Set the welcome message, tone, colors, and suggested questions. Publish the widget on a website, with voice input on paid plans.",
+    detail: "Custom appearance · Up to 3 bots on Pro",
+  },
+] as const;
+
 export function Hero() {
   return (
     <>
@@ -63,18 +97,19 @@ export function Hero() {
                 <span className="text-primary">Ready for your website.</span>
               </h1>
               <p className="max-w-xl text-balance text-lg text-muted-foreground">
-                Turn your company files into clear, source-backed answers for
-                your customers, any time of day.
+                Manage company knowledge, test customer conversations, and
+                improve answers from feedback. Then bring the assistant to your
+                website.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <AccountButton size="lg" />
               <Button
-                render={<Link href="#how-it-works" />}
+                render={<Link href="#features" />}
                 size="lg"
                 variant="outline"
               >
-                How it works
+                Explore features
               </Button>
             </div>
             <p className="text-muted-foreground text-sm">
@@ -140,6 +175,46 @@ export function Hero() {
               />
               One snippet to install
             </span>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="features-heading"
+          className="flex scroll-mt-24 flex-col gap-8"
+          id="features"
+        >
+          <div className="max-w-2xl">
+            <p className="font-medium text-primary text-xs uppercase tracking-wide">
+              Your support workspace
+            </p>
+            <h2
+              className="mt-3 font-heading font-semibold text-3xl tracking-tight sm:text-4xl"
+              id="features-heading"
+            >
+              Build confidence in every answer.
+            </h2>
+            <p className="mt-4 text-muted-foreground leading-7">
+              Keep the knowledge, testing, and feedback together so every
+              customer conversation can help you improve.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {capabilities.map(({ icon: Icon, title, description, detail }) => (
+              <Card className="gap-5 p-6 sm:p-8" key={title}>
+                <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon aria-hidden="true" className="size-5" />
+                </span>
+                <div className="flex flex-col gap-3">
+                  <h3 className="font-semibold text-xl">{title}</h3>
+                  <p className="max-w-xl text-muted-foreground text-sm leading-7">
+                    {description}
+                  </p>
+                </div>
+                <p className="mt-auto border-t pt-4 font-medium text-primary text-xs">
+                  {detail}
+                </p>
+              </Card>
+            ))}
           </div>
         </section>
 
