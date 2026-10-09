@@ -83,7 +83,7 @@ export function WorkspaceNavigation({
             render={
               <Button
                 aria-label="Open workspace menu"
-                className="size-10"
+                className="size-10 hover:[&_svg]:text-primary! data-pressed:[&_svg]:text-primary!"
                 size="icon-bare"
                 variant="ghost"
               />
