@@ -31,7 +31,11 @@ export function GET(
       .download(document.storage_path);
     if (downloadError || !file)
       throw new ApiError("Unable to load this file. Please try again.", 503);
-    if (request.headers.get("accept")?.includes("application/json")) {
+    const download = new URL(request.url).searchParams.get("download") === "1";
+    if (
+      !download &&
+      request.headers.get("accept")?.includes("application/json")
+    ) {
       const text = await readKnowledgeText(file, document.mime_type);
       if (text.length > 50_000)
         throw new ApiError("This file has too much text to preview.");
@@ -46,7 +50,7 @@ export function GET(
           document.mime_type === "application/pdf"
             ? "application/pdf"
             : "text/plain; charset=utf-8",
-        "Content-Disposition": `inline; filename*=UTF-8''${encodeURIComponent(document.original_name)}`,
+        "Content-Disposition": `${download ? "attachment" : "inline"}; filename*=UTF-8''${encodeURIComponent(document.original_name)}`,
         "Cache-Control": "private, no-store",
         "X-Content-Type-Options": "nosniff",
         "X-Frame-Options": "DENY",
