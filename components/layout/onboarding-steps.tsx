@@ -1,10 +1,12 @@
 "use client";
 
-import { CheckIcon, CircleIcon } from "lucide-react";
+import { CheckIcon, CircleIcon, PartyPopperIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import type { BotRow } from "~/types/database";
+
+import { tryCatchSync } from "~/utils/try-catch";
 
 export type WorkspaceBot = Pick<BotRow, "id" | "name" | "is_public"> & {
   hasKnowledge: boolean;
@@ -18,6 +20,32 @@ export function OnboardingSteps({
   onNavigate?: () => void;
 }) {
   const [tested, setTested] = useState(false);
+  const [celebrating, setCelebrating] = useState(false);
+  const botId = bot?.id;
+  const complete = Boolean(bot?.hasKnowledge && bot.is_public && tested);
+
+  useEffect(() => {
+    if (!(complete && botId)) {
+      setCelebrating(false);
+      return;
+    }
+
+    const key = `askumo-onboarded-${botId}`;
+    const { data: started } = tryCatchSync(() => {
+      const saved = Number(localStorage.getItem(key));
+      if (saved > 0) return saved;
+      const timestamp = Date.now();
+      localStorage.setItem(key, String(timestamp));
+      return timestamp;
+    });
+    const remaining = Math.max(
+      0,
+      5000 - (Date.now() - (started ?? Date.now()))
+    );
+    setCelebrating(remaining > 0);
+    const timeout = setTimeout(() => setCelebrating(false), remaining);
+    return () => clearTimeout(timeout);
+  }, [complete, botId]);
 
   useEffect(() => {
     function sync() {
@@ -55,6 +83,24 @@ export function OnboardingSteps({
       href: `${base}/install`,
     },
   ];
+
+  if (complete) {
+    if (!celebrating) return null;
+
+    return (
+      <section
+        aria-label="Setup complete"
+        className="motion-safe:fade-in flex flex-col gap-2 rounded-xl border border-primary/20 bg-primary/5 p-4 motion-safe:animate-in"
+        role="status"
+      >
+        <PartyPopperIcon aria-hidden="true" className="size-6 text-primary" />
+        <h2 className="font-semibold text-sm">Congratulations!</h2>
+        <p className="text-muted-foreground text-xs leading-5">
+          Your chatbot is ready to help customers.
+        </p>
+      </section>
+    );
+  }
 
   return (
     <section

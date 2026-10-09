@@ -16,6 +16,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { SignOutButton } from "~/components/auth/sign-out-button";
+import { BotSwitcher } from "~/components/layout/bot-switcher";
 import { Brand } from "~/components/layout/brand";
 import {
   OnboardingSteps,
@@ -51,11 +52,13 @@ const navigation = [
 
 type WorkspaceNavigationProps = {
   bots: WorkspaceBot[];
+  botLimit: number;
   email: string;
   name: string;
 };
 
 export function WorkspaceNavigation({
+  botLimit,
   bots,
   email,
   name,
@@ -106,6 +109,13 @@ export function WorkspaceNavigation({
               </SheetDescription>
             </SheetHeader>
             <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-4">
+              <BotSwitcher
+                bot={bot}
+                botLimit={botLimit}
+                bots={bots}
+                onNavigate={() => setMobileMenuOpen(false)}
+                pathname={pathname}
+              />
               <WorkspaceLinks
                 bot={bot}
                 onNavigate={() => setMobileMenuOpen(false)}
@@ -113,6 +123,7 @@ export function WorkspaceNavigation({
               />
               <OnboardingSteps
                 bot={bot}
+                key={bot?.id ?? "empty"}
                 onNavigate={() => setMobileMenuOpen(false)}
               />
             </div>
@@ -130,8 +141,14 @@ export function WorkspaceNavigation({
           </Link>
         </div>
         <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto">
+          <BotSwitcher
+            bot={bot}
+            botLimit={botLimit}
+            bots={bots}
+            pathname={pathname}
+          />
           <WorkspaceLinks bot={bot} pathname={pathname} />
-          <OnboardingSteps bot={bot} />
+          <OnboardingSteps bot={bot} key={bot?.id ?? "empty"} />
         </div>
         <div className="mt-auto border-t pt-4">
           <AccountProfile compact email={email} name={name} />
