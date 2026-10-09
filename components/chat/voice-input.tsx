@@ -2,6 +2,8 @@
 import { LoaderCircleIcon, MicIcon, SquareIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { refreshWorkspace } from "~/app/dashboard/workspace-actions";
+
 import { Button } from "~/ui/button";
 
 import { tryCatch } from "~/utils/try-catch";
@@ -65,6 +67,7 @@ export function VoiceInput({
       })()
     );
     if (controller.signal.aborted) return;
+    if (endpoint.startsWith("/api/bots/")) await tryCatch(refreshWorkspace());
     setTranscribing(false);
     onBusy(false);
     if (result.error) onError(result.error.message);

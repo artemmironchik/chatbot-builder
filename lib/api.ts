@@ -45,7 +45,10 @@ export function requireMutation(request: Request) {
     throw new ApiError("Request not allowed.", 403);
 }
 
-export async function apiOwnedBot(botId: string) {
+export async function apiOwnedBot(
+  botId: string,
+  { allowDeleting = false }: { allowDeleting?: boolean } = {}
+) {
   if (!z.uuid().safeParse(botId).success)
     throw new ApiError("Chatbot not found.", 404);
   const supabase = await createClient();
@@ -61,5 +64,10 @@ export async function apiOwnedBot(botId: string) {
     .maybeSingle();
   if (botError) throw new ApiError("Unable to load chatbot.", 503);
   if (!bot) throw new ApiError("Chatbot not found.", 404);
+  if (bot.deletion_started_at && !allowDeleting)
+    throw new ApiError(
+      "This chatbot is being deleted. Finish deleting it in Settings.",
+      409
+    );
   return { supabase, bot, ownerId };
 }

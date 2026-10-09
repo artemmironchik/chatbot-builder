@@ -24,6 +24,7 @@ export const env = createEnv({
    * middlewares) or client-side so we need to destruct manually.
    */
   runtimeEnv: {
+    CRON_SECRET: process.env.CRON_SECRET,
     DEMO_BOT_ID: process.env.DEMO_BOT_ID,
     DEMO_VIDEO_URL: process.env.DEMO_VIDEO_URL,
     GOOGLE_GENERATIVE_AI_API_KEY: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
@@ -43,6 +44,7 @@ export const env = createEnv({
    * isn't built with invalid env vars.
    */
   server: {
+    CRON_SECRET: z.string().min(32).optional(),
     DEMO_BOT_ID: z.uuid().optional(),
     DEMO_VIDEO_URL: z
       .string()

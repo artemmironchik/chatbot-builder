@@ -3,12 +3,16 @@ import {
   FileTextIcon,
   LoaderCircleIcon,
   SearchIcon,
+  SlidersHorizontalIcon,
   Trash2Icon,
+  UploadIcon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { FileDownload } from "~/components/dashboard/file-download";
 import { FilePreview } from "~/components/dashboard/file-preview";
+import { UploadProgress } from "~/components/dashboard/upload-progress";
 
 import {
   AlertDialog,
@@ -24,6 +28,24 @@ import {
 import { Button } from "~/ui/button";
 import { Card } from "~/ui/card";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "~/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "~/ui/dropdown-menu";
+import {
   FileUpload,
   FileUploadDropzone,
   FileUploadDropzoneContent,
@@ -34,13 +56,6 @@ import {
   FileUploadTrigger,
 } from "~/ui/file-upload";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "~/ui/input-group";
-import {
-  Select,
-  SelectItem,
-  SelectPopup,
-  SelectTrigger,
-  SelectValue,
-} from "~/ui/select";
 import { toast } from "~/ui/toast-helpers";
 
 import { clientRequest } from "~/lib/client-request";
@@ -75,12 +90,38 @@ export function KnowledgeSources({
 }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
-  const [busy, setBusy] = useState<string | null>(null);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [activeUpload, setActiveUpload] = useState<{
+    id: string | null;
+    file: File;
+    phase: string;
+  } | null>(null);
+  const visibleDocuments: Source[] =
+    activeUpload?.id &&
+    !documents.some((document) => document.id === activeUpload.id)
+      ? [
+          {
+            id: activeUpload.id,
+            original_name: activeUpload.file.name,
+            byte_size: activeUpload.file.size,
+            created_at: new Date().toISOString(),
+            status: "queued",
+            chunk_count: 0,
+            processing_error: null,
+            processing_started_at: null,
+          },
+          ...documents,
+        ]
+      : documents;
+  const [busy, setBusy] = useState<{
+    id: string;
+    action: "processing" | "removing";
+  } | null>(null);
   const [search, setSearch] = useState("");
   const [documentType, setDocumentType] = useState("all");
   const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(0);
-  const matches = documents
+  const matches = visibleDocuments
     .filter(
       (document) =>
         document.original_name
@@ -106,9 +147,8 @@ export function KnowledgeSources({
   const currentPage = Math.min(page, lastPage);
   const [files, setFiles] = useState<File[]>([]);
   const [now, setNow] = useState(0);
-  const hasProcessing = documents.some(
-    (document) => document.status === "processing"
-  );
+  const hasProcessing =
+    pending || documents.some((document) => document.status === "processing");
 
   useEffect(() => {
     if (!hasProcessing) return;
@@ -120,7 +160,7 @@ export function KnowledgeSources({
   }, [hasProcessing, router]);
 
   async function process(id: string) {
-    setBusy(id);
+    setBusy({ id, action: "processing" });
     const { error: processError } = await tryCatch(
       clientRequest(`/api/bots/${botId}/documents/${id}/process`, "POST")
     );
@@ -134,6 +174,11 @@ export function KnowledgeSources({
     const file = selected[0];
     if (!file) return;
     setPending(true);
+    setSearch("");
+    setDocumentType("all");
+    setSort("newest");
+    setPage(0);
+    setActiveUpload({ id: null, file, phase: "Preparing upload…" });
     const { error: uploadError } = await tryCatch(
       (async () => {
         const upload = await clientRequest<{
@@ -144,6 +189,8 @@ export function KnowledgeSources({
           name: file.name,
           size: file.size,
         });
+        setActiveUpload({ id: upload.id, file, phase: "Uploading file…" });
+        router.refresh();
         const { error: storageError } = await createClient()
           .storage.from("knowledge")
           .upload(upload.path, file, {
@@ -156,6 +203,12 @@ export function KnowledgeSources({
           );
           throw new Error("Upload failed. Please try again.");
         }
+        setActiveUpload({
+          id: upload.id,
+          file,
+          phase: "Reading and indexing…",
+        });
+        router.refresh();
         await clientRequest(
           `/api/bots/${botId}/documents/${upload.id}/process`,
           "POST"
@@ -163,6 +216,7 @@ export function KnowledgeSources({
       })()
     );
     setPending(false);
+    setActiveUpload(null);
     setFiles([]);
     router.refresh();
     if (uploadError) toast.error(uploadError.message);
@@ -170,7 +224,7 @@ export function KnowledgeSources({
   }
 
   async function remove(id: string) {
-    setBusy(id);
+    setBusy({ id, action: "removing" });
     const { error: removeError } = await tryCatch(
       clientRequest(`/api/bots/${botId}/documents/${id}`, "DELETE")
     );
@@ -184,45 +238,78 @@ export function KnowledgeSources({
 
   return (
     <div className="flex flex-col gap-6">
-      <Card className="gap-4 p-5 sm:p-6">
-        <FileUpload
-          accept=".pdf,.txt,.md,.markdown"
-          disabled={pending || accountFileCount >= fileLimit}
-          label="Upload a knowledge file"
-          maxFiles={1}
-          maxSize={3}
-          onAccept={upload}
-          onFileReject={(_file, message) => toast.error(message)}
-          onValueChange={setFiles}
-          value={files}
-        >
-          <FileUploadDropzone>
-            <FileUploadDropzoneContent>
-              <FileUploadDropzoneIcon />
-              <FileUploadDropzoneTitle>
-                {pending
-                  ? "Uploading and processing your file…"
-                  : "Drop a file here to add knowledge"}
-              </FileUploadDropzoneTitle>
-              <FileUploadDropzoneDescription>
-                PDF, TXT, or Markdown · Up to 3 MB per file
-              </FileUploadDropzoneDescription>
-            </FileUploadDropzoneContent>
-            <FileUploadDropzoneMessage />
-            <FileUploadTrigger render={<Button variant="outline" />}>
-              Browse files
-            </FileUploadTrigger>
-          </FileUploadDropzone>
-        </FileUpload>
-        <p className="text-muted-foreground text-xs">
-          {accountFileCount} of {fileLimit} sources used across this account.
-          Original files stay private to your workspace.
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-muted-foreground text-sm">
+          {accountFileCount} of {fileLimit} files used across all chatbots ·
+          Originals stay private
         </p>
-      </Card>
+        <Dialog onOpenChange={setUploadOpen} open={uploadOpen}>
+          <DialogTrigger
+            render={
+              <Button disabled={accountFileCount >= fileLimit && !pending} />
+            }
+          >
+            <UploadIcon />
+            {pending ? "View upload" : "Upload file"}
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Add knowledge</DialogTitle>
+              <DialogDescription>
+                Upload a PDF, TXT, or Markdown file, up to 3 MB.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="flex flex-col gap-4 px-6 pb-6">
+              {activeUpload ? (
+                <>
+                  <UploadProgress
+                    label={activeUpload.phase}
+                    name={activeUpload.file.name}
+                  />
+                  <p className="text-muted-foreground text-sm">
+                    You can close this window. Progress will stay visible in
+                    your sources.
+                  </p>
+                </>
+              ) : (
+                <FileUpload
+                  accept=".pdf,.txt,.md,.markdown"
+                  disabled={accountFileCount >= fileLimit}
+                  label="Upload a knowledge file"
+                  maxFiles={1}
+                  maxSize={3}
+                  onAccept={upload}
+                  onFileReject={(_file, message) => toast.error(message)}
+                  onValueChange={setFiles}
+                  value={files}
+                >
+                  <FileUploadDropzone>
+                    <FileUploadDropzoneContent>
+                      <FileUploadDropzoneIcon />
+                      <FileUploadDropzoneTitle>
+                        Drop a file here
+                      </FileUploadDropzoneTitle>
+                      <FileUploadDropzoneDescription>
+                        PDF, TXT, or Markdown · Up to 3 MB
+                      </FileUploadDropzoneDescription>
+                    </FileUploadDropzoneContent>
+                    <FileUploadDropzoneMessage />
+                    <FileUploadTrigger render={<Button variant="outline" />}>
+                      Browse files
+                    </FileUploadTrigger>
+                  </FileUploadDropzone>
+                </FileUpload>
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
+      </div>
       <section className="flex flex-col gap-3">
-        <h2 className="font-heading font-semibold text-xl">Your sources</h2>
-        <div className="flex flex-wrap gap-3">
-          <InputGroup className="w-full sm:min-w-48 sm:flex-1">
+        <h2 className="font-heading font-semibold text-xl">
+          Your sources ({visibleDocuments.length})
+        </h2>
+        <div className="flex items-center gap-3">
+          <InputGroup className="min-w-0 flex-1">
             <InputGroupAddon>
               <SearchIcon />
             </InputGroupAddon>
@@ -236,43 +323,83 @@ export function KnowledgeSources({
               value={search}
             />
           </InputGroup>
-          <SourceSelect
-            items={[
-              { value: "all", label: "All types" },
-              { value: "PDF", label: "PDF" },
-              { value: "TXT", label: "Text" },
-              { value: "Markdown", label: "Markdown" },
-            ]}
-            label="Document type"
-            onChange={(value) => {
-              setDocumentType(value);
-              setPage(0);
-            }}
-            value={documentType}
-          />
-          <SourceSelect
-            items={[
-              { value: "newest", label: "Newest first" },
-              { value: "oldest", label: "Oldest first" },
-              { value: "largest", label: "Largest first" },
-              { value: "smallest", label: "Smallest first" },
-              { value: "type", label: "Document type" },
-            ]}
-            label="Sort sources"
-            onChange={(value) => {
-              setSort(value);
-              setPage(0);
-            }}
-            value={sort}
-          />
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={<Button className="shrink-0" variant="outline" />}
+            >
+              <SlidersHorizontalIcon />
+              Filters
+              {documentType !== "all" || sort !== "newest"
+                ? ` (${Number(documentType !== "all") + Number(sort !== "newest")})`
+                : ""}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-52">
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Document type</DropdownMenuLabel>
+                <DropdownMenuRadioGroup
+                  onValueChange={(value) => {
+                    setDocumentType(value);
+                    setPage(0);
+                  }}
+                  value={documentType}
+                >
+                  {[
+                    { value: "all", label: "All types" },
+                    { value: "PDF", label: "PDF" },
+                    { value: "TXT", label: "Text" },
+                    { value: "Markdown", label: "Markdown" },
+                  ].map((item) => (
+                    <DropdownMenuRadioItem key={item.value} value={item.value}>
+                      {item.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+                <DropdownMenuRadioGroup
+                  onValueChange={(value) => {
+                    setSort(value);
+                    setPage(0);
+                  }}
+                  value={sort}
+                >
+                  {[
+                    { value: "newest", label: "Newest first" },
+                    { value: "oldest", label: "Oldest first" },
+                    { value: "largest", label: "Largest first" },
+                    { value: "smallest", label: "Smallest first" },
+                    { value: "type", label: "Document type" },
+                  ].map((item) => (
+                    <DropdownMenuRadioItem key={item.value} value={item.value}>
+                      {item.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
-        {documents.length ? (
+        {activeUpload && !activeUpload.id ? (
+          <UploadProgress
+            label={activeUpload.phase}
+            name={activeUpload.file.name}
+          />
+        ) : null}
+        {visibleDocuments.length ? (
           <ul className="divide-y overflow-hidden rounded-xl border bg-card">
             {matches
               .slice(currentPage * 8, currentPage * 8 + 8)
               .map((document) => (
                 <li key={document.id}>
-                  <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div
+                    aria-busy={
+                      document.status === "processing" ||
+                      activeUpload?.id === document.id
+                    }
+                    className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+                  >
                     <div className="flex min-w-0 items-start gap-3">
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                         <FileTextIcon className="size-5" />
@@ -293,32 +420,64 @@ export function KnowledgeSources({
                         ) : null}
                       </div>
                     </div>
-                    <div className="flex shrink-0 items-center justify-between gap-3">
-                      <span className="text-muted-foreground text-xs capitalize">
-                        {document.status === "ready"
-                          ? `${document.chunk_count} sections ready`
-                          : document.status}
-                      </span>
-                      {document.status === "queued" ||
-                      document.status === "failed" ||
-                      (document.status === "processing" &&
-                        document.processing_started_at &&
-                        now - Date.parse(document.processing_started_at) >
-                          120_000) ? (
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:shrink-0 sm:justify-end">
+                      {document.status === "processing" ||
+                      activeUpload?.id === document.id ||
+                      busy?.id === document.id ? (
+                        <UploadProgress
+                          compact
+                          label={
+                            activeUpload?.id === document.id
+                              ? activeUpload.phase
+                              : busy?.id === document.id &&
+                                  busy.action === "removing"
+                                ? "Removing…"
+                                : "Processing…"
+                          }
+                        />
+                      ) : (
+                        <span className="rounded-full bg-muted px-2 py-1 text-muted-foreground text-xs">
+                          {document.status === "ready"
+                            ? `${document.chunk_count} sections ready`
+                            : document.status === "queued"
+                              ? "Awaiting processing"
+                              : "Processing failed"}
+                        </span>
+                      )}
+                      {activeUpload?.id !== document.id &&
+                      (document.status === "queued" ||
+                        document.status === "failed" ||
+                        (document.status === "processing" &&
+                          document.processing_started_at &&
+                          now - Date.parse(document.processing_started_at) >
+                            120_000)) ? (
                         <Button
                           disabled={busy !== null}
                           onClick={() => process(document.id)}
                           size="sm"
                           variant="outline"
                         >
-                          {busy === document.id ? (
+                          {busy?.id === document.id ? (
                             <LoaderCircleIcon className="animate-spin" />
                           ) : null}
                           Retry processing
                         </Button>
                       ) : null}
+                      <FileDownload
+                        botId={botId}
+                        disabled={
+                          document.status === "queued" ||
+                          activeUpload?.id === document.id
+                        }
+                        documentId={document.id}
+                        name={document.original_name}
+                      />
                       <FilePreview
                         botId={botId}
+                        disabled={
+                          document.status === "queued" ||
+                          activeUpload?.id === document.id
+                        }
                         documentId={document.id}
                         name={document.original_name}
                       />
@@ -328,13 +487,14 @@ export function KnowledgeSources({
                             <Button
                               aria-label={`Remove ${document.original_name}`}
                               disabled={
-                                busy === document.id ||
+                                busy !== null ||
+                                activeUpload?.id === document.id ||
                                 document.status === "processing"
                               }
                               size="sm"
                               variant="ghost"
                             >
-                              {busy === document.id ? (
+                              {busy?.id === document.id ? (
                                 <LoaderCircleIcon className="animate-spin" />
                               ) : (
                                 <Trash2Icon />
@@ -381,6 +541,7 @@ export function KnowledgeSources({
                   onClick={() => {
                     setSearch("");
                     setDocumentType("all");
+                    setSort("newest");
                     setPage(0);
                   }}
                   size="sm"
@@ -436,37 +597,4 @@ function sourceType(name: string) {
   if (extension === "md" || extension === "markdown") return "Markdown";
 
   return "TXT";
-}
-
-function SourceSelect({
-  label,
-  items,
-  onChange,
-  value,
-}: {
-  label: string;
-  items: { label: string; value: string }[];
-  onChange: (value: string) => void;
-  value: string;
-}) {
-  return (
-    <Select
-      items={items}
-      onValueChange={(next) => {
-        if (next) onChange(next);
-      }}
-      value={value}
-    >
-      <SelectTrigger aria-label={label}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectPopup>
-        {items.map((item) => (
-          <SelectItem key={item.value} value={item.value}>
-            {item.label}
-          </SelectItem>
-        ))}
-      </SelectPopup>
-    </Select>
-  );
 }

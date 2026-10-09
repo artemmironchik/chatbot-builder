@@ -3,6 +3,7 @@ import "server-only";
 import { isAIConfigured, transcribeVoice } from "~/lib/ai/google";
 import { ApiError } from "~/lib/api";
 import type { createClient } from "~/lib/supabase/server";
+import { invalidateWorkspace } from "~/lib/workspace/invalidation";
 
 import { tryCatch } from "~/utils/try-catch";
 export async function voiceQuestion(
@@ -29,14 +30,17 @@ export async function voiceQuestion(
     throw new ApiError("This audio format is not supported.");
   if (!isAIConfigured())
     throw new ApiError("Voice input is temporarily unavailable.", 503);
-  const { data: allowed, error } = await supabase.rpc("consume_bot_question", {
+  const { data: allowed, error } = await supabase.rpc("consume_bot_voice", {
     p_bot_id: botId,
   });
+  if (error?.code === "42501")
+    throw new ApiError("Voice input is available on Starter and Pro.", 403);
   if (error || !allowed)
     throw new ApiError(
       "This assistant has reached its voice and question limit.",
       429
     );
+  invalidateWorkspace();
   const result = await tryCatch(
     transcribeVoice(
       new Uint8Array(await audio.arrayBuffer()),

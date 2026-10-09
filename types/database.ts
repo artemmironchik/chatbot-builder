@@ -19,6 +19,7 @@ export type AnswerFeedbackRow = {
   review_note: string;
 };
 export type BotRow = {
+  deletion_started_at: string | null;
   instructions: string;
   suggested_questions: string[];
   created_at: string;
@@ -59,6 +60,13 @@ export type Database = {
     CompositeTypes: Record<never, never>;
     Enums: Record<never, never>;
     Functions: {
+      prepare_bot_deletion: {
+        Args: { p_bot_id: string; p_name: string };
+        Returns: string[];
+      };
+      finish_bot_deletion: { Args: { p_bot_id: string }; Returns: boolean };
+      bot_voice_enabled: { Args: { p_bot_id: string }; Returns: boolean };
+      consume_bot_voice: { Args: { p_bot_id: string }; Returns: boolean };
       rate_bot_answer: {
         Args: {
           p_bot_id: string;
@@ -104,10 +112,15 @@ export type Database = {
       >;
       bots: Table<
         BotRow,
-        Omit<BotRow, "created_at" | "id" | "updated_at"> & {
+        Omit<
+          BotRow,
+          "created_at" | "id" | "updated_at" | "deletion_started_at"
+        > & {
           id?: string;
         },
-        Partial<Omit<BotRow, "created_at" | "id" | "owner_id">>
+        Partial<
+          Omit<BotRow, "created_at" | "id" | "owner_id" | "deletion_started_at">
+        >
       >;
       documents: Table<
         DocumentRow,

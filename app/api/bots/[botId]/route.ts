@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { ApiError, apiOwnedBot, apiResponse, requireMutation } from "~/lib/api";
@@ -37,6 +38,74 @@ export function PATCH(
       logger.error("Bot settings update failed", { code: error.code });
       throw new ApiError("Unable to save settings. Please try again.", 503);
     }
+    revalidatePath("/dashboard", "layout");
+    revalidatePath(`/widget/${botId}`);
+    return { success: true };
+  });
+}
+
+export function DELETE(
+  request: Request,
+  { params }: { params: Promise<{ botId: string }> }
+) {
+  return apiResponse(async () => {
+    requireMutation(request);
+    const { botId } = await params;
+    const { supabase } = await apiOwnedBot(botId, { allowDeleting: true });
+    const parsed = z
+      .object({ name: z.string().min(2).max(60) })
+      .safeParse(await request.json());
+    if (!parsed.success)
+      throw new ApiError("Type the exact chatbot name to confirm deletion.");
+
+    const { data: paths, error: prepareError } = await supabase.rpc(
+      "prepare_bot_deletion",
+      { p_bot_id: botId, p_name: parsed.data.name }
+    );
+    if (prepareError) {
+      if (["22023", "55000", "42501"].includes(prepareError.code))
+        throw new ApiError(
+          prepareError.message,
+          prepareError.code === "55000" ? 409 : 400
+        );
+      logger.error("Chatbot deletion preparation failed", {
+        code: prepareError.code,
+      });
+      throw new ApiError("Unable to start deletion. Please try again.", 503);
+    }
+
+    // Preparing deletion already unpublishes the bot, even if cleanup later fails.
+    revalidatePath("/dashboard", "layout");
+    revalidatePath(`/widget/${botId}`);
+    if (paths?.length) {
+      const { error: storageError } = await supabase.storage
+        .from("knowledge")
+        .remove(paths);
+      if (storageError) {
+        logger.error("Chatbot file cleanup failed", {
+          code: storageError.name,
+        });
+        throw new ApiError(
+          "File cleanup did not finish. Your chatbot is unpublished; retry deleting it to finish.",
+          503
+        );
+      }
+    }
+    const { data: deleted, error: deleteError } = await supabase.rpc(
+      "finish_bot_deletion",
+      { p_bot_id: botId }
+    );
+    if (deleteError || !deleted) {
+      logger.error("Chatbot deletion finalization failed", {
+        code: deleteError?.code,
+      });
+      throw new ApiError(
+        "Deletion did not finish. Retry to remove the remaining chatbot data.",
+        503
+      );
+    }
+    revalidatePath("/dashboard", "layout");
+    revalidatePath(`/widget/${botId}`);
     return { success: true };
   });
 }

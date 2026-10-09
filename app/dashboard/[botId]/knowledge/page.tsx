@@ -33,12 +33,12 @@ async function KnowledgeContent({
     .eq("owner_id", user.id)
     .order("created_at", { ascending: false });
   const { plan } = await getBillingAccount(user.supabase, user.id);
-  const { count } = await user.supabase
+  const { count, error: countError } = await user.supabase
     .from("documents")
     .select("id", { count: "exact", head: true })
     .eq("owner_id", user.id);
 
-  if (error) throw new Error("Unable to load knowledge sources.");
+  if (error || countError) throw new Error("Unable to load knowledge sources.");
   return (
     <div className="flex flex-col gap-8">
       <PageHeading

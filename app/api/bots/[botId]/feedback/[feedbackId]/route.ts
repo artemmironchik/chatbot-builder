@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { ApiError, apiOwnedBot, apiResponse, requireMutation } from "~/lib/api";
+import { invalidateWorkspace } from "~/lib/workspace/invalidation";
 export function PATCH(
   request: Request,
   { params }: { params: Promise<{ botId: string; feedbackId: string }> }
@@ -30,6 +31,7 @@ export function PATCH(
     if (error)
       throw new ApiError("Unable to save your review. Please try again.", 503);
     if (!data) throw new ApiError("Feedback not found.", 404);
+    invalidateWorkspace();
     return { success: true };
   });
 }

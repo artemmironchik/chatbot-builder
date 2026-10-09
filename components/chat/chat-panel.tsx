@@ -2,6 +2,8 @@
 import { ArrowUpIcon, MessageCircleIcon, RotateCcwIcon } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
+import { refreshWorkspace } from "~/app/dashboard/workspace-actions";
+
 import { AnswerActions } from "~/components/chat/answer-actions";
 import { SuggestedQuestions } from "~/components/chat/suggested-questions";
 import { VoiceInput } from "~/components/chat/voice-input";
@@ -39,6 +41,7 @@ export function ChatPanel({
   setupBotId,
   suggestions = [],
   compact = false,
+  voiceEnabled = false,
 }: {
   name: string;
   greeting: string;
@@ -50,6 +53,7 @@ export function ChatPanel({
   setupBotId?: string;
   suggestions?: string[];
   compact?: boolean;
+  voiceEnabled?: boolean;
 }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState("");
@@ -114,6 +118,7 @@ export function ChatPanel({
       )
     );
     if (abort.signal.aborted) return;
+    if (endpoint.startsWith("/api/bots/")) await tryCatch(refreshWorkspace());
     activeRequest.current = null;
     setPending(false);
     if (!result.error && setupBotId) {
@@ -279,13 +284,15 @@ export function ChatPanel({
             value={question}
           />
           <InputGroupAddon align="block-end" className="justify-end gap-2">
-            <VoiceInput
-              disabled={pending}
-              endpoint={endpoint}
-              onBusy={setVoiceBusy}
-              onError={setError}
-              onText={setQuestion}
-            />
+            {voiceEnabled ? (
+              <VoiceInput
+                disabled={pending}
+                endpoint={endpoint}
+                onBusy={setVoiceBusy}
+                onError={setError}
+                onText={setQuestion}
+              />
+            ) : null}
             <Button
               aria-label="Send question"
               className="rounded-full"

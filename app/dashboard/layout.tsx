@@ -3,6 +3,7 @@ import { type PropsWithChildren, Suspense } from "react";
 import { AppShell } from "~/components/layout/app-shell";
 import { WorkspaceLoading } from "~/components/layout/workspace-loading";
 
+import { getBillingAccount } from "~/lib/billing/account";
 import { requireUser } from "~/lib/supabase/auth";
 
 export default function ProductLayout({ children }: PropsWithChildren) {
@@ -15,6 +16,7 @@ export default function ProductLayout({ children }: PropsWithChildren) {
 
 async function WorkspaceShell({ children }: PropsWithChildren) {
   const user = await requireUser();
+  const { plan } = await getBillingAccount(user.supabase, user.id);
   const { data } = await user.supabase
     .from("bots")
     .select("id,name,is_public")
@@ -35,7 +37,12 @@ async function WorkspaceShell({ children }: PropsWithChildren) {
   }));
 
   return (
-    <AppShell bots={bots} email={user.email} name={user.name}>
+    <AppShell
+      botLimit={plan.bots}
+      bots={bots}
+      email={user.email}
+      name={user.name}
+    >
       {children}
     </AppShell>
   );

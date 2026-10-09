@@ -6,6 +6,7 @@ import { z } from "zod";
 import { ApiError } from "~/lib/api";
 import { stripeClient } from "~/lib/billing/stripe";
 import { createAdminClient } from "~/lib/supabase/admin";
+import { invalidateWorkspace } from "~/lib/workspace/invalidation";
 
 export async function syncSubscription(
   subscriptionId: string,
@@ -80,6 +81,7 @@ export async function syncSubscription(
       "Unable to update your subscription. Please try again.",
       503
     );
+  invalidateWorkspace();
 }
 
 export function subscriptionIdFromEvent(event: Stripe.Event) {

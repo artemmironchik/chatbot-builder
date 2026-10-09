@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { ApiError, apiOwnedBot, apiResponse, requireMutation } from "~/lib/api";
+import { invalidateWorkspace } from "~/lib/workspace/invalidation";
 export function DELETE(
   request: Request,
   { params }: { params: Promise<{ botId: string; documentId: string }> }
@@ -37,6 +38,7 @@ export function DELETE(
       .eq("owner_id", ownerId);
     if (deleteError)
       throw new ApiError("Unable to remove this source. Please retry.", 503);
+    invalidateWorkspace();
     return { success: true };
   });
 }

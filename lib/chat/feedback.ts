@@ -1,8 +1,10 @@
 import "server-only";
+
 import { z } from "zod";
 
 import { ApiError } from "~/lib/api";
 import type { createClient } from "~/lib/supabase/server";
+import { invalidateWorkspace } from "~/lib/workspace/invalidation";
 
 const feedbackSchema = z.object({
   id: z.uuid(),
@@ -26,5 +28,6 @@ export async function saveFeedback(
   });
   if (error || !data)
     throw new ApiError("Unable to save your rating. Please try again.", 503);
+  invalidateWorkspace();
   return { success: true };
 }

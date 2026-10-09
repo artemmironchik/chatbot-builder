@@ -19,15 +19,23 @@ import {
 export function CreateBotDialog({
   atLimit,
   canUpgrade,
+  className,
+  onCreated,
 }: {
   atLimit: boolean;
   canUpgrade: boolean;
+  className?: string;
+  onCreated?: () => void;
 }) {
   const [open, setOpen] = useState(false);
 
   if (atLimit && !canUpgrade)
     return (
-      <Button disabled title="Your plan’s chatbot limit has been reached.">
+      <Button
+        className={className}
+        disabled
+        title="Your plan’s chatbot limit has been reached."
+      >
         <PlusIcon />
         Create chatbot
       </Button>
@@ -35,14 +43,18 @@ export function CreateBotDialog({
 
   if (atLimit)
     return (
-      <Button render={<Link href="/dashboard/billing" />} variant="outline">
+      <Button
+        className={className}
+        render={<Link href="/dashboard/billing" />}
+        variant="outline"
+      >
         Upgrade to add a chatbot
       </Button>
     );
 
   return (
     <Dialog onOpenChange={setOpen} open={open}>
-      <DialogTrigger render={<Button />}>
+      <DialogTrigger render={<Button className={className} />}>
         <PlusIcon />
         Create chatbot
       </DialogTrigger>
@@ -55,7 +67,12 @@ export function CreateBotDialog({
           </DialogDescription>
         </DialogHeader>
         <div className="px-6 pb-6">
-          <CreateBotForm onCreated={() => setOpen(false)} />
+          <CreateBotForm
+            onCreated={() => {
+              setOpen(false);
+              onCreated?.();
+            }}
+          />
         </div>
       </DialogContent>
     </Dialog>

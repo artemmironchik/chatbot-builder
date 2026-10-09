@@ -36,8 +36,10 @@ export function FeedbackList({
   items,
   botId,
   bot,
+  voiceEnabled,
 }: {
   items: Feedback[];
+  voiceEnabled: boolean;
   botId: string;
   bot: Pick<BotRow, "name" | "greeting" | "theme_color">;
 }) {
@@ -215,6 +217,7 @@ export function FeedbackList({
                 greeting={bot.greeting}
                 name={bot.name}
                 suggestedQuestion={retest.question}
+                voiceEnabled={voiceEnabled}
               />
             </div>
           ) : null}

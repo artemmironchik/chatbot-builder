@@ -4,6 +4,8 @@ import { ArrowRightIcon, LoaderCircleIcon, PlusIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 
+import { refreshWorkspace } from "~/app/dashboard/workspace-actions";
+
 import { Button } from "~/ui/button";
 import { Input } from "~/ui/input";
 import { Label } from "~/ui/label";
@@ -12,6 +14,8 @@ import { toast } from "~/ui/toast-helpers";
 import { createClient } from "~/lib/supabase/client";
 
 import { ROUTES } from "~/constants/routes";
+
+import { tryCatch } from "~/utils/try-catch";
 
 export function CreateBotForm({ onCreated }: { onCreated?: () => void }) {
   const router = useRouter();
@@ -34,6 +38,11 @@ export function CreateBotForm({ onCreated }: { onCreated?: () => void }) {
       return;
     }
 
+    const refreshed = await tryCatch(refreshWorkspace());
+    if (refreshed.error)
+      toast.error(
+        "Couldn’t refresh the workspace. Reload to see the latest changes."
+      );
     onCreated?.();
     router.push(`${ROUTES.DASHBOARD}/${data.id}`);
     router.refresh();
@@ -44,6 +53,7 @@ export function CreateBotForm({ onCreated }: { onCreated?: () => void }) {
       <div className="flex flex-col gap-2">
         <Label htmlFor="bot-name">Chatbot name</Label>
         <Input
+          aria-label="Chatbot name"
           autoComplete="off"
           id="bot-name"
           maxLength={60}

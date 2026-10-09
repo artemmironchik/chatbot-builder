@@ -48,8 +48,8 @@ export function InstallWidget({
     setCopied(true);
   }
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <Card className="gap-5 p-5 sm:p-6">
+    <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <Card className="min-w-0 gap-5 p-5 sm:p-6">
         <h2 className="font-heading font-semibold text-lg">
           A helpful assistant, on your website
         </h2>
@@ -57,7 +57,7 @@ export function InstallWidget({
           Publish your chatbot, then paste this code before the closing body tag
           on your website.
         </p>
-        <pre className="overflow-x-auto rounded-xl border bg-muted p-4 text-xs leading-6">
+        <pre className="max-w-full overflow-x-auto rounded-xl border bg-muted p-4 text-xs leading-6">
           <code suppressHydrationWarning>{snippet}</code>
         </pre>
         <div className="flex flex-wrap gap-3">

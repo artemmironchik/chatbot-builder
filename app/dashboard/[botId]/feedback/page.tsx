@@ -4,6 +4,7 @@ import { FeedbackList } from "~/components/dashboard/feedback-list";
 import { PageHeading } from "~/components/dashboard/page-heading";
 import { WorkspaceLoading } from "~/components/layout/workspace-loading";
 
+import { getBillingAccount } from "~/lib/billing/account";
 import { getOwnedBot } from "~/lib/bots/ownership";
 export default function FeedbackPage({
   params,
@@ -23,6 +24,7 @@ async function FeedbackContent({
 }) {
   const { botId } = await params;
   const { user, bot } = await getOwnedBot(botId);
+  const { plan } = await getBillingAccount(user.supabase, user.id);
   const { data, error } = await user.supabase
     .from("answer_feedback")
     .select("id,question,answer,helpful,created_at,reviewed_at,review_note")
@@ -37,7 +39,12 @@ async function FeedbackContent({
         description="Review rated answers to find helpful responses and gaps in your knowledge."
         title="Learn from every answer"
       />
-      <FeedbackList bot={bot} botId={botId} items={data ?? []} />
+      <FeedbackList
+        bot={bot}
+        botId={botId}
+        items={data ?? []}
+        voiceEnabled={plan.voice}
+      />
     </div>
   );
 }

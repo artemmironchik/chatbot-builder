@@ -16,6 +16,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { SignOutButton } from "~/components/auth/sign-out-button";
+import { BotSwitcher } from "~/components/layout/bot-switcher";
 import { Brand } from "~/components/layout/brand";
 import {
   OnboardingSteps,
@@ -51,11 +52,13 @@ const navigation = [
 
 type WorkspaceNavigationProps = {
   bots: WorkspaceBot[];
+  botLimit: number;
   email: string;
   name: string;
 };
 
 export function WorkspaceNavigation({
+  botLimit,
   bots,
   email,
   name,
@@ -80,9 +83,9 @@ export function WorkspaceNavigation({
             render={
               <Button
                 aria-label="Open workspace menu"
-                className="size-10"
-                size="sm"
-                variant="outline"
+                className="size-10 hover:[&_svg]:text-primary! data-pressed:[&_svg]:text-primary!"
+                size="icon-bare"
+                variant="ghost"
               />
             }
           >
@@ -92,7 +95,7 @@ export function WorkspaceNavigation({
             className="max-w-[18rem] gap-0 p-0 motion-reduce:transition-none"
             side="left"
           >
-            <SheetHeader className="border-b pe-12 text-left">
+            <SheetHeader className="shrink-0 border-b pe-12 text-left">
               <SheetTitle>
                 <Link
                   href={ROUTES.HOME}
@@ -105,7 +108,14 @@ export function WorkspaceNavigation({
                 Workspace navigation and account
               </SheetDescription>
             </SheetHeader>
-            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-4">
+            <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden p-4">
+              <BotSwitcher
+                bot={bot}
+                botLimit={botLimit}
+                bots={bots}
+                onNavigate={() => setMobileMenuOpen(false)}
+                pathname={pathname}
+              />
               <WorkspaceLinks
                 bot={bot}
                 onNavigate={() => setMobileMenuOpen(false)}
@@ -113,6 +123,7 @@ export function WorkspaceNavigation({
               />
               <OnboardingSteps
                 bot={bot}
+                key={bot?.id ?? "empty"}
                 onNavigate={() => setMobileMenuOpen(false)}
               />
             </div>
@@ -124,16 +135,22 @@ export function WorkspaceNavigation({
       </div>
 
       <aside className="hidden flex-col gap-5 lg:sticky lg:top-8 lg:flex lg:h-[calc(100svh-4rem)]">
-        <div className="flex flex-col gap-1">
+        <div className="flex shrink-0 flex-col gap-1">
           <Link className="font-semibold text-foreground" href={ROUTES.HOME}>
             <Brand />
           </Link>
         </div>
-        <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto">
+        <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-hidden">
+          <BotSwitcher
+            bot={bot}
+            botLimit={botLimit}
+            bots={bots}
+            pathname={pathname}
+          />
           <WorkspaceLinks bot={bot} pathname={pathname} />
-          <OnboardingSteps bot={bot} />
+          <OnboardingSteps bot={bot} key={bot?.id ?? "empty"} />
         </div>
-        <div className="mt-auto border-t pt-4">
+        <div className="mt-auto shrink-0 border-t pt-4">
           <AccountProfile compact email={email} name={name} />
         </div>
       </aside>
@@ -151,7 +168,10 @@ function WorkspaceLinks({
   pathname: string;
 }) {
   return (
-    <nav aria-label="Workspace" className="flex flex-col gap-1">
+    <nav
+      aria-label="Workspace"
+      className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain"
+    >
       {navigation.map(({ icon: Icon, label, path }) => {
         const href =
           path === "/billing" || path === "/account"
@@ -173,7 +193,7 @@ function WorkspaceLinks({
             aria-current={active ? "page" : undefined}
             aria-disabled={disabled}
             className={cn(
-              "inline-flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors",
+              "inline-flex w-full shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors",
               active
                 ? "font-medium text-primary"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",

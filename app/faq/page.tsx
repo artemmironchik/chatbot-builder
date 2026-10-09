@@ -86,7 +86,7 @@ const groups = [
       {
         question: "How do voice messages work?",
         answer:
-          "Choose the microphone inside the message field and allow microphone access. Record up to 30 seconds; Gemini transcribes the audio into the field. Review or edit the text before sending. Voice input needs a supported browser and a secure connection.",
+          "Voice input is included on Starter and Pro. Choose the microphone inside the message field and allow microphone access. Record up to 30 seconds; Gemini transcribes the audio into the field. Review or edit the text before sending. Voice input needs a supported browser and a secure connection.",
       },
       {
         question: "Can I try it before signing up?",
@@ -101,7 +101,7 @@ const groups = [
     items: [
       {
         question: "What is included in each plan?",
-        answer: `Free includes ${PLANS.free.bots} chatbot, ${PLANS.free.files} knowledge files, and ${PLANS.free.questions} questions per month. Starter is $${PLANS.starter.price}/month with ${PLANS.starter.bots} chatbot, ${PLANS.starter.files} files, and ${PLANS.starter.questions} questions. Pro is $${PLANS.pro.price}/month with ${PLANS.pro.bots} chatbots, ${PLANS.pro.files} files, and ${PLANS.pro.questions.toLocaleString("en-US")} questions. All plans include the widget, voice input, citations, and answer feedback.`,
+        answer: `Free includes ${PLANS.free.bots} chatbot, ${PLANS.free.files} knowledge files, and ${PLANS.free.questions} questions per month. Starter is $${PLANS.starter.price}/month with ${PLANS.starter.bots} chatbot, ${PLANS.starter.files} files, and ${PLANS.starter.questions} questions. Pro is $${PLANS.pro.price}/month with ${PLANS.pro.bots} chatbots, ${PLANS.pro.files} files, and ${PLANS.pro.questions.toLocaleString("en-US")} questions. All plans include the widget, Playground, citations, and answer feedback. Starter and Pro also include voice input.`,
       },
       {
         question: "Are limits shared across my chatbots?",
