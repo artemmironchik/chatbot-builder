@@ -47,7 +47,7 @@ export function BotSwitcher({
         render={
           <Button
             aria-label="Switch chatbot"
-            className="h-auto w-full justify-start gap-3 px-3 py-3"
+            className="h-auto min-h-16 w-full justify-start gap-3 px-3 py-3 has-[>svg:last-child:not(:only-child)]:pr-3 sm:h-auto"
             variant="outline"
           />
         }

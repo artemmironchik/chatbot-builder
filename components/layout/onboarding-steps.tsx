@@ -90,7 +90,7 @@ export function OnboardingSteps({
     return (
       <section
         aria-label="Setup complete"
-        className="motion-safe:fade-in flex flex-col gap-2 rounded-xl border border-primary/20 bg-primary/5 p-4 motion-safe:animate-in"
+        className="motion-safe:fade-in flex shrink-0 flex-col gap-2 rounded-xl border border-primary/20 bg-primary/5 p-4 motion-safe:animate-in"
         role="status"
       >
         <PartyPopperIcon aria-hidden="true" className="size-6 text-primary" />
@@ -105,7 +105,7 @@ export function OnboardingSteps({
   return (
     <section
       aria-label="Getting started"
-      className="flex flex-col gap-3 rounded-xl border p-3"
+      className="flex shrink-0 flex-col gap-3 rounded-xl border p-3"
     >
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-medium text-sm">Getting started</h2>
