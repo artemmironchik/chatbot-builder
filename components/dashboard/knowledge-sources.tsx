@@ -71,6 +71,7 @@ type Source = Pick<
   DocumentRow,
   | "id"
   | "original_name"
+  | "mime_type"
   | "status"
   | "byte_size"
   | "created_at"
@@ -135,6 +136,7 @@ export function KnowledgeSources({
           {
             id: activeUpload.id,
             original_name: activeUpload.file.name,
+            mime_type: sourceMimeType(activeUpload.file.name),
             byte_size: activeUpload.file.size,
             created_at: new Date().toISOString(),
             status: "queued",
@@ -290,7 +292,7 @@ export function KnowledgeSources({
         }
         const view = new picker.DocsView(picker.ViewId.DOCS);
         view.setMimeTypes(
-          "application/pdf,text/plain,text/markdown,application/vnd.google-apps.document"
+          "application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown,application/vnd.google-apps.document"
         );
         new picker.PickerBuilder()
           .addView(view)
@@ -409,7 +411,7 @@ export function KnowledgeSources({
               <DialogHeader>
                 <DialogTitle>Add knowledge</DialogTitle>
                 <DialogDescription>
-                  Upload a PDF, TXT, or Markdown file, up to 3 MB.
+                  Upload a PDF, DOCX, TXT, or Markdown file, up to 3 MB.
                 </DialogDescription>
               </DialogHeader>
               <div className="flex flex-col gap-4 px-6 pb-6">
@@ -426,7 +428,7 @@ export function KnowledgeSources({
                   </>
                 ) : (
                   <FileUpload
-                    accept=".pdf,.txt,.md,.markdown"
+                    accept=".pdf,.docx,.txt,.md,.markdown"
                     disabled={accountFileCount >= fileLimit}
                     label="Upload a knowledge file"
                     maxFiles={1}
@@ -443,7 +445,7 @@ export function KnowledgeSources({
                           Drop a file here
                         </FileUploadDropzoneTitle>
                         <FileUploadDropzoneDescription>
-                          PDF, TXT, or Markdown · Up to 3 MB
+                          PDF, DOCX, TXT, or Markdown · Up to 3 MB
                         </FileUploadDropzoneDescription>
                       </FileUploadDropzoneContent>
                       <FileUploadDropzoneMessage />
@@ -643,7 +645,9 @@ export function KnowledgeSources({
                         botId={botId}
                         disabled={
                           document.status === "queued" ||
-                          activeUpload?.id === document.id
+                          activeUpload?.id === document.id ||
+                          (busy?.id === document.id &&
+                            busy.action === "removing")
                         }
                         documentId={document.id}
                         name={document.original_name}
@@ -652,9 +656,12 @@ export function KnowledgeSources({
                         botId={botId}
                         disabled={
                           document.status === "queued" ||
-                          activeUpload?.id === document.id
+                          activeUpload?.id === document.id ||
+                          (busy?.id === document.id &&
+                            busy.action === "removing")
                         }
                         documentId={document.id}
+                        mimeType={document.mime_type}
                         name={document.original_name}
                       />
                       <AlertDialog>
@@ -770,7 +777,19 @@ function sourceType(name: string) {
   const extension = name.split(".").at(-1)?.toLowerCase();
 
   if (extension === "pdf") return "PDF";
+  if (extension === "docx") return "Word";
   if (extension === "md" || extension === "markdown") return "Markdown";
 
   return "TXT";
+}
+
+function sourceMimeType(name: string) {
+  const extension = name.split(".").at(-1)?.toLowerCase();
+
+  if (extension === "pdf") return "application/pdf";
+  if (extension === "docx")
+    return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  if (extension === "md" || extension === "markdown") return "text/markdown";
+
+  return "text/plain";
 }

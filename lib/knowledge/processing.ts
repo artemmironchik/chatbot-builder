@@ -1,4 +1,6 @@
 import "server-only";
+
+import mammoth from "mammoth";
 import { extractText, getDocumentProxy } from "unpdf";
 
 import { embedKnowledgeChunks } from "~/lib/ai/google";
@@ -7,6 +9,8 @@ import { MAX_FILE_BYTES } from "~/lib/knowledge/files";
 import type { createClient } from "~/lib/supabase/server";
 
 import type { DocumentRow } from "~/types/database";
+
+import { tryCatch } from "~/utils/try-catch";
 
 const MAX_TEXT_LENGTH = 50_000;
 export async function readKnowledgeText(file: Blob, mime: string) {
@@ -26,6 +30,18 @@ export async function readKnowledgeText(file: Blob, mime: string) {
       pdf.loadingTask.destroy()
     );
     text = result.text;
+  } else if (
+    mime ===
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  ) {
+    if (bytes[0] !== 0x50 || bytes[1] !== 0x4b)
+      throw new ApiError("This file is not a valid Word document.");
+    const result = await tryCatch(
+      mammoth.extractRawText({ buffer: Buffer.from(bytes) })
+    );
+    if (result.error)
+      throw new ApiError("This file is not a valid Word document.");
+    text = result.data.value;
   } else {
     if (bytes.includes(0))
       throw new ApiError("Choose a plain text or Markdown file.");

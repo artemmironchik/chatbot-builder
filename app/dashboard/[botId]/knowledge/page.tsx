@@ -28,7 +28,7 @@ async function KnowledgeContent({
   const { data: documents, error } = await user.supabase
     .from("documents")
     .select(
-      "id,original_name,status,byte_size,created_at,chunk_count,processing_error,processing_started_at,source_provider"
+      "id,original_name,mime_type,status,byte_size,created_at,chunk_count,processing_error,processing_started_at,source_provider"
     )
     .eq("bot_id", botId)
     .eq("owner_id", user.id)
