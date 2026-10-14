@@ -34,7 +34,7 @@ const isDev =
 //   - connect-src → restrict to your API + websocket origins
 //   - media-src   → restrict to your video/audio host(s)
 //   - frame-src   → currently allows vercel.live (preview comments); drop if unused
-const CSP_HEADER = `default-src 'self'; script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://*.vercel.com https://vercel.live; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:${isDev ? " http://localhost:*" : ""}; media-src 'self' https:; frame-src 'self' https://vercel.live; connect-src 'self' https: wss:${isDev ? " http://localhost:*" : ""};`;
+const CSP_HEADER = `default-src 'self'; script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://*.vercel.com https://vercel.live https://apis.google.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:${isDev ? " http://localhost:*" : ""}; media-src 'self' https:; frame-src 'self' https://vercel.live https://docs.google.com; connect-src 'self' https: wss:${isDev ? " http://localhost:*" : ""};`;
 
 const nextConfig: NextConfig = {
   // ============ Dev Experience ============
