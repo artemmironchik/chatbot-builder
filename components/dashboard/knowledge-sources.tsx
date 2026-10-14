@@ -1,6 +1,9 @@
 "use client";
 import {
+  FileBadgeIcon,
+  FileCode2Icon,
   FileTextIcon,
+  FileType2Icon,
   HardDriveIcon,
   LoaderCircleIcon,
   SearchIcon,
@@ -577,7 +580,7 @@ export function KnowledgeSources({
                   >
                     <div className="flex min-w-0 items-start gap-3">
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                        <FileTextIcon className="size-5" />
+                        <SourceFileIcon name={document.original_name} />
                       </span>
                       <div className="min-w-0">
                         <p className="truncate font-medium text-sm">
@@ -781,6 +784,28 @@ function sourceType(name: string) {
   if (extension === "md" || extension === "markdown") return "Markdown";
 
   return "TXT";
+}
+
+function SourceFileIcon({ name }: { name: string }) {
+  const extension = name.split(".").at(-1)?.toLowerCase();
+
+  if (extension === "pdf") {
+    return (
+      <FileBadgeIcon aria-hidden="true" className="size-5 text-destructive" />
+    );
+  }
+
+  if (extension === "docx") {
+    return <FileType2Icon aria-hidden="true" className="size-5 text-primary" />;
+  }
+
+  if (extension === "md" || extension === "markdown") {
+    return <FileCode2Icon aria-hidden="true" className="size-5 text-info" />;
+  }
+
+  return (
+    <FileTextIcon aria-hidden="true" className="size-5 text-muted-foreground" />
+  );
 }
 
 function sourceMimeType(name: string) {
