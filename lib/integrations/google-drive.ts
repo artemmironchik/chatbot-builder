@@ -158,11 +158,15 @@ export async function getSelectedDriveFile(
 
 export async function downloadSelectedDriveFile(
   accessToken: string,
-  file: { id: string; mimeType: string }
+  file: { id: string; mimeType: string; name: string }
 ) {
+  const wordDocumentName = file.name.toLowerCase().endsWith(".docx");
+  const exportMimeType = wordDocumentName
+    ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    : "text/plain";
   const url =
     file.mimeType === "application/vnd.google-apps.document"
-      ? `${DRIVE_API}/files/${encodeURIComponent(file.id)}/export?mimeType=text%2Fplain`
+      ? `${DRIVE_API}/files/${encodeURIComponent(file.id)}/export?mimeType=${encodeURIComponent(exportMimeType)}`
       : `${DRIVE_API}/files/${encodeURIComponent(file.id)}?alt=media`;
   const response = await fetch(url, {
     headers: { Authorization: `Bearer ${accessToken}` },
