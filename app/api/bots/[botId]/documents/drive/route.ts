@@ -21,6 +21,9 @@ const WORD_DOCUMENT =
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
 function supportedName(name: string, mimeType: string) {
+  const isWordDocument =
+    mimeType === WORD_DOCUMENT ||
+    (mimeType === GOOGLE_DOC && name.toLowerCase().endsWith(".docx"));
   const safeName = Array.from(name.trim(), (character) =>
     character === "/" ||
     character === "\\" ||
@@ -33,7 +36,7 @@ function supportedName(name: string, mimeType: string) {
       ? ".pdf"
       : mimeType === "text/markdown"
         ? ".md"
-        : mimeType === WORD_DOCUMENT
+        : isWordDocument
           ? ".docx"
           : ".txt";
   return `${safeName.replace(/\.[^.]+$/, "")}${extension}`;
