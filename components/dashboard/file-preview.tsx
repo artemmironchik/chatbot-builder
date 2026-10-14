@@ -1,7 +1,9 @@
 "use client";
 import { ExternalLinkIcon, EyeIcon } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
+import { PdfDocumentPreview } from "~/components/dashboard/pdf-document-preview";
 import { WorkspaceLoading } from "~/components/layout/workspace-loading";
 
 import { Button } from "~/ui/button";
@@ -14,44 +16,71 @@ import {
 } from "~/ui/dialog";
 
 import { tryCatch } from "~/utils/try-catch";
+
+const DocxDocumentPreview = dynamic(
+  () =>
+    import("~/components/dashboard/docx-document-preview").then(
+      (module) => module.DocxDocumentPreview
+    ),
+  {
+    ssr: false,
+    loading: () => <WorkspaceLoading label="Loading Word preview…" />,
+  }
+);
 export function FilePreview({
   botId,
   documentId,
+  mimeType,
   name,
   disabled = false,
 }: {
   botId: string;
   documentId: string;
+  mimeType: string;
   name: string;
   disabled?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState<string | null>(null);
+  const [fileData, setFileData] = useState<ArrayBuffer | null>(null);
   const [error, setError] = useState("");
   const url = `/api/bots/${botId}/documents/${documentId}/preview`;
   useEffect(() => {
     if (!open) return;
     const abort = new AbortController();
     setText(null);
+    setFileData(null);
     setError("");
+    const richPreview =
+      mimeType === "application/pdf" ||
+      mimeType ===
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
     tryCatch(
       (async () => {
         const response = await fetch(url, {
-          headers: { Accept: "application/json" },
+          headers: { Accept: richPreview ? mimeType : "application/json" },
           signal: abort.signal,
         });
-        const data = await response.json();
-        if (!response.ok)
+        if (!response.ok) {
+          const data = await response.json();
           throw new Error(data.error || "Unable to preview this file.");
+        }
+        if (richPreview) return response.arrayBuffer();
+        const data = await response.json();
         return data.text as string;
       })()
     ).then((result) => {
       if (abort.signal.aborted) return;
       if (result.error) setError(result.error.message);
-      else setText(result.data);
+      else if (richPreview) setFileData(result.data as ArrayBuffer);
+      else setText(result.data as string);
     });
     return () => abort.abort();
-  }, [open, url]);
+  }, [mimeType, open, url]);
+  const richPreview =
+    mimeType === "application/pdf" ||
+    mimeType ===
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
   return (
     <>
       <Button
@@ -89,7 +118,13 @@ export function FilePreview({
               <p className="text-destructive text-sm" role="alert">
                 {error}
               </p>
-            ) : text === null ? (
+            ) : richPreview && fileData ? (
+              mimeType === "application/pdf" ? (
+                <PdfDocumentPreview data={fileData} />
+              ) : (
+                <DocxDocumentPreview data={fileData} />
+              )
+            ) : richPreview || text === null ? (
               <WorkspaceLoading label="Loading file…" />
             ) : (
               <pre className="whitespace-pre-wrap break-words font-sans text-sm leading-7">

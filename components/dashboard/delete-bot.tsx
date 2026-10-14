@@ -27,8 +27,10 @@ import { tryCatch } from "~/utils/try-catch";
 
 export function DeleteBot({
   bot,
+  onPendingChange,
 }: {
   bot: Pick<BotRow, "id" | "name" | "deletion_started_at">;
+  onPendingChange: (pending: boolean) => void;
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -39,11 +41,13 @@ export function DeleteBot({
     event.preventDefault();
     if (name !== bot.name || pending) return;
     setPending(true);
+    onPendingChange(true);
     const { error } = await tryCatch(
       clientRequest(`/api/bots/${bot.id}`, "DELETE", { name })
     );
     if (error) {
       setPending(false);
+      onPendingChange(false);
       toast.error(error.message);
       router.refresh();
       return;

@@ -22,7 +22,7 @@ This version is an investor demonstration of a working AI application. It uses r
 1. Try the floating assistant on the landing page.
 2. Create an account or sign in. Selecting a paid plan before authentication preserves that selection afterward.
 3. Create a chatbot from the workspace’s Create chatbot dialog.
-4. Upload a PDF, TXT, MD, or Markdown source and wait for processing to finish.
+4. Upload a PDF, DOCX, TXT, MD, or Markdown source and wait for processing to finish.
 5. Preview the source and ask realistic questions in Playground.
 6. Configure its welcome message, appearance, and suggested questions.
 7. Publish the assistant and copy its embed script into a website.
@@ -60,11 +60,11 @@ This version is an investor demonstration of a working AI application. It uses r
 
 ### Knowledge sources
 
-- PDF, TXT, MD, and Markdown uploads, limited to **3 MiB per file**.
+- PDF, DOCX, TXT, MD, and Markdown uploads, limited to **3 MiB per file**.
 - Private originals in Supabase Storage.
 - Text extraction, chunking, Gemini embeddings, and indexing for retrieval.
 - Processing status, failure messages, retry, and source removal.
-- Source preview in a modal, with an Open original link aligned beside the privacy description.
+- Native PDF and DOCX previews, plus text previews for TXT and Markdown sources.
 - Search, document-type filters, date/size sorting, and pagination.
 - Removing a source removes its stored file and indexed sections. Already generated answers and saved feedback are not automatically erased.
 

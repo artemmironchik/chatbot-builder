@@ -21,9 +21,12 @@ export function GET(
       .maybeSingle();
     if (error || !document) throw new ApiError("File not found.", 404);
     if (
-      !["application/pdf", "text/plain", "text/markdown"].includes(
-        document.mime_type
-      )
+      ![
+        "application/pdf",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "text/plain",
+        "text/markdown",
+      ].includes(document.mime_type)
     )
       throw new ApiError("This file cannot be previewed.");
     const { data: file, error: downloadError } = await supabase.storage
@@ -46,10 +49,7 @@ export function GET(
     }
     return new Response(file.stream(), {
       headers: {
-        "Content-Type":
-          document.mime_type === "application/pdf"
-            ? "application/pdf"
-            : "text/plain; charset=utf-8",
+        "Content-Type": document.mime_type,
         "Content-Disposition": `${download ? "attachment" : "inline"}; filename*=UTF-8''${encodeURIComponent(document.original_name)}`,
         "Cache-Control": "private, no-store",
         "X-Content-Type-Options": "nosniff",

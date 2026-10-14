@@ -50,7 +50,7 @@ const groups = [
       {
         question: "Which files can I upload?",
         answer:
-          "PDF, TXT, MD, and Markdown files are supported, including selected PDFs, text files, and Google Docs imported from Google Drive. Each source can be up to 3 MB and counts toward your plan’s file limit. Drive imports are snapshots; changes in Drive are not synced automatically. Text-based PDFs work best; scanned image-only PDFs may not provide readable text.",
+          "PDF, DOCX, TXT, MD, and Markdown files are supported, including selected PDFs, Word files, text files, and Google Docs imported from Google Drive. Each source can be up to 3 MB and counts toward your plan’s file limit. Drive imports are snapshots; changes in Drive are not synced automatically. Text-based PDFs work best; scanned image-only PDFs may not provide readable text.",
       },
       {
         question: "Can I import knowledge from Google Drive?",

@@ -17,6 +17,8 @@ export const maxDuration = 60;
 
 const schema = z.object({ fileId: z.string().trim().min(1).max(256) });
 const GOOGLE_DOC = "application/vnd.google-apps.document";
+const WORD_DOCUMENT =
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
 function supportedName(name: string, mimeType: string) {
   const safeName = Array.from(name.trim(), (character) =>
@@ -31,7 +33,9 @@ function supportedName(name: string, mimeType: string) {
       ? ".pdf"
       : mimeType === "text/markdown"
         ? ".md"
-        : ".txt";
+        : mimeType === WORD_DOCUMENT
+          ? ".docx"
+          : ".txt";
   return `${safeName.replace(/\.[^.]+$/, "")}${extension}`;
 }
 
@@ -67,15 +71,19 @@ export function POST(
     if (driveFile.trashed)
       throw new ApiError("This Google Drive file is in the trash.", 422);
     if (
-      ![GOOGLE_DOC, "application/pdf", "text/plain", "text/markdown"].includes(
-        driveFile.mimeType
-      )
+      ![
+        GOOGLE_DOC,
+        "application/pdf",
+        "text/plain",
+        "text/markdown",
+        WORD_DOCUMENT,
+      ].includes(driveFile.mimeType)
     )
-      throw new ApiError("Choose a PDF, TXT, or Google Docs file.");
+      throw new ApiError("Choose a PDF, DOCX, TXT, or Google Docs file.");
     const name = supportedName(driveFile.name, driveFile.mimeType);
     const mime = fileMime(name);
     if (driveFile.mimeType === "application/pdf" && mime !== "application/pdf")
-      throw new ApiError("Choose a PDF, TXT, or Google Docs file.");
+      throw new ApiError("Choose a PDF, DOCX, TXT, or Google Docs file.");
     if (driveFile.size && Number(driveFile.size) > MAX_FILE_BYTES)
       throw new ApiError("Choose a Google Drive file up to 3 MB.");
 

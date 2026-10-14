@@ -44,7 +44,7 @@ const capabilities = [
     icon: BookOpenIcon,
     title: "Keep knowledge organized",
     description:
-      "Upload, preview, and search company files, or import selected PDFs, text files, and Google Docs from Drive. Update a policy once and give the assistant a better source to answer from.",
+      "Upload, preview, and search company files, or import selected PDFs, Word files, text files, and Google Docs from Drive. Update a policy once and give the assistant a better source to answer from.",
     detail: "Google Drive import · Private sources",
   },
   {
@@ -151,7 +151,7 @@ export function Hero() {
                 aria-hidden="true"
                 className="size-4 text-success-foreground"
               />
-              PDF, TXT, and Markdown
+              PDF, DOCX, TXT, and Markdown
             </span>
             <span className="inline-flex items-center gap-2">
               <MessageCircleIcon

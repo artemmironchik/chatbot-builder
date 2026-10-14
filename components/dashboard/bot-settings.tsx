@@ -53,6 +53,7 @@ export function BotSettings({ bot }: { bot: BotRow }) {
     suggested_questions: bot.suggested_questions ?? [],
   });
   const [pending, setPending] = useState(false);
+  const [deletingBot, setDeletingBot] = useState(false);
   const [saved, setSaved] = useState(false);
   useEffect(() => {
     if (!saved) return;
@@ -92,7 +93,11 @@ export function BotSettings({ bot }: { bot: BotRow }) {
         <Dialog>
           <DialogTrigger
             render={
-              <Button className="self-start xl:hidden" variant="outline" />
+              <Button
+                className="self-start xl:hidden"
+                disabled={deletingBot || Boolean(bot.deletion_started_at)}
+                variant="outline"
+              />
             }
           >
             <EyeIcon />
@@ -113,7 +118,9 @@ export function BotSettings({ bot }: { bot: BotRow }) {
         <form className="flex flex-col gap-6" onSubmit={save}>
           <fieldset
             className="flex min-w-0 flex-col gap-6"
-            disabled={pending || Boolean(bot.deletion_started_at)}
+            disabled={
+              pending || deletingBot || Boolean(bot.deletion_started_at)
+            }
           >
             <Card className="gap-5 p-5 sm:p-6">
               <h2 className="font-heading font-semibold text-lg">
@@ -255,7 +262,7 @@ export function BotSettings({ bot }: { bot: BotRow }) {
             </div>
           </fieldset>
         </form>
-        <DeleteBot bot={bot} />
+        <DeleteBot bot={bot} onPendingChange={setDeletingBot} />
       </div>
       <section
         aria-label="Live preview"
