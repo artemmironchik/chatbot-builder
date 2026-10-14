@@ -71,7 +71,7 @@ const nextConfig: NextConfig = {
         { key: "X-Content-Type-Options", value: "nosniff" },
 
         { key: "X-XSS-Protection", value: "1; mode=block" },
-        { key: "Referrer-Policy", value: "no-referrer" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Content-Security-Policy", value: CSP_HEADER },
         // HSTS — skipped in dev so localhost over http is not pinned to https
         ...(isDev
