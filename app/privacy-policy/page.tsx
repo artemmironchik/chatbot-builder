@@ -43,7 +43,9 @@ const sections = [
         <li>
           <strong>Chatbot knowledge:</strong> uploaded files, file names,
           extracted text, indexed text sections, and numerical representations
-          used to find relevant information.
+          used to find relevant information. If you connect Google Drive, we
+          also store an encrypted authorization token and import only files you
+          select.
         </li>
         <li>
           <strong>Questions and feedback:</strong> questions submitted to an
@@ -166,6 +168,16 @@ const sections = [
               Google Gemini
             </a>
             : indexing, answers, and voice transcription.
+          </li>
+          <li>
+            <a
+              href="https://developers.google.com/drive/api"
+              rel="noreferrer"
+              target="_blank"
+            >
+              Google Drive API
+            </a>
+            : authorization and retrieval of files you select to import.
           </li>
           <li>
             <a

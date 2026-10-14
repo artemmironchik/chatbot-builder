@@ -1,6 +1,7 @@
 "use client";
 import {
   FileTextIcon,
+  HardDriveIcon,
   LoaderCircleIcon,
   SearchIcon,
   SlidersHorizontalIcon,
@@ -8,6 +9,7 @@ import {
   UploadIcon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Script from "next/script";
 import { useEffect, useState } from "react";
 
 import { FileDownload } from "~/components/dashboard/file-download";
@@ -75,18 +77,48 @@ type Source = Pick<
   | "chunk_count"
   | "processing_error"
   | "processing_started_at"
+  | "source_provider"
 >;
+
+type PickerDocument = { id?: string };
+type PickerData = { action?: string; docs?: PickerDocument[] };
+type PickerView = { setMimeTypes: (types: string) => void };
+type PickerBuilder = {
+  addView: (view: PickerView) => PickerBuilder;
+  setOAuthToken: (token: string) => PickerBuilder;
+  setDeveloperKey: (key: string) => PickerBuilder;
+  setAppId: (appId: string) => PickerBuilder;
+  setCallback: (callback: (data: PickerData) => void) => PickerBuilder;
+  build: () => { setVisible: (visible: boolean) => void };
+};
+type GooglePickerWindow = Window & {
+  gapi?: {
+    load: (name: string, options: { callback: () => void }) => void;
+  };
+  google?: {
+    picker: {
+      ViewId: { DOCS: string };
+      Action: { PICKED: string };
+      DocsView: new (viewId: string) => PickerView;
+      PickerBuilder: new () => PickerBuilder;
+    };
+  };
+};
 
 export function KnowledgeSources({
   botId,
   documents,
   fileLimit,
   accountFileCount,
+  googleDriveConnected,
+  googleDriveConfigured,
 }: {
   botId: string;
   documents: Source[];
   fileLimit: number;
   accountFileCount: number;
+  googleDriveConnected: boolean;
+  googleDriveConfigured: boolean;
 }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
@@ -109,6 +141,7 @@ export function KnowledgeSources({
             chunk_count: 0,
             processing_error: null,
             processing_started_at: null,
+            source_provider: "upload",
           },
           ...documents,
         ]
@@ -147,6 +180,8 @@ export function KnowledgeSources({
   const currentPage = Math.min(page, lastPage);
   const [files, setFiles] = useState<File[]>([]);
   const [now, setNow] = useState(0);
+  const [pickerReady, setPickerReady] = useState(false);
+  const [driveBusy, setDriveBusy] = useState(false);
   const hasProcessing =
     pending || documents.some((document) => document.status === "processing");
 
@@ -223,6 +258,79 @@ export function KnowledgeSources({
     else toast.success("Source ready for questions.", { duration: 3000 });
   }
 
+  async function importFromDrive() {
+    if (!pickerReady || accountFileCount >= fileLimit) return;
+    setDriveBusy(true);
+    const { data: tokenData, error: tokenError } = await tryCatch(
+      clientRequest<{
+        accessToken: string;
+        apiKey: string;
+        appId: string;
+      }>(`/api/bots/${botId}/google-drive/picker-token`, "GET")
+    );
+    if (tokenError || !tokenData) {
+      setDriveBusy(false);
+      toast.error(tokenError?.message ?? "Unable to open Google Drive.");
+      return;
+    }
+    const browserWindow = window as GooglePickerWindow;
+    if (!(browserWindow.gapi && browserWindow.google?.picker)) {
+      setDriveBusy(false);
+      toast.error("Google Drive picker is still loading. Please try again.");
+      return;
+    }
+    browserWindow.gapi.load("picker", {
+      callback: () => {
+        const picker = browserWindow.google?.picker;
+        if (!picker) {
+          setDriveBusy(false);
+          toast.error("Google Drive picker could not be loaded.");
+          return;
+        }
+        const view = new picker.DocsView(picker.ViewId.DOCS);
+        view.setMimeTypes(
+          "application/pdf,text/plain,text/markdown,application/vnd.google-apps.document"
+        );
+        new picker.PickerBuilder()
+          .addView(view)
+          .setOAuthToken(tokenData.accessToken)
+          .setDeveloperKey(tokenData.apiKey)
+          .setAppId(tokenData.appId)
+          .setCallback(async (data) => {
+            if (data.action === picker.Action.PICKED && data.docs?.[0]?.id) {
+              const { error: importError } = await tryCatch(
+                clientRequest(`/api/bots/${botId}/documents/drive`, "POST", {
+                  fileId: data.docs[0].id,
+                })
+              );
+              if (importError) toast.error(importError.message);
+              else
+                toast.success("Drive file added to knowledge.", {
+                  duration: 3000,
+                });
+              router.refresh();
+            }
+            setDriveBusy(false);
+          })
+          .build()
+          .setVisible(true);
+      },
+    });
+  }
+
+  async function disconnectDrive() {
+    setDriveBusy(true);
+    const { error } = await tryCatch(
+      clientRequest(`/api/bots/${botId}/google-drive`, "DELETE")
+    );
+    setDriveBusy(false);
+    if (error) toast.error(error.message);
+    else {
+      toast.success("Google Drive disconnected.", { duration: 3000 });
+      router.refresh();
+    }
+  }
+
   async function remove(id: string) {
     setBusy({ id, action: "removing" });
     const { error: removeError } = await tryCatch(
@@ -243,67 +351,120 @@ export function KnowledgeSources({
           {accountFileCount} of {fileLimit} files used across all chatbots ·
           Originals stay private
         </p>
-        <Dialog onOpenChange={setUploadOpen} open={uploadOpen}>
-          <DialogTrigger
-            render={
-              <Button disabled={accountFileCount >= fileLimit && !pending} />
-            }
-          >
-            <UploadIcon />
-            {pending ? "View upload" : "Upload file"}
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Add knowledge</DialogTitle>
-              <DialogDescription>
-                Upload a PDF, TXT, or Markdown file, up to 3 MB.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="flex flex-col gap-4 px-6 pb-6">
-              {activeUpload ? (
-                <>
-                  <UploadProgress
-                    label={activeUpload.phase}
-                    name={activeUpload.file.name}
-                  />
-                  <p className="text-muted-foreground text-sm">
-                    You can close this window. Progress will stay visible in
-                    your sources.
-                  </p>
-                </>
-              ) : (
-                <FileUpload
-                  accept=".pdf,.txt,.md,.markdown"
-                  disabled={accountFileCount >= fileLimit}
-                  label="Upload a knowledge file"
-                  maxFiles={1}
-                  maxSize={3}
-                  onAccept={upload}
-                  onFileReject={(_file, message) => toast.error(message)}
-                  onValueChange={setFiles}
-                  value={files}
-                >
-                  <FileUploadDropzone>
-                    <FileUploadDropzoneContent>
-                      <FileUploadDropzoneIcon />
-                      <FileUploadDropzoneTitle>
-                        Drop a file here
-                      </FileUploadDropzoneTitle>
-                      <FileUploadDropzoneDescription>
-                        PDF, TXT, or Markdown · Up to 3 MB
-                      </FileUploadDropzoneDescription>
-                    </FileUploadDropzoneContent>
-                    <FileUploadDropzoneMessage />
-                    <FileUploadTrigger render={<Button variant="outline" />}>
-                      Browse files
-                    </FileUploadTrigger>
-                  </FileUploadDropzone>
-                </FileUpload>
-              )}
-            </div>
-          </DialogContent>
-        </Dialog>
+        <div className="flex flex-wrap items-center gap-2">
+          {googleDriveConfigured && googleDriveConnected ? (
+            <>
+              <Button
+                disabled={
+                  accountFileCount >= fileLimit || driveBusy || !pickerReady
+                }
+                onClick={importFromDrive}
+                variant="outline"
+              >
+                {driveBusy ? (
+                  <LoaderCircleIcon className="animate-spin" />
+                ) : (
+                  <HardDriveIcon />
+                )}
+                Choose from Drive
+              </Button>
+              <Button
+                disabled={driveBusy}
+                onClick={disconnectDrive}
+                size="sm"
+                variant="ghost"
+              >
+                Disconnect Drive
+              </Button>
+            </>
+          ) : googleDriveConfigured ? (
+            <Button
+              render={
+                <a
+                  href={`/api/integrations/google-drive/connect?botId=${botId}`}
+                />
+              }
+              variant="outline"
+            >
+              <HardDriveIcon />
+              Connect Google Drive
+            </Button>
+          ) : null}
+          <Dialog onOpenChange={setUploadOpen} open={uploadOpen}>
+            <DialogTrigger
+              render={
+                <Button disabled={accountFileCount >= fileLimit && !pending} />
+              }
+            >
+              <UploadIcon />
+              {pending ? "View upload" : "Upload file"}
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Add knowledge</DialogTitle>
+                <DialogDescription>
+                  Upload a PDF, TXT, or Markdown file, up to 3 MB.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="flex flex-col gap-4 px-6 pb-6">
+                {activeUpload ? (
+                  <>
+                    <UploadProgress
+                      label={activeUpload.phase}
+                      name={activeUpload.file.name}
+                    />
+                    <p className="text-muted-foreground text-sm">
+                      You can close this window. Progress will stay visible in
+                      your sources.
+                    </p>
+                  </>
+                ) : (
+                  <FileUpload
+                    accept=".pdf,.txt,.md,.markdown"
+                    disabled={accountFileCount >= fileLimit}
+                    label="Upload a knowledge file"
+                    maxFiles={1}
+                    maxSize={3}
+                    onAccept={upload}
+                    onFileReject={(_file, message) => toast.error(message)}
+                    onValueChange={setFiles}
+                    value={files}
+                  >
+                    <FileUploadDropzone>
+                      <FileUploadDropzoneContent>
+                        <FileUploadDropzoneIcon />
+                        <FileUploadDropzoneTitle>
+                          Drop a file here
+                        </FileUploadDropzoneTitle>
+                        <FileUploadDropzoneDescription>
+                          PDF, TXT, or Markdown · Up to 3 MB
+                        </FileUploadDropzoneDescription>
+                      </FileUploadDropzoneContent>
+                      <FileUploadDropzoneMessage />
+                      <FileUploadTrigger render={<Button variant="outline" />}>
+                        Browse files
+                      </FileUploadTrigger>
+                    </FileUploadDropzone>
+                  </FileUpload>
+                )}
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
+      {googleDriveConfigured && googleDriveConnected ? (
+        <p className="-mt-4 text-muted-foreground text-xs">
+          Selected Drive files are copied into knowledge and use one file slot.
+          Imports do not sync automatically.
+        </p>
+      ) : null}
+      {googleDriveConfigured && googleDriveConnected ? (
+        <Script
+          onLoad={() => setPickerReady(true)}
+          src="https://apis.google.com/js/api.js"
+          strategy="afterInteractive"
+        />
+      ) : null}
       <section className="flex flex-col gap-3">
         <h2 className="font-heading font-semibold text-xl">
           Your sources ({visibleDocuments.length})
@@ -409,6 +570,9 @@ export function KnowledgeSources({
                           {document.original_name}
                         </p>
                         <p className="mt-1 text-muted-foreground text-xs">
+                          {document.source_provider === "google_drive"
+                            ? "Google Drive · "
+                            : ""}
                           {sourceType(document.original_name)} ·{" "}
                           {Math.ceil(document.byte_size / 1024)} KB ·{" "}
                           {document.created_at.slice(0, 10)}
@@ -508,9 +672,9 @@ export function KnowledgeSources({
                               Remove this source?
                             </AlertDialogTitle>
                             <AlertDialogDescription>
-                              “{document.original_name}” and its indexed
-                              knowledge will be removed. You can upload it again
-                              later.
+                              “{document.original_name}” and its stored copy
+                              will be removed from knowledge. Its original Drive
+                              file, if any, stays in Google Drive.
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>

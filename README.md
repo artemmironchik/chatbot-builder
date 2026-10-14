@@ -52,6 +52,24 @@ Create/configure the Supabase project for database, Auth, Storage, and vector se
 
 Deploy the Next.js app through Vercel and configure the required environment variables for each environment. Keep preview and production credentials separate. The exact variables depend on the Supabase and AI integrations added to the app; document them in `env.ts` and `.env.example` when introduced.
 
+### Google Drive import
+
+To enable user-selected Drive imports, create a Google Cloud project, enable
+the Google Drive API and Picker API, and configure an OAuth web client. Add
+`/api/integrations/google-drive/callback` under the app's base URL as an
+authorized redirect URI, and add the base URL as an authorized JavaScript
+origin. Configure the Google Picker app ID with the Cloud project number and
+restrict the public Picker API key to the app's domains. The app requests the
+narrow `drive.file` scope and imports only files the signed-in user chooses.
+
+Set `GOOGLE_DRIVE_CLIENT_ID`, `GOOGLE_DRIVE_CLIENT_SECRET`,
+`GOOGLE_DRIVE_PICKER_APP_ID`, and `NEXT_PUBLIC_GOOGLE_DRIVE_API_KEY`. Generate
+`GOOGLE_DRIVE_TOKEN_ENCRYPTION_KEY` with `openssl rand -base64 32`; keep it
+stable across deployments so saved Drive connections remain readable. Apply
+the `20261014000100_google_drive_sources.sql` migration. Imports are private
+snapshots; they count toward the existing file limit and do not sync changes
+from Drive automatically.
+
 ## Demo deliverable
 
 Prefer a screen-share video with voiceover showing the main user journey. A written walkthrough with screenshots is also acceptable.
