@@ -80,7 +80,7 @@ type Source = Pick<
   | "source_provider"
 >;
 
-type PickerDocument = { id?: string };
+type PickerDocument = { id?: string; name?: string };
 type PickerData = { action?: string; docs?: PickerDocument[] };
 type PickerView = { setMimeTypes: (types: string) => void };
 type PickerBuilder = {
@@ -182,6 +182,7 @@ export function KnowledgeSources({
   const [now, setNow] = useState(0);
   const [pickerReady, setPickerReady] = useState(false);
   const [driveBusy, setDriveBusy] = useState(false);
+  const [driveImportName, setDriveImportName] = useState<string | null>(null);
   const hasProcessing =
     pending || documents.some((document) => document.status === "processing");
 
@@ -298,17 +299,22 @@ export function KnowledgeSources({
           .setAppId(tokenData.appId)
           .setCallback(async (data) => {
             if (data.action === picker.Action.PICKED && data.docs?.[0]?.id) {
+              const pickedFile = data.docs[0];
+              setDriveImportName(
+                pickedFile.name?.trim() || "Selected Google Drive file"
+              );
               const { error: importError } = await tryCatch(
                 clientRequest(`/api/bots/${botId}/documents/drive`, "POST", {
-                  fileId: data.docs[0].id,
+                  fileId: pickedFile.id,
                 })
               );
+              setDriveImportName(null);
+              router.refresh();
               if (importError) toast.error(importError.message);
               else
-                toast.success("Drive file added to knowledge.", {
+                toast.success("Source ready for questions.", {
                   duration: 3000,
                 });
-              router.refresh();
             }
             setDriveBusy(false);
           })
@@ -366,7 +372,7 @@ export function KnowledgeSources({
                 ) : (
                   <HardDriveIcon />
                 )}
-                Choose from Drive
+                {driveImportName ? "Importing…" : "Choose from Drive"}
               </Button>
               <Button
                 disabled={driveBusy}
@@ -542,6 +548,12 @@ export function KnowledgeSources({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
+        {driveImportName ? (
+          <UploadProgress
+            label="Downloading and indexing from Google Drive…"
+            name={driveImportName}
+          />
+        ) : null}
         {activeUpload && !activeUpload.id ? (
           <UploadProgress
             label={activeUpload.phase}
