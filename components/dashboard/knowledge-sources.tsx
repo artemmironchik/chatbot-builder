@@ -274,7 +274,7 @@ export function KnowledgeSources({
       return;
     }
     const browserWindow = window as GooglePickerWindow;
-    if (!(browserWindow.gapi && browserWindow.google?.picker)) {
+    if (!browserWindow.gapi) {
       setDriveBusy(false);
       toast.error("Google Drive picker is still loading. Please try again.");
       return;
