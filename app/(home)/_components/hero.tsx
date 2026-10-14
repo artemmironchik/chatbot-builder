@@ -22,7 +22,7 @@ import { Card } from "~/ui/card";
 const workflow = [
   {
     description:
-      "Upload the PDFs and text files your team already keeps up to date.",
+      "Upload your PDFs and text files, or choose a Google Drive file.",
     number: "01",
     title: "Add your knowledge",
   },
@@ -44,8 +44,8 @@ const capabilities = [
     icon: BookOpenIcon,
     title: "Keep knowledge organized",
     description:
-      "Upload, preview, and search company files in one place. Update a policy once and give the assistant a better source to answer from.",
-    detail: "Searchable sources · Private originals",
+      "Upload, preview, and search company files, or import selected PDFs, text files, and Google Docs from Drive. Update a policy once and give the assistant a better source to answer from.",
+    detail: "Google Drive import · Private sources",
   },
   {
     icon: MessageCircleIcon,

@@ -12,6 +12,7 @@ export const env = createEnv({
     NEXT_PUBLIC_SUPABASE_URL: z.url().optional(),
     NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1).optional(),
     NEXT_PUBLIC_ENV: z.enum(["PROD", "DEV", "LOCAL"]).default("LOCAL"),
+    NEXT_PUBLIC_GOOGLE_DRIVE_API_KEY: z.string().min(1).optional(),
   },
   /**
    * Makes it so that empty strings are treated as undefined. `SOME_VAR: z.string()` and
@@ -28,11 +29,18 @@ export const env = createEnv({
     DEMO_BOT_ID: process.env.DEMO_BOT_ID,
     DEMO_VIDEO_URL: process.env.DEMO_VIDEO_URL,
     GOOGLE_GENERATIVE_AI_API_KEY: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
+    GOOGLE_DRIVE_CLIENT_ID: process.env.GOOGLE_DRIVE_CLIENT_ID,
+    GOOGLE_DRIVE_CLIENT_SECRET: process.env.GOOGLE_DRIVE_CLIENT_SECRET,
+    GOOGLE_DRIVE_TOKEN_ENCRYPTION_KEY:
+      process.env.GOOGLE_DRIVE_TOKEN_ENCRYPTION_KEY,
+    GOOGLE_DRIVE_PICKER_APP_ID: process.env.GOOGLE_DRIVE_PICKER_APP_ID,
     IS_SCAN_MODE: process.env.IS_SCAN_MODE,
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV,
+    NEXT_PUBLIC_GOOGLE_DRIVE_API_KEY:
+      process.env.NEXT_PUBLIC_GOOGLE_DRIVE_API_KEY,
     NODE_ENV: process.env.NODE_ENV,
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
     STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
@@ -55,6 +63,10 @@ export const env = createEnv({
       )
       .optional(),
     GOOGLE_GENERATIVE_AI_API_KEY: z.string().min(1).optional(),
+    GOOGLE_DRIVE_CLIENT_ID: z.string().min(1).optional(),
+    GOOGLE_DRIVE_CLIENT_SECRET: z.string().min(1).optional(),
+    GOOGLE_DRIVE_TOKEN_ENCRYPTION_KEY: z.string().min(1).optional(),
+    GOOGLE_DRIVE_PICKER_APP_ID: z.string().min(1).optional(),
     IS_SCAN_MODE: z.enum(["true", "false"]).default("false"),
     NODE_ENV: z
       .enum(["development", "test", "production"])

@@ -50,7 +50,12 @@ const groups = [
       {
         question: "Which files can I upload?",
         answer:
-          "PDF, TXT, MD, and Markdown files are supported. Each file can be up to 3 MB. Text-based PDFs work best; scanned image-only PDFs may not provide readable text. The source list shows whether processing succeeded and lets you preview, retry, or remove a file.",
+          "PDF, TXT, MD, and Markdown files are supported, including selected PDFs, text files, and Google Docs imported from Google Drive. Each source can be up to 3 MB and counts toward your plan’s file limit. Drive imports are snapshots; changes in Drive are not synced automatically. Text-based PDFs work best; scanned image-only PDFs may not provide readable text.",
+      },
+      {
+        question: "Can I import knowledge from Google Drive?",
+        answer:
+          "Yes. Connect Google Drive, choose a supported file, and it will be copied into your private knowledge sources for processing. Each imported file uses one knowledge-file slot. Imports are snapshots, so remove and import again to use an updated version.",
       },
       {
         question: "What if the documents don’t contain an answer?",

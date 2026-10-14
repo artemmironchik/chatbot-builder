@@ -6,6 +6,7 @@ import { WorkspaceLoading } from "~/components/layout/workspace-loading";
 
 import { getBillingAccount } from "~/lib/billing/account";
 import { getOwnedBot } from "~/lib/bots/ownership";
+import { isGoogleDriveConfigured } from "~/lib/integrations/google-drive";
 export default function KnowledgePage({
   params,
 }: {
@@ -27,7 +28,7 @@ async function KnowledgeContent({
   const { data: documents, error } = await user.supabase
     .from("documents")
     .select(
-      "id,original_name,status,byte_size,created_at,chunk_count,processing_error,processing_started_at"
+      "id,original_name,status,byte_size,created_at,chunk_count,processing_error,processing_started_at,source_provider"
     )
     .eq("bot_id", botId)
     .eq("owner_id", user.id)
@@ -37,8 +38,14 @@ async function KnowledgeContent({
     .from("documents")
     .select("id", { count: "exact", head: true })
     .eq("owner_id", user.id);
+  const { data: driveConnection, error: driveError } = await user.supabase
+    .from("google_drive_connections")
+    .select("owner_id")
+    .eq("owner_id", user.id)
+    .maybeSingle();
 
-  if (error || countError) throw new Error("Unable to load knowledge sources.");
+  if (error || countError || driveError)
+    throw new Error("Unable to load knowledge sources.");
   return (
     <div className="flex flex-col gap-8">
       <PageHeading
@@ -50,6 +57,8 @@ async function KnowledgeContent({
         botId={botId}
         documents={documents ?? []}
         fileLimit={plan.files}
+        googleDriveConfigured={isGoogleDriveConfigured()}
+        googleDriveConnected={Boolean(driveConnection)}
       />
     </div>
   );

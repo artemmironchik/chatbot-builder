@@ -46,6 +46,8 @@ export type DocumentRow = {
   processing_started_at: string | null;
   status: "queued" | "processing" | "ready" | "failed";
   storage_path: string;
+  source_provider: "upload" | "google_drive";
+  external_file_id: string | null;
 };
 
 type Table<Row, Insert, Update> = {
@@ -124,9 +126,18 @@ export type Database = {
       >;
       documents: Table<
         DocumentRow,
-        Omit<DocumentRow, "created_at" | "id" | "processing_started_at"> & {
+        Omit<
+          DocumentRow,
+          | "created_at"
+          | "id"
+          | "processing_started_at"
+          | "source_provider"
+          | "external_file_id"
+        > & {
           id?: string;
           processing_started_at?: string | null;
+          source_provider?: DocumentRow["source_provider"];
+          external_file_id?: string | null;
         },
         Partial<Omit<DocumentRow, "created_at" | "id" | "owner_id">>
       >;
@@ -155,6 +166,20 @@ export type Database = {
         { owner_id: string; period_start: string; question_count: number },
         never,
         never
+      >;
+      google_drive_connections: Table<
+        {
+          owner_id: string;
+          encrypted_refresh_token: string;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          owner_id: string;
+          encrypted_refresh_token: string;
+          updated_at?: string;
+        },
+        { encrypted_refresh_token?: string; updated_at?: string }
       >;
     };
     Views: Record<never, never>;
