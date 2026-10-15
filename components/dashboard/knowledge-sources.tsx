@@ -68,6 +68,7 @@ import { createClient } from "~/lib/supabase/client";
 
 import type { DocumentRow } from "~/types/database";
 
+import { formatBytes } from "~/utils/files";
 import { tryCatch } from "~/utils/try-catch";
 
 type Source = Pick<
@@ -591,7 +592,7 @@ export function KnowledgeSources({
                             ? "Google Drive · "
                             : ""}
                           {sourceType(document.original_name)} ·{" "}
-                          {Math.ceil(document.byte_size / 1024)} KB ·{" "}
+                          {formatBytes(document.byte_size)} ·{" "}
                           {document.created_at.slice(0, 10)}
                         </p>
                         {document.processing_error ? (
